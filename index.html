@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>銀夢英雄對決</title>
+<style>
+:root{--felt:#17352f;--felt2:#1f4740;--card:#f1e6cc;--ink:#2a2118;--gold:#d9a441;--red:#c4523f;--green:#4b9b63;--txt:#f1e6cc;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root{--felt:#2c5a50;--felt2:#356b5f}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--felt);color:var(--txt);font-family:"Songti TC","Noto Serif TC","PingFang TC",serif}
+#app{min-height:100%;display:flex;flex-direction:column;padding:8px;gap:8px;max-width:560px;margin:auto}
+.bar{background:var(--felt2);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;gap:6px;background:rgba(0,0,0,.18);border-radius:12px;padding:8px}
+.hc{flex:1;min-width:0;background:var(--card);color:var(--ink);border:3px solid #8a7653;border-radius:10px;padding:6px 3px;text-align:center;font-size:11px}
+.hc .e{font-size:26px}.hc .n{font-weight:700;font-size:11px}
+.hb{height:7px;background:#b9a98a;border-radius:4px;margin:3px 0;overflow:hidden}.hb i{display:block;height:100%;background:var(--green)}
+.hc .en{color:#8a5d10;font-size:10px}.hc .st{font-size:10px;opacity:.8}.hc .tg{min-height:14px}
+.hc.ok{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.hc.sel{transform:translateY(-6px);background:#ffe9a8}
+.hc.tgt{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}.hc.dead{opacity:.25;filter:grayscale(1)}.hc.done{opacity:.6}
+.panel{background:var(--felt2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:inherit;background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:8px 6px;font-weight:700;font-size:13px;text-align:center}
+button small{display:block;font-weight:400;font-size:10px;opacity:.85}
+button:disabled{opacity:.4}button.g{background:transparent;color:var(--txt);border:1px solid var(--txt)}
+.log{font-size:12px;opacity:.9;line-height:1.5}
+.hc{position:relative}.fl{position:absolute;left:50%;top:14px;font-weight:700;font-size:17px;pointer-events:none;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000;animation:fu 1.1s ease-out forwards;z-index:3}.fl.dm{color:#ff6a55}.fl.hl{color:#6ee08a}.fl.st{color:#ffd24d;font-size:13px}.fl.bf{color:#7fd0ff;font-size:13px}@keyframes fu{0%{opacity:0;transform:translate(-50%,12px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+.fen{text-align:center;font-size:24px;font-weight:700;letter-spacing:8px;color:#fff;background:linear-gradient(90deg,#b8321f,#e08a1e);border-radius:12px;padding:8px;animation:pl .8s infinite alternate}@keyframes pl{to{filter:brightness(1.35)}}
+.rc{display:flex;gap:10px;align-items:center;background:var(--card);color:var(--ink);border:3px solid #8a7653;border-radius:10px;padding:8px 10px;font-size:14px}
+.rc .e{font-size:28px}.rc small{font-size:11px;opacity:.85}.rc.on{border-color:var(--gold);background:#ffe9a8}
+#ov{position:fixed;inset:0;background:var(--felt);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;padding:20px;text-align:center;overflow:auto}
+#ov h1{font-size:28px}@keyframes sp{to{transform:rotateY(360deg)}}#ov p{font-size:13px;line-height:1.7;max-width:420px;text-align:left}
+#ov button{font-size:16px;padding:12px 28px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="ov"></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const CH=[
+{id:'x',n:'洨刪瑞希',e:'🎭',tr:'銀夢帝',ro:'具',pt:5,hp:1000,atk:50,pd:60,md:60,ps:'開場持久力+35%;第1~3回合傷害/缸/套+20%;持久力<50%技能傷害+30%;每兩回合全隊+2氣',sk:[
+{id:'tiao',n:'跳球',a:'雪·干',c:2,nx:5,t:1,d:'每回合45迫真傷×4;首次降防(目標減半,其他−10)'},
+{id:'nie',n:'掐脖子',a:'戳·干',c:2,nx:3,t:1,d:'100傷+暈眩1回合,可蓄力最多+150%'},
+{id:'ban',n:'巧克力香蕉',a:'喜',c:2,nx:3,t:0,d:'自身+150、隊友+50持久力'},
+{id:'bi',n:'避億藥',a:'干',c:2,nx:4,t:1,d:'目標2回合只能普攻'},
+{id:'cos',n:'cosplay',a:'干',c:2,nx:3,t:0,d:'敵全體−2氣'},
+{id:'ult',n:'獎勵一下(池沼)',a:'大喜',c:5,nx:6,o:7,t:0,d:'我方傷害×5,各出手一次解除'}]},
+{id:'shim',n:'下北澤路人',e:'🚶',tr:'猴子',ro:'功',pt:1,hp:200,atk:30,pd:40,md:40,ps:'對雪屬性攻擊10%抗性',sk:[
+{id:'homo',n:'Homo 拳',a:'戳',c:1,nx:2,t:1,d:'普攻傷害×2'},
+{id:'quan',n:'全惱攻擊(池沼)',a:'戳',c:3,nx:3,o:3,t:1,d:'普攻×2,並降物防15(3回合)'}]},
+{id:'bao',n:'暴力團成員',e:'🥊',tr:'猴子',ro:'功',pt:1,hp:180,atk:40,pd:60,md:50,ps:'每過三回合永久+4撅力',sk:[
+{id:'bao1',n:'暴力一擊',a:'戳',c:2,nx:2,t:1,d:'50+撅力加成傷害;30%降物防10(整場可疊)'},
+{id:'bao2',n:'暴力連擊(池沼)',a:'戳',c:3,nx:3,o:3,t:1,d:'每擊40,最多3擊(50%/30%),每擊30%暴擊×2'}]},
+{id:'karate',n:'迫真空手道學徒',e:'🥋',tr:'猴子',ro:'功',pt:1,hp:200,atk:45,pd:40,md:30,ps:'40%打出迫真傷(無視防禦)',sk:[
+{id:'sho',n:'迫真手刀',a:'戳',c:2,nx:2,t:1,d:'70傷'},
+{id:'hiza',n:'迫真膝撞(池沼)',a:'戳',c:3,nx:2,o:3,t:1,d:'100傷'}]},
+{id:'tea',n:'紅茶銷售員',e:'🍵',tr:'猴子',ro:'具',pt:1,hp:200,atk:20,pd:40,md:40,ps:'第6回合起每回合敵全員缸/套−2(累積)',sk:[
+{id:'sui',n:'昏睡藥',a:'干',c:2,nx:2,t:1,d:'40%使目標昏睡3回合'},
+{id:'cha',n:'來杯好茶(池沼)',a:'喜',c:3,nx:3,o:4,t:0,d:'我方全員+50持久力'}]},
+{id:'imp',n:'猴墨小鬼',e:'👺',tr:'猴子',ro:'具',pt:1,hp:250,atk:20,pd:35,md:35,ps:'每次普攻10%召喚猴子(持久力50、缸/套20,撅力=自身,留場最多一隻,每回合協助攻擊)',sk:[
+{id:'tau',n:'小鬼嘲諷',a:'干',c:2,nx:2,t:0,d:'敵全體−1氣,每人各10%改−2'},
+{id:'resc',n:'小鬼救援(池沼)',a:'大喜',c:3,nx:4,o:4,t:0,d:'我方全體回復最大持久力50%'}]},
+{id:'cop',n:'下北澤警察',e:'👮',tr:'猴子',ro:'射',pt:1,hp:150,atk:80,pd:20,md:20,ps:'我方角色被攻擊時,自己傷害+10%(最高+50%,整場保留)',sk:[
+{id:'shoot',n:'我是警察(開槍)',a:'戳',c:2,nx:2,t:1,d:'100傷'},
+{id:'trio',n:'三個人的話你就打不贏了吧(池沼)',a:'大喜',c:3,nx:4,o:5,t:0,d:'我方全體傷害+25%(2回合)'}]},
+{id:'own',n:'野獸宅屋主',e:'🏠',tr:'猴子',ro:'受',pt:1,hp:400,atk:15,pd:60,md:60,ps:'每回合10%使敵一名角色畏縮(跳過一次行動)',sk:[
+{id:'pil',n:'聖地巡禮',a:'干',c:2,nx:2,t:0,d:'敵全體下一次行動只能攻擊野獸宅屋主'},
+{id:'dom',n:'領域展開–野獸宅(池沼)',a:'大喜',c:3,nx:3,o:4,t:0,d:'自身+100護盾;隊友缸/套+20(3回合)'}]},
+{id:'stk',n:'脫糞專家',e:'❄️',tr:'銀夢民',ro:'具',pt:2,hp:400,atk:30,pd:50,md:50,ps:'對雪屬性攻擊10%抗性',sk:[
+{id:'snow1',n:'雪光之災',a:'干·雪',c:2,nx:3,t:1,d:'50雪傷,隨機封鎖目標2個技能(2回合)'},
+{id:'snow2',n:'噴雪',a:'雪',c:3,nx:5,t:1,d:'80雪傷,20%連擊最多5擊,每擊×1.25'},
+{id:'extr',n:'極限脫出(池沼)',a:'雪·戳',c:4,nx:4,o:5,t:1,d:'90傷(缸套平均),30%昏睡2回合'}]},
+{id:'ten',n:'一般過路爺',e:'🚲',tr:'銀夢民',ro:'功',pt:2,hp:380,atk:50,pd:40,md:40,ps:'銀夢天皇:每回合20%讓我方隨機一人多一次行動',sk:[
+{id:'pass',n:'借過一下',a:'戳',c:2,nx:2,t:1,d:'50傷,20%蓄力+20%'},
+{id:'bike',n:'腳踏車衝撞',a:'戳·干',c:3,nx:4,t:1,d:'60傷,10%昏睡1回合,之後立刻再普攻一次'},
+{id:'wrong',n:'無端迫害(池沼)',a:'雪·干',c:4,nx:4,o:5,t:0,d:'隨機一名敵人沉默2回合並受80雪傷'}]},
+{id:'kim',n:'木村',e:'🧔',tr:'銀夢民',ro:'受',pt:2,hp:670,atk:10,pd:70,md:70,ps:'40%打出迫真傷;被攻擊三次缸+10',sk:[
+{id:'fist',n:'迫真流雪拳',a:'戳·雪',c:2,nx:2,t:1,d:'50傷,第二擊40%打100(缸套平均)'},
+{id:'peek',n:'有偷看的必要嗎?',a:'干',c:2,nx:2,t:0,d:'敵全體暈眩1回合'},
+{id:'wood',n:'木材式緊閉防守(池沼)',a:'大喜',c:5,nx:4,o:5,t:0,d:'自身+150護盾(3回合),護盾在時被攻擊反傷50迫真傷'}]},
+{id:'park',n:'朴秀',e:'🧒',tr:'銀夢民',ro:'受',pt:2,hp:610,atk:10,pd:70,md:80,ps:'開場50護盾,第4回合持久力+15%;對雪屬性攻擊10%抗性',sk:[
+{id:'gasp',n:'悶絕少年',a:'干',c:2,nx:4,t:0,d:'敵全體每輪20迫真傷×3回合,每輪30%昏睡1回合並停止'},
+{id:'shld',n:'快住手啊~',a:'大喜',c:2,nx:3,t:0,d:'我方全體+40護盾'},
+{id:'mask',n:'假面騎士救我!(池沼)',a:'戳·大喜',c:4,nx:5,o:5,t:0,d:'50%敵全體150戳傷;50%全隊缸或套+20(3回合,暫定)'}]},
+{id:'pho',n:'真面目君',e:'📷',tr:'銀夢民',ro:'射',pt:2,hp:280,atk:100,pd:20,md:20,ps:'攻擊標記對手,再攻擊已標記者,下回合起缸+5%(永久,最多15%)',sk:[
+{id:'fant',n:'SM幻想',a:'喜·大喜',c:2,nx:3,t:0,d:'幻想3回合免疫控制、不行動,每回合回70,結束後血最少隊友套+10%'},
+{id:'cam',n:'打工',a:'戳',c:2,nx:5,t:0,d:'隨機一名敵人,之後3回合每回合80戳傷'},
+{id:'aird',n:'空氣脫出(池沼)',a:'雪·干',c:4,nx:4,o:5,t:1,d:'每擊40,30%連擊至3擊(後兩擊必暴擊×2),之後空氣狀態3回合不可被指定'}]},
+{id:'nak',n:'中田',e:'⚽',tr:'銀夢民',ro:'射',pt:2,hp:300,atk:80,pd:30,md:30,ps:'戳屬性攻擊+20%;被攻擊三次缸+10',sk:[
+{id:'shot',n:'射門♂',a:'戳·迫真',c:2,nx:2,t:1,d:'60傷,40%變迫真傷'},
+{id:'crash',n:'追撞',a:'戳',c:2,nx:1,t:1,d:'100傷(對谷岡×2);用後駕照被沒收,需一轉攻勢才能再用'},
+{id:'turn',n:'一轉攻勢(池沼)',a:'戳',c:4,nx:5,o:5,t:1,d:'血>66%打80、33~66%打140、<33%打200,拿回駕照'}]}];
+const mk=(s,c)=>{const h=c.id==='x'?1350:c.hp;return{side:s,ch:c,n:c.n,e:c.e,hp:h,mhp:h,atk:c.atk,pd:c.pd,md:c.md,en:2,adj:{pd:0,md:0},deb:[],bonus:0,stun:0,sil:0,dot:[],amp:1,sh:c.id==='park'?50:0,lk:[],air:0,fs:0,xa:0,mk:null,hc:0,shl:0,rf:0,nolic:false,cam:null,gain:0,pend:false,stk:0,tb:[],taunt:null,sm:false,own:null,acted:false,used:false,rd:c.sk.map(s=>s.o||1)}};
+let G={menu:true},gid=0,NET={};
+const _rnd=Math.random;
+function seedRng(s){let a=s>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function unseed(){Math.random=_rnd}
+function exitNet(){try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}NET={};unseed()}
+const TIER=[{n:'猴子',pt:1,sk:2},{n:'銀夢民',pt:2,sk:3},{n:'銀夢明星',pt:3,sk:4},{n:'銀夢王',pt:4,sk:5},{n:'銀夢帝',pt:5,sk:6}];
+function start(ai){unseed();G={menu:false,gid:++gid,pm:null,ai,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],cover:false,tm:[]}};render()}
+const lobErr=m=>{G={menu:true,lobby:{st:'choose',err:m}};render()};
+function netErr(e){const m='連線錯誤:'+((e&&(e.type||e.code||e.message))||e);if(G.log){lg('⚠'+m);G.wait=false;render()}else lobErr(m)}
+function lobbyHTML(){
+  const L=G.lobby,b=(t,f,g)=>`<button ${g?'class=g ':''}style='width:220px' onclick='${f}'>${t}</button>`;
+  if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1);
+  if(L.st==='busy')return `<h1>連線中…</h1>`;
+  return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間後把房號給對手,或輸入對手的房號加入。<br>雙方都需要連上網路。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('返回',`G={menu:true};render()`,1);
+}
+const PID='ginmu-duel-';
+function wire(c){
+  NET.conn=c;
+  c.on('data',onMsg);
+  c.on('close',()=>{if(G.on&&!G.over){G.over='對手已離線';render()}});
+  c.on('error',netErr);
+}
+async function createRoom(){
+  G={menu:true,lobby:{st:'busy'}};render();
+  if(typeof Peer==='undefined')return lobErr('無法載入連線元件,請檢查網路後重新整理');
+  const code=String(1000+(_rnd()*9000|0)),seed=(_rnd()*2147483647)|0;
+  const peer=new Peer(PID+code);NET.peer=peer;NET.host=true;NET.code=code;
+  peer.on('open',()=>{G={menu:true,lobby:{st:'wait',code}};render()});
+  peer.on('connection',c=>{
+    if(NET.conn){c.close();return}
+    wire(c);
+    c.on('open',()=>{c.send({t:'init',seed});startOn(0,code,seed)});
+  });
+  peer.on('error',e=>{
+    if(G.on)return netErr(e);
+    if(e.type==='unavailable-id'){exitNet();return createRoom()}
+    lobErr('連線失敗:'+e.type);
+  });
+}
+async function joinRoom(c){
+  c=String(c||'').trim();if(!/^\d{4}$/.test(c))return lobErr('請輸入 4 位數字房號');
+  G={menu:true,lobby:{st:'busy'}};render();
+  if(typeof Peer==='undefined')return lobErr('無法載入連線元件,請檢查網路後重新整理');
+  const peer=new Peer();NET.peer=peer;NET.host=false;NET.code=c;
+  const to=setTimeout(()=>{if(!G.on)lobErr('找不到房間或連線逾時')},15000);
+  peer.on('error',e=>{clearTimeout(to);if(G.on)return netErr(e);lobErr(e.type==='peer-unavailable'?'找不到房間 '+c:'連線失敗:'+e.type)});
+  peer.on('open',()=>{const conn=peer.connect(PID+c,{reliable:true});wire(conn);conn.on('open',()=>clearTimeout(to))});
+}
+function startOn(side,code,seed){unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false},applied:0,started:false,wait:false};NET.moves=[];NET.team=[];render()}
+function onMsg(m){
+  if(m.t==='init'){if(!G.on)startOn(1,NET.code,m.seed);return}
+  if(!G.on)return;
+  if(m.t==='team'){NET.team[m.s]=m.team;chk()}
+  else if(m.t==='mv'){NET.moves.push(m.m);pump()}
+}
+function chk(){const t=NET.team||[];if(G.dr&&G.dr.done&&t[0]&&t[1]){G.dr.tm=[t[0],t[1]];build()}}
+function netTeam(t){
+  G.dr.done=true;NET.team[G.me]=t;
+  try{NET.conn.send({t:'team',s:G.me,team:t})}catch(e){G.dr.done=false;return netErr(e)}
+  render();chk();
+}
+function pump(){
+  if(!G.on||!G.started||G.over)return;
+  const ms=NET.moves||[];
+  while(G.applied<ms.length&&!G.over){const m=ms[G.applied];G.applied++;G.wait=false;applyMv(m)}
+}
+function applyMv(m){if(m.s!==G.p)return;if(m.t==='a')doAct(m.i,m.k,m.j>=0?G.S[1-G.p][m.j]:null);else doSkip(m.i)}
+function sendMv(m){
+  if(G.wait)return;G.sel=null;G.mode=null;m.s=G.p;
+  try{NET.conn.send({t:'mv',m})}catch(e){return netErr(e)}
+  NET.moves.push(m);G.wait=true;pump();
+}
+const pts=a=>a.reduce((s,i)=>s+CH[i].pt,0);
+function dpick(i){const d=G.dr,k=d.pk.indexOf(i);if(k>=0)d.pk.splice(k,1);else if(d.pk.length<3&&pts(d.pk)+CH[i].pt<=10)d.pk.push(i);render()}
+function rndTeam(){for(;;){const a=CH.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);if(pts(a)<=10)return a}}
+function dok(){const d=G.dr;d.tm[d.p]=d.pk.slice();if(G.ai){d.tm[1]=rndTeam();return build()}netTeam(d.pk.slice())}
+function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mk(0,CH[i])),t[1].map(i=>mk(1,CH[i]))];G.dr=null;if(G.ai)beginPhase(0);else{seedRng(G.seed);G.f=Math.random()<.5?0:1;G.coin={r:G.f===0?'h':'t'};G.started=false;render()}}
+const Pu=u=>u.ch.id==='x'&&G.R<=3?1.2:1,bst=r=>r>=8&&(r-8)%12<5,B=()=>bst(G.R)?2:1;
+const atkOf=u=>(u.atk+u.bonus)*Pu(u)*B(),defOf=(u,k)=>Math.max(0,u[k]*Pu(u)*B()+u.adj[k]-u.deb.filter(d=>d.k===k).reduce((s,d)=>s+d.v,0));
+const alive=a=>a.filter(u=>u.hp>0),real=a=>alive(a).filter(u=>!u.sm),sd=u=>u.side?'🔴':'🔵',lab=u=>sd(u)+u.n,lg=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,8)};
+const aiPh=()=>G.ai&&G.p===1,hs=()=>G.ai?0:(G.me||0),waitPh=()=>(G.ai&&G.p===1)||(G.on&&(G.p!==G.me||G.wait));
+const fx=(u,text,cls)=>G.fx.push({u,text,cls,t:Date.now()}),heal=(a,v)=>{const h=Math.round(Math.min(a.mhp,a.hp+v)-a.hp);if(h>0){a.hp+=h;fx(a,'+'+h,'hl')}};
+const dmg=(t,d)=>{const s=Math.min(t.sh,d);t.sh-=s;t.hp=Math.max(0,t.hp-(d-s));if(s)fx(t,'🛡抵擋'+s,'st');if(d-s>0)fx(t,'-'+(d-s),'dm')};
+const TRU=['karate','kim'],STK=['shim','stk','park'],dfk=(t,k)=>k==='avg'?(defOf(t,'pd')+defOf(t,'md'))/2:defOf(t,k),imun=t=>t.fs>0,stunT=(t,n,txt)=>{if(imun(t)){fx(t,'免疫','bf');return}t.stun=Math.max(t.stun,n);fx(t,txt||'💫暈眩','st')},silT=(t,n)=>{if(imun(t)){fx(t,'免疫','bf');return}t.sil=Math.max(t.sil,n);fx(t,'🔇沉默','st')};
+function hit(a,t,base,k,sk,o){
+  let m=base*(a.amp>1?a.amp*B():1)*(1+a.stk*.1)*(1+a.tb.reduce((s,b)=>s+b.v,0));if(sk)m*=B();if(sk&&a.ch.id==='x'&&a.hp<a.mhp*.5)m*=1.3;a.amp=1;
+  const tr=(TRU.includes(a.ch.id)&&Math.random()<.4)||(o&&o.tr&&Math.random()<o.tr);if(a.ch.id==='nak'&&k==='pd')m*=1.2;if(!tr&&(k==='md'||k==='avg')&&STK.includes(t.ch.id))m*=.9;const had=t.sh>0&&t.rf>0,d=Math.round(tr?m:m*100/(100+dfk(t,k)));
+  dmg(t,d);if(tr)fx(t,'迫真傷!','st');if(had&&a.hp>0){dmg(a,50);fx(a,'反傷-50','dm')}if(d>0){t.hc++;if((t.ch.id==='kim'||t.ch.id==='nak')&&t.hc%3===0){t.adj.pd+=10;fx(t,'缸+10','bf')}}if(a.ch.id==='pho'&&!t.sm){if(t.mk===a){t.mk=null;a.pend=true;fx(a,'📷觸發','bf')}else{t.mk=a;fx(t,'📷標記','st')}}lg(`${lab(a)}→${lab(t)} 造成 ${d}${tr?'(迫真傷!)':''}`);
+  G.S[t.side].forEach(c=>{if(c.hp>0&&c.ch.id==='cop'&&c.stk<5){c.stk++;fx(c,'👮+'+c.stk*10+'%','bf')}});
+}
+function check(){
+  if(!real(G.S[0]).length)G.over=hs()===0?'敗北…':'勝利!';
+  else if(!real(G.S[1]).length)G.over=hs()===0?'勝利!':'敗北…';
+}
+function perform(u,k,t){
+  const al=G.S[u.side],en=G.S[1-u.side];
+  if(k<0){lg(lab(u)+' 普攻');hit(u,t,atkOf(u),'pd',false);
+    if(u.ch.id==='imp'&&Math.random()<.1&&!alive(al).some(x=>x.sm&&x.own===u)){G.S[u.side]=G.S[u.side].filter(x=>!(x.sm&&x.own===u));const m=mk(u.side,{id:'sm',n:'猴子',e:'🐵',hp:50,atk:0,pd:20,md:20,sk:[]});m.sm=true;m.own=u;m.acted=true;G.S[u.side].push(m);fx(m,'🐵召喚!','bf');lg(lab(u)+' 召喚了猴子!')}}
+  else{
+    const s=u.ch.sk[k],id=s.id;u.en-=s.c;u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);
+    if(id==='tiao'){
+      if(!u.used){u.used=true;alive(en).forEach(f=>{const m=f===t;f.adj.pd-=m?Math.round(defOf(f,'pd')/2):10;f.adj.md-=m?Math.round(defOf(f,'md')/2):10});lg('降防生效(每人僅一次)');alive(en).forEach(f=>fx(f,'降防','st'))}
+      t.dot.push({v:45*B(),left:4});fx(t,'☠持續傷害','st');
+    }else if(id==='nie'){
+      let n=0;const p=[.3,.25,.2];while(n<3&&Math.random()<p[n])n++;
+      hit(u,t,100*(1+.5*n),'pd',true);stunT(t,1);lg(n?`蓄力 ${n} 次!`:'沒有蓄力');
+    }else if(id==='ban')alive(al).forEach(a=>heal(a,(a===u?150:50)*B()));
+    else if(id==='bi')silT(t,2);
+    else if(id==='cos')en.forEach(f=>{f.en=Math.max(0,f.en-2);fx(f,'氣−2','st')});
+    else if(id==='ult')alive(al).forEach(a=>{a.amp=5;fx(a,'⚡×5','bf')});
+    else if(id==='homo')hit(u,t,atkOf(u)*2,'pd',true);
+    else if(id==='quan'){hit(u,t,atkOf(u)*2,'pd',true);t.deb.push({k:'pd',v:15,left:3});fx(t,'缸15↓','st')}
+    else if(id==='bao1'){hit(u,t,50+u.bonus,'pd',true);if(Math.random()<.3){t.adj.pd-=10;fx(t,'缸− 10','st');lg(t.n+' 物防 −10')}}
+    else if(id==='bao2'){let n=1;if(Math.random()<.5){n=2;if(Math.random()<.3)n=3}for(let i=0;i<n&&t.hp>0;i++){const c=Math.random()<.3;hit(u,t,c?80:40,'pd',true);if(c){lg('暴擊!');fx(t,'暴擊!','st')}}}
+    else if(id==='sho')hit(u,t,70,'pd',true);
+    else if(id==='hiza')hit(u,t,100,'pd',true);
+    else if(id==='sui'){if(Math.random()<.4){stunT(t,3,'😴昏睡');lg(t.n+' 昏睡 3 回合')}else{fx(t,'失敗','st');lg('昏睡失敗')}}
+    else if(id==='cha')alive(al).forEach(a=>heal(a,50*B()));
+    else if(id==='tau')en.forEach(f=>{const n=Math.random()<.1?2:1;f.en=Math.max(0,f.en-n);fx(f,'氣−'+n,'st')});
+    else if(id==='resc')alive(al).forEach(a=>heal(a,Math.round(a.mhp*.5)));
+    else if(id==='shoot')hit(u,t,100,'pd',true);
+    else if(id==='trio')alive(al).forEach(a=>{a.tb.push({v:.25,left:2});fx(a,'⚔+25%','bf')});
+    else if(id==='pil')alive(en).forEach(f=>{f.taunt=u;fx(f,'🎯被嘲諷','st')});
+    else if(id==='dom'){u.sh+=100;fx(u,'🛡+100','bf');alive(al).filter(a=>a!==u).forEach(a=>{a.deb.push({k:'pd',v:-20,left:3},{k:'md',v:-20,left:3});fx(a,'缸套+20','bf')})}
+    else if(id==='snow1'){hit(u,t,50,'md',true);const n0=t.ch.sk.length,a0=Math.random()*n0|0;let b0=n0>1?Math.random()*(n0-1)|0:0;if(n0>1&&b0>=a0)b0++;const ix=n0>1?[a0,b0]:[0];if(imun(t))fx(t,'免疫','bf');else{ix.forEach(i=>t.lk.push({i,left:2}));fx(t,'🔒技能封鎖','st')}}
+    else if(id==='snow2'){let n=1;while(n<5&&Math.random()<.2)n++;for(let i=0;i<n&&t.hp>0;i++)hit(u,t,Math.round(80*1.25**i),'md',true)}
+    else if(id==='extr'){hit(u,t,90,'avg',true);if(Math.random()<.3)stunT(t,2,'😴昏睡')}
+    else if(id==='pass')hit(u,t,50*(Math.random()<.2?1.2:1),'pd',true);
+    else if(id==='bike'){hit(u,t,60,'pd',true);if(Math.random()<.1)stunT(t,1,'😴昏睡');if(t.hp>0)hit(u,t,atkOf(u),'pd',false)}
+    else if(id==='wrong'){const es=alive(en).filter(f=>f.air<=0),v=es[Math.random()*es.length|0];if(v){silT(v,2);hit(u,v,80,'md',true)}}
+    else if(id==='fist'){hit(u,t,50,'avg',true);if(t.hp>0&&Math.random()<.4)hit(u,t,100,'avg',true)}
+    else if(id==='peek')alive(en).forEach(f=>stunT(f,1,'💫致盲'));
+    else if(id==='wood'){u.sh+=150;u.shl=3;u.rf=1;fx(u,'🛡+150','bf')}
+    else if(id==='gasp')alive(en).forEach(f=>{f.dot.push({v:20*B(),left:3,sl:true});fx(f,'☠悶絕','st')});
+    else if(id==='shld')alive(al).forEach(a=>{a.sh+=40;fx(a,'🛡+40','bf')});
+    else if(id==='mask'){if(Math.random()<.5){alive(en).forEach(f=>hit(u,f,150,'pd',true))}else{const k2=Math.random()<.5?'pd':'md';alive(al).forEach(a=>{a.deb.push({k:k2,v:-20,left:3});fx(a,(k2==='pd'?'缸':'套')+'+20','bf')});lg('假面騎士:全隊'+(k2==='pd'?'缸':'套')+' +20')}}
+    else if(id==='fant'){u.fs=3;fx(u,'🌸幻想','bf')}
+    else if(id==='cam'){const es=alive(en).filter(f=>f.air<=0),v=es[Math.random()*es.length|0];if(v){u.cam={t:v,left:3};fx(v,'📷架好相機','st')}}
+    else if(id==='aird'){let n=1;if(Math.random()<.3){n=2;if(Math.random()<.3)n=3}for(let i=0;i<n&&t.hp>0;i++){hit(u,t,i?80:40,'md',true);if(i)fx(t,'暴擊!','st')}u.air=3;fx(u,'☁空氣','bf')}
+    else if(id==='shot')hit(u,t,60,'pd',true,{tr:.4});
+    else if(id==='crash'){hit(u,t,100*(t.ch.id==='tani'?2:1),'pd',true);u.nolic=true;fx(u,'🚫駕照沒收','st')}
+    else if(id==='turn'){const r=u.hp/u.mhp;hit(u,t,r>.66?80:r>=.33?140:200,'pd',true);u.nolic=false}
+  }
+  u.acted=true;
+}
+function flipCoin(){const my=G.gid;G.coin={r:'w'};render();setTimeout(()=>{if(G.gid!==my||!G.coin)return;const h=Math.random()<.5;G.coin={r:h?'h':'t'};G.f=h?0:1;render()},1000)}
+function beginPhase(p){
+  G.p=p;G.sel=null;G.mode=null;
+  alive(G.S[p]).forEach(u=>{if(u.stun>0){u.stun--;u.acted=true;fx(u,'💫無法行動','st');lg(lab(u)+' 無法行動')}if(u.fs>0){u.fs--;u.acted=true;fx(u,'🌸幻想中','bf')}});
+  alive(G.S[p]).filter(u=>u.sm&&!u.acted).forEach(u=>{const es=alive(G.S[1-p]).filter(f=>f.air<=0);if(!es.length)return;const t=u.taunt&&u.taunt.hp>0?u.taunt:es[Math.random()*es.length|0];lg(lab(u)+' 協助攻擊');hit(u,t,atkOf(u.own),'pd',false);u.acted=true});
+  check();if(G.over)return render();
+  G.hide=false;render();
+  if(aiPh())return aiPhase();
+  if(alive(G.S[p]).every(u=>u.acted))endTurn();
+}
+function roundFx(){
+  G.S.flat().forEach(u=>{if(u.hp<=0)return;
+    if(u.ch.id==='park'&&G.R===4){u.mhp=Math.round(u.mhp*1.15);u.hp=Math.round(u.hp*1.15);fx(u,'持久+15%','bf')}
+    if(u.fs>0){heal(u,70*B());if(u.fs===1){const l=alive(G.S[u.side]).sort((a,b)=>a.hp-b.hp)[0];l.adj.md+=l.md*.1;fx(l,'套+10%','bf')}}
+    if(u.cam){const t=u.cam.t;if(t.hp>0&&t.air<=0)hit(u,t,80,'pd',true);u.cam.left--;if(u.cam.left<=0)u.cam=null}
+    if(u.pend){u.pend=false;if(u.gain<3){u.gain++;u.adj.pd+=u.pd*.05;fx(u,'缸+5%','bf')}}
+  });
+  G.S.forEach(s=>alive(s).filter(u=>u.ch.id==='ten').forEach(u=>{if(Math.random()<.2){const a=alive(s),v=a[Math.random()*a.length|0];v.xa++;fx(v,'⚡額外行動','bf');lg(lab(u)+' 銀夢天皇:'+lab(v)+' 獲得額外行動')}}));
+}
+function endTurn(){
+  G.S[G.p].forEach(u=>{if(u.sil>0)u.sil--;u.taunt=null});
+  check();if(G.over)return render();
+  if(G.p===G.f)return beginPhase(1-G.f);
+  G.R++;
+  if(bst(G.R)!==bst(G.R-1)){const on=bst(G.R);G.S.flat().forEach(u=>{u.mhp=on?u.mhp*2:u.mhp/2;if(u.hp>0)u.hp=on?u.hp*2:Math.max(1,Math.ceil(u.hp/2))});if(on)G.S.flat().forEach(u=>{if(u.hp>0)fx(u,'💥×2','bf')});lg(on?'💥奮起狀態開始!全員撅力、缸、套、持久力 ×2':'奮起狀態結束,持久力回到一般規模')}
+  G.S.flat().forEach(u=>{u.acted=false;u.en=Math.min(5,u.en+1);u.deb.forEach(d=>d.left--);u.deb=u.deb.filter(d=>d.left>0);u.tb.forEach(b=>b.left--);u.tb=u.tb.filter(b=>b.left>0);u.lk.forEach(l=>l.left--);u.lk=u.lk.filter(l=>l.left>0);if(u.air>0)u.air--;if(u.shl>0&&--u.shl===0){u.sh=0;u.rf=0}
+    if(u.hp>0)u.dot.forEach(d=>{dmg(u,d.v);d.left--;if(d.sl&&u.hp>0&&Math.random()<.3){stunT(u,1,'😴昏睡');d.left=0}lg(`${lab(u)} 受持續傷害 ${d.v}`)});u.dot=u.dot.filter(d=>d.left>0)});
+  if(G.R>2&&G.R%2===1)G.S.forEach(s=>{if(alive(s).some(u=>u.ch.id==='x')){alive(s).forEach(a=>a.en=Math.min(5,a.en+2));lg('人渣桑:全隊 +2 氣')}});
+  if(G.R>=4&&(G.R-1)%3===0)G.S.flat().forEach(u=>{if(u.hp>0&&u.ch.id==='bao'){u.bonus+=4;fx(u,'撅力+4','bf');lg(lab(u)+' 撅力 +4')}});
+  if(G.R>=6)G.S.forEach((s,i)=>alive(s).filter(u=>u.ch.id==='tea').forEach(u=>{G.S[1-i].forEach(f=>{f.adj.pd-=2;f.adj.md-=2;fx(f,'缸套−2','st')});lg(lab(u)+' 至死量:敵方缸/套 −2')}));
+  check();if(G.over)return render();
+  G.S.forEach((s,i)=>alive(s).filter(u=>u.ch.id==='own').forEach(u=>{if(Math.random()<.1){const es=alive(G.S[1-i]);if(es.length){const f=es[Math.random()*es.length|0];stunT(f,1,'😨畏縮');lg(lab(u)+' 我會叫警察!'+lab(f)+' 畏縮')}}}));
+  roundFx();
+  check();if(G.over)return render();
+  beginPhase(G.f);
+}
+async function aiPhase(){
+  const my=G.gid;
+  for(let pass=0;pass<3;pass++){for(const u of alive(G.S[1])){
+    if(G.over)break;if(u.acted)continue;await sleep(700);
+    while(G.pm&&G.gid===my)await sleep(300);
+    if(G.gid!==my)return;
+    const en=alive(G.S[0]),al=alive(G.S[1]),sk=u.ch.sk;
+    const ok=k=>u.sil<=0&&u.en>=sk[k].c&&G.R>=u.rd[k]&&!u.lk.some(l=>l.i===k)&&!(sk[k].id==='crash'&&u.nolic)&&!(['ban','cha','resc'].includes(sk[k].id)&&!al.some(a=>a.hp<a.mhp*.85))&&!(['cos','tau'].includes(sk[k].id)&&en.every(f=>f.en===0));
+    const tgs=en.filter(f=>f.air<=0),us=sk.map((_,k)=>k).filter(ok),low=(tgs.length?tgs:en).slice().sort((a,b)=>a.hp-b.hp);
+    let k=-1;const ui=sk.findIndex(s=>s.id==='ult');
+    if(ui>=0&&us.includes(ui))k=ui;else if(us.length&&Math.random()<.8)k=us[Math.random()*us.length|0];
+    const id=k>=0?sk[k].id:'';
+    const tg=id==='bi'?(en.find(f=>f.sil<=0)||low[0]):id==='sui'?(en.find(f=>f.stun<=0)||low[0]):low[0];
+    if(!tgs.length&&(k<0||sk[k].t)){u.acted=true;continue}perform(u,k,u.taunt&&u.taunt.hp>0&&u.taunt.air<=0?u.taunt:tg);if(u.xa>0&&u.hp>0){u.xa--;u.acted=false;lg(lab(u)+' 額外行動')}check();render();
+  }
+  if(G.over||!alive(G.S[1]).some(x=>!x.acted))break}
+  if(!G.over){await sleep(500);if(G.gid===my)endTurn()}
+}
+function pickMe(i){if(G.over||waitPh()||G.hide)return;const u=G.S[G.p][i];if(u.hp<=0||u.acted)return;G.sel=i;G.mode=null;render()}
+function pickAct(k){if(k>=0&&!G.S[G.p][G.sel].ch.sk[k].t)return run(k,null);G.mode={k};render()}
+function pickFoe(j){if(!G.mode||G.over||waitPh())return;const t=G.S[1-G.p][j],me=G.S[G.p][G.sel];if(t.hp<=0)return;if(t.air>0){lg('空氣狀態,選不到');return render()}if(me.taunt&&me.taunt.hp>0&&t!==me.taunt){lg('被嘲諷!只能攻擊'+me.taunt.n);return render()}run(G.mode.k,t)}
+function skip(){if(waitPh()||G.sel===null)return;if(G.on)return sendMv({t:'s',i:G.sel});doSkip(G.sel)}
+function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');G.sel=null;G.mode=null;if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
+function run(k,t){if(G.on)return sendMv({t:'a',i:G.sel,k,j:t?G.S[1-G.p].indexOf(t):-1});doAct(G.sel,k,t)}
+function doAct(si,k,t){
+  const u0=G.S[G.p][si];perform(u0,k,t);if(u0.xa>0&&u0.hp>0){u0.xa--;u0.acted=false;lg(lab(u0)+' 額外行動')}G.sel=null;G.mode=null;check();
+  if(G.over)return render();
+  if(alive(G.S[G.p]).every(u=>u.acted))return endTurn();
+  render();
+}
+const burstTag=()=>{const r=G.R;if(bst(r))return ' 💥奮起剩'+(5-((r-8)%12))+'回合';const n=r<8?8:8+12*(Math.floor((r-8)/12)+1);return ' ⏳'+(n-r)+'回合後奮起'};
+const info=c=>`<b>${c.e}${c.n}</b>(${c.tr}·${c.ro}·${c.pt}點)<br>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}<br>被動:${c.ps}<br>`+c.sk.map(s=>`・${s.n}(${s.a}|${s.c}氣${s.o?'|第'+s.o+'回合開放':''}):${s.d}`).join('<br>');
+function heroPage(back){
+  const s=CH[G.cid];
+  const circ=c=>`<div onclick='G.cid=${CH.indexOf(c)};render()' style='width:58px;text-align:center;font-size:10px;line-height:1.3'><div style='width:46px;height:46px;border-radius:50%;margin:0 auto 3px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid ${c===s?'var(--gold)':'#8a7653'}'>${c.e}</div>${c.n}<br><span style='opacity:.7'>${c.ro}</span></div>`;
+  const sec=T=>{const cs=CH.filter(c=>c.tr===T.n);return `<div style='width:100%;background:rgba(0,0,0,.2);border-radius:12px;padding:8px'><div style='font-size:12px;margin-bottom:6px;text-align:left'><b>${T.n}</b> · ${T.pt}點 · 技能${T.sk-1}個+池沼</div><div style='display:flex;gap:8px;flex-wrap:wrap'>${cs.length?cs.map(circ).join(''):`<span style='font-size:12px;opacity:.6'>尚無角色</span>`}</div></div>`};
+  return `<div style='margin:auto 0;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px'><h1 style='font-size:22px'>英雄圖鑑</h1>`+TIER.map(sec).join('')+`<p style='font-size:11px;opacity:.7'>點圓形頭像看詳細資料(功=戰士 受=坦克 具=輔助 射=射手)</p>${back}<div style='height:${s?'48vh':'0'}'></div></div>`+(s?`<div style='position:fixed;left:0;right:0;bottom:0;max-height:46vh;overflow:auto;background:var(--felt2);border-radius:16px 16px 0 0;padding:10px 16px 18px;font-size:12px;line-height:1.6;text-align:left;box-shadow:0 -4px 12px rgba(0,0,0,.4)'><div style='text-align:right'><span onclick='G.cid=null;render()' style='font-size:20px;padding:4px 8px'>✕</span></div>${info(s)}</div>`:'');
+}
+function pmHTML(){
+  const b=(t,f,g)=>`<button ${g?'class="g" ':''}style="width:220px" onclick="${f}">${t}</button>`;
+  const back=b('返回',(G.dr||G.menu)?`G.pm=null;render()`:`G.pm='main';render()`);
+  if(G.pm==='cr')return `<h1>重新開始?</h1><p style="text-align:center">這一局的進度會消失。</p>`+b('確定重新開始',`start(G.ai)`)+b('取消',`G.pm='main';render()`,1);
+  if(G.pm==='cq')return `<h1>回主選單?</h1><p style="text-align:center">這一局的進度會消失。</p>`+b('確定回主選單',`G={menu:true};render()`)+b('取消',`G.pm='main';render()`,1);
+  if(G.pm==='rules')return `<h1>規則</h1><p>• 傷害 = 傷害 × 100 ÷ (100 + 防禦);迫真傷無視防禦。<br>• 氣:開場 2、每回合 +1、上限 5,普攻和受傷不加氣。<br>• 每回合由先手方先行動,再換對方;連線模式隨機決定先手(正面=玩家1=建立房間的人)。<br>• 暈眩/昏睡/畏縮:目標跳過行動;沉默:只能普攻。<br>• 選角:每隊 3 位,上限 10 點,同隊不重複;猴子 1、銀夢民 2、明星 3、王 4、帝 5 點。<br>• 奮起狀態:第 8~12、20~24…回合,全員撅力、缸、套、持久力 ×2(目前持久力也 ×2),技能的傷害、治療、持續傷害 ×2,池沼 ×5 變 ×10;結束後持久力減半(至少 1),再過 7 回合又會進入奮起狀態。</p>`+back;
+  if(G.pm==='hero')return heroPage(back);
+  if(G.pm==='hero'){const ti=G.tier||0,T=TIER[ti],rl=G.role||'',cs=CH.filter(c=>c.tr===T.n&&(!rl||c.ro===rl));return `<h1>英雄圖鑑</h1><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:420px">`+TIER.map((t,i)=>`<button ${i===ti?'':'class="g" '}style="padding:6px 10px;font-size:13px" onclick="G.tier=${i};render()">${t.n}(${CH.filter(c=>c.tr===t.n).length})</button>`).join('')+`</div><div style="display:flex;gap:4px;justify-content:center">${['','功','受','具','射'].map(r=>`<button ${r===rl?'':'class="g" '}style="padding:4px 10px;font-size:12px" onclick="G.role='${r}';render()">${r||'全部'}</button>`).join('')}</div><p style="text-align:center;font-size:11px;opacity:.7">功=戰士 受=坦克 具=輔助 射=射手</p><p style="text-align:center">${T.n}：${T.pt} 點 · 技能 ${T.sk-1} 個 + 池沼 1 個</p><p>`+(cs.length?cs.map(info).join('<br><br>'):'這個品階(或定位)目前還沒有角色。')+`</p>`+back}
+  return `<h1>選單</h1>`+b('繼續',`G.pm=null;render()`)+(G.on?'':b('重新開始',`G.pm='cr';render()`))+b('規則說明',`G.pm='rules';render()`)+b('英雄圖鑑',`G.pm='hero';render()`)+b('回主選單',`G.pm='cq';render()`,1);
+}
+const fl=u=>G.fx.filter(f=>f.u===u).map((f,i)=>`<div class="fl ${f.cls}" style="top:${14+i*15}px;animation-delay:-${Date.now()-f.t}ms">${f.text}</div>`).join('');
+function card(u,cls,fn){
+  const tg=(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×5':'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.length?'⬆25%':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'');
+  return `<div class="hc ${cls}" onclick="${fn}">${fl(u)}<div class="e">${u.e}</div><div class="n">${lab(u)}</div><div class="hb"><i style="width:${100*u.hp/u.mhp}%"></i></div><div>${u.hp}/${u.mhp}${u.sh?' 🛡'+u.sh:''}</div><div class="st">撅${Math.round(atkOf(u))} 缸${Math.round(defOf(u,'pd'))} 套${Math.round(defOf(u,'md'))}</div><div class="en">氣 ${'●'.repeat(u.en)}${'○'.repeat(5-u.en)}</div><div class="tg">${tg}</div></div>`;
+}
+function render(){
+  if(G.fx)G.fx=G.fx.filter(f=>Date.now()-f.t<1100);
+  if(G.menu&&!G.lobby&&NET.peer)exitNet();
+  const ov=$('ov'),app=$('app');
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 14 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.over){ov.style.display='flex';ov.innerHTML=`<h1>${G.over}</h1><button onclick="G={menu:true};render()">回主選單</button>`;return}
+  if(G.coin){ov.style.display='flex';const c=G.coin;
+    ov.innerHTML=c.r===null?`<h1>拋銀幣</h1><p style="text-align:center">正面 = 玩家1 先手,反面 = 玩家2 先手</p><button onclick="flipCoin()">🪙 拋!</button>`
+    :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
+    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">玩家${c.r==='h'?1:2} 先手(你是玩家${G.me+1})</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
+  if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
+  if(G.pm){ov.style.display='flex';ov.innerHTML=pmHTML();return}
+  if(G.dr){const d=G.dr,pk=d.pk;
+    if(d.done){ov.style.display='flex';ov.innerHTML=`<h1>等待對手選角…</h1><p style="text-align:center">房間 ${G.code}</p>`;return}
+    if(d.cover){ov.style.display='flex';ov.innerHTML=`<h1>玩家2 選角</h1><p style="text-align:center">把手機交給玩家2,選 3 位英雄,別偷看。</p><button onclick="G.dr.cover=false;render()">開始選角</button>`;return}
+    ov.style.display='none';
+    app.innerHTML=`<div class="bar"><span>你選角</span><span>${pk.length}/3 · ${pts(pk)}/10 點</span></div>`+
+      CH.map((c,i)=>`<div class="rc ${pk.includes(i)?'on':''}" onclick="dpick(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small></div></div>`).join('')+
+      `<button ${pk.length<3?'disabled':''} onclick="dok()">確認陣容</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
+  ov.style.display='none';
+  const V=hs(),aiT=waitPh(),u=!aiT&&G.sel!==null?G.S[G.p][G.sel]:null,tg=u&&G.mode;
+  let panel='<div>點金框單位行動。全員行動完換對方。</div>';
+  if(aiT)panel='<div>對手行動中…</div>';
+  else if(u){
+    panel=`<div><b>${u.e} ${u.n}</b>:${G.mode?'點紅框的敵人':'選擇行動'}${u.taunt&&u.taunt.hp>0?'(被嘲諷,只能打'+u.taunt.n+')':''}</div><div class="btns"><button onclick="pickAct(-1)">普攻<small>撅力 ${Math.round(atkOf(u))}</small></button>`+
+    u.ch.sk.map((s,k)=>{const cool=G.R<u.rd[k],lk=u.lk.some(l=>l.i===k)||(s.id==='crash'&&u.nolic),bad=u.sil>0||u.en<s.c||cool||lk;return `<button ${bad?'disabled':''} onclick="pickAct(${k})">${s.n}<small>${s.a}·${s.c}氣${cool?' · 第'+u.rd[k]+'回合可用':(u.sil>0||lk)?' · 被封':''}</small><small>${s.d}</small></button>`}).join('')+
+    `<button onclick="skip()">跳過<small>這回合不行動</small></button><button class="g" onclick="G.sel=null;G.mode=null;render()">取消</button></div>`;
+  }
+  app.innerHTML=`<div class="bar"><span>第 ${G.R} 回合${burstTag()} · ${aiT?'對手':'你'}行動</span><button class="g" style="padding:4px 10px" onclick="G.pm='main';render()">選單</button></div>
+  ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="row">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
+  <div class="row">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
+  <div class="panel">${panel}</div><div class="log">${G.log.join('<br>')}</div>`;
+}
+render();
+</script>
+</body>
+</html>
