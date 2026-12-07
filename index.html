@@ -683,6 +683,8 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v1.6',d:'2026/12/05',t:'介面大小設定',items:[
+ ['介面大小','主選單右上角的 ⚙(戰鬥選單裡的「介面大小」)可以調整整個畫面的大小:小 88%、標準 100%、大 115%、特大 130%,設定會被記住。']]},
 {v:'v1.5',d:'2026/12/05',t:'效果說明與介面',items:[
  ['效果說明','主選單右上角的 ❓(戰鬥中上方列的 ❓)可以查看所有正面、負面效果的圖示與說明。'],
  ['角色狀態','戰鬥中點角色卡左上角的 ⓘ,可以看到這個角色目前每個效果的內容與剩餘回合,以及被動說明。'],
@@ -787,6 +789,14 @@ function unitPage(){
   return pgHead(u.e+' '+u.n,'G.pm=null;render()')+`<div style='margin:48px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px'><div style='background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>持久力 <b>${u.hp}/${u.mhp}</b> · 氣 ${u.en}/5<br>撅力 ${Math.round(atkOf(u))} · 缸 ${Math.round(defOf(u,'pd'))} · 套 ${Math.round(defOf(u,'md'))}</div><div style='font-weight:700;text-align:left'>目前效果</div>`+(L.length?L.map(x=>row(x.i,x.n,x.pos,x.d,x.l)).join(''):`<div style='opacity:.7;font-size:12px'>目前沒有任何效果</div>`)+`<div style='font-weight:700;text-align:left;margin-top:6px'>被動</div><div style='background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>${u.ch.ps}</div></div>`;
 }
 function showUnit(sd,i){G.stu=G.S[sd][i];G.pm='unit';render()}
+const UIZ={s:.88,m:1,l:1.15,xl:1.3},UIN={s:'小',m:'標準',l:'大',xl:'特大'};
+let UI=(()=>{try{const v=localStorage.getItem('ui');return UIZ[v]?v:'m'}catch(e){return 'm'}})();
+function applyUi(){try{if(typeof document!=='undefined'&&document.documentElement)document.documentElement.style.zoom=UIZ[UI]||1}catch(e){}}
+function setUi(v){UI=v;try{localStorage.setItem('ui',v)}catch(e){}applyUi();render()}
+function settingsPage(){
+  const opt=v=>`<button class="${UI===v?'':'g'}" style="width:100%;padding:12px;font-size:${Math.round(14*UIZ[v])}px;text-align:left;display:flex;justify-content:space-between;align-items:center" onclick="setUi('${v}')"><span>${UIN[v]}</span><span style="font-size:12px;opacity:.8">${Math.round(UIZ[v]*100)}%${UI===v?' ✔':''}</span></button>`;
+  return pgHead('設定',(G.dr||G.menu)?"G.pm=null;render()":"G.pm='main';render()")+`<div style='margin:48px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px'><div style='text-align:left;font-weight:700'>介面大小</div><p style='font-size:12px;opacity:.8;text-align:left;margin:0'>調整整個遊戲畫面的文字與按鈕大小。選擇後立即套用,並會記住你的設定。</p>${['s','m','l','xl'].map(opt).join('')}<div style='background:rgba(0,0,0,.22);border-radius:10px;padding:10px;font-size:12px;text-align:left;line-height:1.6'>預覽:洨刪瑞希 持久力 1265/1350<br>撅力 60 · 缸 72 · 套 72</div></div>`;
+}
 function heroPage(back){
   const s=CH[G.cid];
   const closeJs=(G.dr||G.menu)?"G.pm=null;render()":"G.pm='main';render()";
@@ -800,11 +810,12 @@ function pmHTML(){
   if(G.pm==='cr')return `<h1>重新開始?</h1><p style="text-align:center">這一局的進度會消失。</p>`+b('確定重新開始',`start(G.ai)`)+b('取消',`G.pm='main';render()`,1);
   if(G.pm==='cq')return `<h1>回主選單?</h1><p style="text-align:center">這一局的進度會消失。</p>`+b('確定回主選單',`G={menu:true};render()`)+b('取消',`G.pm='main';render()`,1);
   if(G.pm==='rules')return `<h1>規則</h1><p>• 傷害 = 傷害 × 100 ÷ (100 + 防禦);迫真傷無視防禦。<br>• 氣:開場 2、每回合 +1、上限 5,普攻和受傷不加氣。<br>• 每回合由先手方先行動,再換對方;連線模式隨機決定先手(正面=玩家1=建立房間的人)。<br>• 暈眩/昏睡/畏縮:目標跳過行動;沉默:只能普攻。<br>• 選角:每隊 3 位,上限 10 點,同隊不重複;猴子 1、銀夢民 2、明星 3、王 4、帝 5 點。<br>• 奮起狀態:第 8~12、20~24…回合,全員撅力、缸、套、持久力 ×2(目前持久力也 ×2),技能的傷害、治療、持續傷害 ×2,池沼 ×5 變 ×10;結束後持久力減半(至少 1),再過 7 回合又會進入奮起狀態。</p>`+back;
+  if(G.pm==='set')return settingsPage();
   if(G.pm==='fx')return effectsPage();
   if(G.pm==='unit')return unitPage();
   if(G.pm==='notes')return notesPage(back);
   if(G.pm==='hero')return heroPage(back);
-  return `<h1>選單</h1>`+b('繼續',`G.pm=null;render()`)+(G.on?'':b('重新開始',`G.pm='cr';render()`))+b('規則說明',`G.pm='rules';render()`)+b('英雄圖鑑',`G.pm='hero';render()`)+b('更新公告',`G.pm='notes';render()`)+b('回主選單',`G.pm='cq';render()`,1);
+  return `<h1>選單</h1>`+b('繼續',`G.pm=null;render()`)+(G.on?'':b('重新開始',`G.pm='cr';render()`))+b('規則說明',`G.pm='rules';render()`)+b('英雄圖鑑',`G.pm='hero';render()`)+b('更新公告',`G.pm='notes';render()`)+b('介面大小',`G.pm='set';render()`)+b('回主選單',`G.pm='cq';render()`,1);
 }
 const flashHTML=()=>{const f=G.flash;if(!f)return '';const a=Date.now()-f.t;if(a>550)return '';return `<div class="sf" style="--c:${f.c};--d:-${a}ms"></div>`};
 const koHTML=()=>{if(!G.over||!G.overAt)return '';const a=Date.now()-G.overAt;if(a>2300)return '';const w=G.over==='勝利!'||(G.spec&&G.over.includes('獲勝')),c=w?'#ffd24d':'#8a93a0';return `<div class="ko" style="--c:${c};--d:-${a}ms"><div class="kf"></div><i class="kr"></i><i class="kr r2"></i><i class="kr r3"></i>${PT.map(p=>`<i class="kp" style="--x:${p[0]*5}px;--y:${p[1]*5}px"></i>`).join('')}<div class="kt">${w?'K.O.!':'DEFEAT'}</div><div class="ks">${w?'撃破!':'敗北…'}</div></div>`};
@@ -834,7 +845,7 @@ function render(){
   if(G.fx)G.fx=G.fx.filter(f=>Date.now()-f.t<1700);
   if(G.menu&&!G.lobby&&NET.peer)exitNet();
   const ov=$('ov'),app=$('app');ov.className='';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 14 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="設定" onclick="G.pm='set';render()">⚙️</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 14 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
@@ -842,7 +853,7 @@ function render(){
     :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
     :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">玩家${c.r==='h'?1:2} 先手(你是玩家${G.me+1})</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
   if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
-  if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
+  if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
   if(G.dr){const d=G.dr,pk=d.pk;
     if(d.done){ov.style.display='flex';ov.innerHTML=`<h1>等待對手選角…</h1><p style="text-align:center">房間 ${G.code}</p>`;return}
     if(d.cover){ov.style.display='flex';ov.innerHTML=`<h1>玩家2 選角</h1><p style="text-align:center">把手機交給玩家2,選 3 位英雄,別偷看。</p><button onclick="G.dr.cover=false;render()">開始選角</button>`;return}
@@ -867,6 +878,7 @@ function render(){
   <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${flashHTML()}${koHTML()}`;
   const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';
 }
+applyUi();
 render();
 </script>
 </body>
