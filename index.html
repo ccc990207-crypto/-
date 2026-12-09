@@ -170,6 +170,7 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 #ov .ib{width:40px;height:40px;min-width:0;padding:0;border-radius:50%;font-size:19px;position:relative;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
 #ov .ib .nd{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#e0332a;border:2px solid #17352f}
 .hc .inf{position:absolute;top:-9px;left:-6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;z-index:3}
+.rc.bn{opacity:.35;filter:grayscale(1)}
 </style>
 </head>
 <body>
@@ -382,19 +383,22 @@ function chkSpec(){const t=NET.team||[];if(G.spec&&!G.started&&t[0]&&t[1])buildS
 function buildSpec(){
   const t=NET.team;
   G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();
-  seedRng(G.seed);G.f=Math.random()<.5?0:1;G.started=true;G.ff=true;
+  seedRng(G.seed);G.f=Math.random()<.5?0:1;fairStart();G.started=true;G.ff=true;
   beginPhase(G.f);pump();
   G.ff=false;G.cut=null;G.flash=null;G.shake=null;G.fx=[];
   render();
 }
-function startOn(side,code,seed){unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false},applied:0,started:false,wait:false};NET.moves=[];NET.team=[];render()}
+function startOn(side,code,seed){unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false,phase:'ban',bn:[],bdone:false,bans:[]},applied:0,started:false,wait:false};NET.moves=[];NET.team=[];NET.bans=[];render()}
 function onMsg(m){
   if(m.t==='init'){if(!G.on)startOn(1,NET.code,m.seed);return}
   if(m.t==='cnt'){NET.nspec=m.n;if(G.on)render();return}
   if(!G.on)return;
-  if(m.t==='team'){NET.team[m.s]=m.team;specSend(m);chk()}
+  if(m.t==='ban'){NET.bans[m.s]=m.list;specSend(m);chkBan()}
+  else if(m.t==='team'){NET.team[m.s]=m.team;specSend(m);chk()}
   else if(m.t==='mv'){NET.moves.push(m.m);specSend(m);pump()}
 }
+function netBan(list){NET.bans[G.me]=list;try{NET.conn.send({t:'ban',s:G.me,list});specSend({t:'ban',s:G.me,list})}catch(e){G.dr.bdone=false;return netErr(e)}render();chkBan()}
+function chkBan(){const b=NET.bans||[];if(G.dr&&G.dr.phase==='ban'&&G.dr.bdone&&b[0]&&b[1]){G.dr.bans=[...new Set([...b[0],...b[1]])];G.dr.phase='reveal';render()}}
 function chk(){const t=NET.team||[];if(G.dr&&G.dr.done&&t[0]&&t[1]){G.dr.tm=[t[0],t[1]];build()}}
 function netTeam(t){
   G.dr.done=true;NET.team[G.me]=t;
@@ -413,10 +417,13 @@ function sendMv(m){
   NET.moves.push(m);G.wait=true;pump();
 }
 const pts=a=>a.reduce((s,i)=>s+CH[i%100].pt,0);
-function dpick(i){const d=G.dr,b=i%100,k=d.pk.findIndex(x=>x%100===b);if(k>=0){const same=d.pk[k]===i;d.pk.splice(k,1);if(same){render();return}}if(d.pk.length<3&&pts(d.pk)+CH[b].pt<=10)d.pk.push(i);render()}
+function dban(i){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;const k=d.bn.indexOf(i);if(k>=0)d.bn.splice(k,1);else if(d.bn.length<2)d.bn.push(i);render()}
+function dbanok(){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;d.bdone=true;netBan(d.bn.slice())}
+function dpick(i){const d=G.dr,b=i%100;if(d.bans&&d.bans.includes(b))return;const k=d.pk.findIndex(x=>x%100===b);if(k>=0){const same=d.pk[k]===i;d.pk.splice(k,1);if(same){render();return}}if(d.pk.length<3&&pts(d.pk)+CH[b].pt<=10)d.pk.push(i);render()}
 function rndTeam(){for(;;){const a=CH.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);if(pts(a)<=10)return a}}
 function dok(){const d=G.dr;d.tm[d.p]=d.pk.slice();if(G.ai){d.tm[1]=rndTeam();return build()}netTeam(d.pk.slice())}
-function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();G.dr=null;if(G.ai)beginPhase(0);else{seedRng(G.seed);G.f=Math.random()<.5?0:1;G.coin={r:G.f===0?'h':'t'};G.started=false;render()}}
+function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();G.dr=null;if(!G.ai)seedRng(G.seed);G.f=Math.random()<.5?0:1;fairStart();G.coin={r:G.f===0?'h':'t'};G.started=false;render()}
+function fairStart(){G.S[1-G.f].forEach(u=>{if(!u.sm)u.en=Math.min(5,u.en+1)});lg('後手補償:後手方每位角色初始氣 +1')}
 const Pu=u=>u.ch.id==='x'&&G.R<=3?1.2:1,bst=r=>r>=8&&(r-8)%12<5,B=()=>bst(G.R)?2:1;
 const atkOf=u=>(u.atk+u.bonus)*Pu(u)*B(),defOf=(u,k)=>Math.max(0,(u[k]*Pu(u)*B()+u.adj[k]-u.deb.filter(d=>d.k===k).reduce((s,d)=>s+d.v,0))*(1-(u.dfm||0)));
 const alive=a=>a.filter(u=>u.hp>0),real=a=>alive(a).filter(u=>!u.sm),sd=u=>u.side?'🔴':'🔵',lab=u=>sd(u)+u.n,lg=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,60)};
@@ -683,6 +690,9 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v1.7',d:'2026/12/05',t:'先後手公平與 BAN 位',items:[
+ ['先後手','單人對電腦也改成隨機決定先後手(各 50%),會先顯示結果。為了平衡先手優勢,後手方每位角色的初始氣 +1。'],
+ ['BAN 位(連線)','連線對戰在選角前多了 BAN 位:雙方同時選擇最多 2 位要禁用的角色,也可以不 BAN。都選完才會公開,被 BAN 的角色雙方都不能選,接著才開始選角。']]},
 {v:'v1.6',d:'2026/12/05',t:'介面大小設定',items:[
  ['介面大小','主選單右上角的 ⚙(戰鬥選單裡的「介面大小」)可以調整整個畫面的大小:小 88%、標準 100%、大 115%、特大 130%,設定會被記住。']]},
 {v:'v1.5',d:'2026/12/05',t:'效果說明與介面',items:[
@@ -851,15 +861,18 @@ function render(){
   if(G.coin){ov.style.display='flex';const c=G.coin;
     ov.innerHTML=c.r===null?`<h1>拋銀幣</h1><p style="text-align:center">正面 = 玩家1 先手,反面 = 玩家2 先手</p><button onclick="flipCoin()">🪙 拋!</button>`
     :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
-    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">玩家${c.r==='h'?1:2} 先手(你是玩家${G.me+1})</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
+    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small></p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
   if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
   if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
-  if(G.dr){const d=G.dr,pk=d.pk;
+  if(G.dr){const d=G.dr,pk=d.pk,bn=d.bans||[];
+    if(d.phase==='ban'&&d.bdone){ov.style.display='flex';ov.innerHTML=`<h1>等待對手…</h1><p style="text-align:center">房間 ${G.code}<br>已送出你的 BAN 位,等待對手完成。</p>`;return}
+    if(d.phase==='reveal'){const nm=a=>a.length?a.map(i=>CH[i].n).join('、'):'(沒有 BAN)';ov.style.display='flex';ov.innerHTML=`<h1>BAN 結果</h1><p style="text-align:center">你 BAN:${nm(NET.bans[G.me]||[])}<br>對手 BAN:${nm(NET.bans[1-G.me]||[])}<br><br>被 BAN 的角色雙方都不能選。</p><button onclick="G.dr.phase='pick';render()">開始選角</button>`;return}
+    if(d.phase==='ban'){ov.style.display='none';app.innerHTML=`<div class="bar"><span>BAN 位</span><span>${d.bn.length}/2</span></div><p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">先選擇最多 2 位要禁用的角色(也可以不 BAN)。雙方同時選擇,都選完才會公開,被 BAN 的角色雙方都不能選。</p>`+CH.map((c,i)=>`<div class="rc ${d.bn.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="dban(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${d.bn.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button onclick="dbanok()">${d.bn.length?'確認 BAN ('+d.bn.length+')':'不 BAN,直接確認'}</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
     if(d.done){ov.style.display='flex';ov.innerHTML=`<h1>等待對手選角…</h1><p style="text-align:center">房間 ${G.code}</p>`;return}
     if(d.cover){ov.style.display='flex';ov.innerHTML=`<h1>玩家2 選角</h1><p style="text-align:center">把手機交給玩家2,選 3 位英雄,別偷看。</p><button onclick="G.dr.cover=false;render()">開始選角</button>`;return}
     ov.style.display='none';
     app.innerHTML=`<div class="bar"><span>你選角</span><span>${pk.length}/3 · ${pts(pk)}/10 點</span></div>`+
-      CH.map((c,i)=>`<div class="rc ${pk.includes(i)||pk.includes(i+100)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="dpick(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();dpick(${i+100})">我修院先出</button>${pk.includes(i+100)?' ✔先出:我修院':pk.includes(i)?' ✔先出:德川':''}`:''}</div></div>`).join('')+
+      CH.map((c,i)=>`<div class="rc ${pk.includes(i)||pk.includes(i+100)?'on':''}${bn.includes(i)?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn.includes(i)?'':`onclick="dpick(${i})"`}><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn.includes(i)?' 🚫BAN':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn.includes(i)?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();dpick(${i+100})">我修院先出</button>${pk.includes(i+100)?' ✔先出:我修院':pk.includes(i)?' ✔先出:德川':''}`:''}</div></div>`).join('')+
       `<button ${pk.length<3?'disabled':''} onclick="dok()">確認陣容</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
   ov.style.display='none';
   const V=hs(),aiT=waitPh(),u=!aiT&&G.sel!==null?G.S[G.p][G.sel]:null,tg=u&&G.mode&&!G.mode.ally;
