@@ -316,7 +316,7 @@ let G={menu:true},gid=0,NET={};
 const _rnd=Math.random;
 function seedRng(s){let a=s>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function unseed(){Math.random=_rnd}
-function exitNet(){try{NET.unsub&&NET.unsub()}catch(e){}if(NET.host&&NET.doc){try{NET.doc.delete().catch(()=>{})}catch(e){}}if(NET.spec&&NET.doc&&NET.canW!==false){const d0=NET.doc;try{d0.get().then(s=>{if(s.exists)return d0.update({nspec:Math.max(0,(s.data().nspec||1)-1)})}).catch(()=>{})}catch(e){}}if(NET.doc&&!NET.host&&!NET.spec&&NET.me!==undefined){try{NET.doc.update({left:true}).catch(()=>{})}catch(e){}}if(NET.doc&&NET.doc.close){const d1=NET.doc;setTimeout(()=>d1.close(),800)}NET={db:NET.db,canW:NET.canW};unseed()}
+function exitNet(){try{NET.unsub&&NET.unsub()}catch(e){}if(NET.p3){if(NET.p3.iv)clearInterval(NET.p3.iv);if(!NET.p3.host&&NET.doc){try{NET.doc.update({['w_'+NET.p3.cid]:{s:-1,n:1e9}}).catch(()=>{})}catch(e){}}}if(NET.host&&NET.doc){try{NET.doc.delete().catch(()=>{})}catch(e){}}if(NET.spec&&NET.doc&&NET.canW!==false){const d0=NET.doc;try{d0.get().then(s=>{if(s.exists)return d0.update({nspec:Math.max(0,(s.data().nspec||1)-1)})}).catch(()=>{})}catch(e){}}if(NET.doc&&!NET.host&&!NET.spec&&NET.me!==undefined){try{NET.doc.update({left:true}).catch(()=>{})}catch(e){}}if(NET.doc&&NET.doc.close){const d1=NET.doc;setTimeout(()=>d1.close(),800)}NET={db:NET.db,canW:NET.canW};unseed()}
 const TIER=[{n:'猴子',pt:1,sk:2},{n:'銀夢民',pt:2,sk:3},{n:'銀夢明星',pt:3,sk:4},{n:'銀夢王',pt:4,sk:5},{n:'銀夢帝',pt:5,sk:6}];
 function start(ai){unseed();G={menu:false,gid:++gid,pm:null,ai,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],cover:false,tm:[]}};render()}
 const lobErr=m=>{G={menu:true,lobby:{st:'choose',err:m}};render()};
@@ -324,6 +324,7 @@ function netErr(e){if(G.on&&G.over&&!G.spec)G.rmGone=true;const m='連線錯誤:
 function lobbyHTML(){
   const L=G.lobby,b=(t,f,g)=>`<button ${g?'class=g ':''}style='width:220px' onclick='${f}'>${t}</button>`;
   if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1);
+  if(L.st==='p3c')return p3cHTML(b);
   if(L.st==='busy')return `<h1>連線中…</h1>`;
   return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間給對手房號,或輸入房號加入、觀戰。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`watchRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
 }
@@ -391,7 +392,7 @@ async function watchRoom(c){
   try{
     const doc=NET.db.doc('games/'+c),s=await doc.get();
     if(!s.exists)return lobErr('找不到房間 '+c);
-    const d=s.data();if(!d.joined)return lobErr('房間還沒有雙方玩家,請等對手加入後再觀戰');
+    const d=s.data();if(d.mode==='p3')return lobErr('3v3 房間不支援觀戰');if(!d.joined)return lobErr('房間還沒有雙方玩家,請等對手加入後再觀戰');
     if((d.nspec||0)>=8)return lobErr('觀戰人數已滿(最多 8 人)');
     if(NET.canW!==false){try{await doc.update({nspec:(d.nspec||0)+1})}catch(e){}}
     NET.doc=doc;NET.host=false;NET.spec=true;NET.nspec=(d.nspec||0)+1;NET.moves=[];NET.unsub=doc.onSnapshot(onDoc,netErr);
@@ -406,7 +407,7 @@ async function joinRoom(c){
   try{
     const doc=NET.db.doc('games/'+c),s=await doc.get();
     if(!s.exists)return lobErr('找不到房間 '+c);
-    const d=s.data();if(d.joined)return lobErr('這個房間已經有人加入了');
+    const d=s.data();if(d.mode==='p3')return joinP3(doc,d,c);if(d.joined)return lobErr('這個房間已經有人加入了');
     await doc.update({joined:true});NET.doc=doc;NET.host=false;NET.unsub=doc.onSnapshot(onDoc,netErr);startOn(1,c,d.seed);
   }catch(e){lobErr('加入失敗:'+(e.code||e.message))}
 }
@@ -415,7 +416,7 @@ function startSpec(c,seed,gen){unseed();G={gen:gen||0,menu:false,gid:++gid,pm:nu
 async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.dr)G.dr.bdone=false;render();netErr(e)}}
 async function reqRematch(){if(!G.on||G.spec||G.rmMe)return;G.rmMe=true;render();try{await NET.doc.update({['rm'+G.me]:true})}catch(e){G.rmMe=false;netErr(e)}}
 function onDoc(snap){
-  if(!snap.exists)return;const d=snap.data(),g0=G;
+  if(!snap.exists)return;const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);
   if(G.lobby&&G.lobby.st==='wait'&&d.joined)return startOn(0,G.lobby.code,d.seed);
   NET.nspec=d.nspec||0;
   if(!G.on)return;
@@ -437,10 +438,10 @@ function pump(){
   const ms=NET.moves||[];
   while(G.applied<ms.length&&!G.over){const m=ms[G.applied];G.applied++;G.wait=false;applyMv(m)}
 }
-function applyMv(m){if(m.s!==G.p)return;if(m.t==='a')doAct(m.i,m.k,m.j>=100?G.S[G.p][m.j-100]:m.j>=0?G.S[1-G.p][m.j]:null);else doSkip(m.i)}
+function applyMv(m){if(m.s!==G.p)return;if(G.p3&&!p3Valid(m))return;if(m.t==='a')doAct(m.i,m.k,m.j>=100?G.S[G.p][m.j-100]:m.j>=0?G.S[1-G.p][m.j]:null);else doSkip(m.i)}
 async function sendMv(m){
   if(G.wait)return;G.wait=true;G.sel=null;G.mode=null;render();
-  m.s=G.p;
+  m.s=G.p;if(G.p3)return p3Send(m);
   try{await NET.doc.update({moves:(NET.moves||[]).concat([m])})}catch(e){G.wait=false;netErr(e)}
 }
 const pts=a=>a.reduce((s,i)=>s+CH[i%100].pt,0);
@@ -475,7 +476,7 @@ function fairStart(){G.S[1-G.f].forEach(u=>{if(!u.sm)u.en=Math.min(5,u.en+1)});l
 const Pu=u=>u.ch.id==='x'&&G.R<=3?1.2:1,bst=r=>r>=8&&(r-8)%12<5,B=()=>bst(G.R)?2:1;
 const atkOf=u=>(u.atk+u.bonus)*Pu(u)*B()*(u.big>0?2:1),defOf=(u,k)=>Math.max(0,(u[k]*Pu(u)*B()+u.adj[k]-u.deb.filter(d=>d.k===k).reduce((s,d)=>s+d.v,0))*(1-(u.dfm||0)));
 const alive=a=>a.filter(u=>u.hp>0),real=a=>alive(a).filter(u=>!u.sm),sd=u=>u.side?'🔴':'🔵',lab=u=>sd(u)+u.n,lg=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,60)};
-const aiPh=()=>G.ai&&G.p===1,hs=()=>G.ai?0:G.spec?(G.view||0):(G.me||0),waitPh=()=>(G.ai&&G.p===1)||(G.on&&(G.spec||G.p!==G.me||G.wait));
+const aiPh=()=>G.ai&&G.p===1,hs=()=>G.ai?0:G.spec?(G.view||0):(G.me||0),waitPh=()=>(G.ai&&G.p===1)||(G.on&&(G.spec||G.p!==G.me||G.wait||(G.p3&&p3Done())));
 const KM={'雪':'snow','戳':'pierce','干':'curse','喜':'heal','大喜':'buff','缸':'guard','套':'ward','迫真':'true'},EM={snow:'❄️',pierce:'💥',curse:'🌀',heal:'💚',buff:'🌟',guard:'🛡️',ward:'🔮',true:'🔥',slash:''},UC={snow:'#7fd0ff',pierce:'#ffb066',curse:'#c79bff',heal:'#6ee08a',buff:'#ffd24d',guard:'#9aa7b5',ward:'#6fd3c0',true:'#ff6a55'};let CURA=null;
 let CURS=null;
 const SKFX={tiao:['bounce','⚽'],nie:['choke','💢'],ban:['rise','🍌🍫🍌'],bi:['rain','💊💊💊'],cos:['spin','🎭'],ult:['burst','🎁💰🎁'],
@@ -725,14 +726,14 @@ async function aiPhase(){
   if(G.over||!alive(G.S[1]).some(x=>!x.acted))break}
   if(!G.over){await sleep(500);if(G.gid===my)endTurn()}
 }
-function pickMe(i){if(G.over||waitPh()||G.hide)return;if(G.mode&&G.mode.ally){const a=G.S[G.p][i];if(a.hp>0)run(G.mode.k,a);return}const u=G.S[G.p][i];if(u.hp<=0||u.acted)return;G.sel=i;G.mode=null;render()}
+function pickMe(i){if(G.over||waitPh()||G.hide)return;if(G.mode&&G.mode.ally){const a=G.S[G.p][i];if(a.hp>0)run(G.mode.k,a);return}const u=G.S[G.p][i];if(u.hp<=0||u.acted)return;if(G.p3&&i!==G.myIdx)return;G.sel=i;G.mode=null;render()}
 function pickAct(k){const u=G.S[G.p][G.sel];if(k>=0&&!ES(u,k).t)return run(k,null);if(k>=0&&ES(u,k).t===2){G.mode={k,ally:true};return render()}G.mode={k};render()}
 function pickFoe(j){if(!G.mode||G.mode.ally||G.over||waitPh())return;const t=G.S[1-G.p][j],me=G.S[G.p][G.sel];if(t.hp<=0)return;if(t.air>0){lg('空氣狀態,選不到');return render()}if(me.taunt&&me.taunt.hp>0&&t!==me.taunt){lg('被嘲諷!只能攻擊'+me.taunt.n);return render()}run(G.mode.k,t)}
 function skip(){if(waitPh()||G.sel===null)return;{const su=G.S[G.p][G.sel];if(su.taunt&&su.taunt.hp>0&&su.taunt.ch.id==='sin'){lg('被嘲諷!不能跳過,必須先攻擊'+su.taunt.n);return render()}}if(G.on)return sendMv({t:'s',i:G.sel});doSkip(G.sel)}
-function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');G.sel=null;G.mode=null;if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
+function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
 function run(k,t){if(G.on)return sendMv({t:'a',i:G.sel,k,j:t?(t.side===G.p?100+G.S[G.p].indexOf(t):G.S[1-G.p].indexOf(t)):-1});doAct(G.sel,k,t)}
 function doAct(si,k,t){
-  const u0=G.S[G.p][si];perform(u0,k,t);if(u0.xa>0&&u0.hp>0){u0.xa--;u0.acted=false;lg(lab(u0)+' 額外行動')}G.sel=null;G.mode=null;check();
+  const u0=G.S[G.p][si];perform(u0,k,t);if(u0.xa>0&&u0.hp>0){u0.xa--;u0.acted=false;lg(lab(u0)+' 額外行動')}if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}check();
   if(G.over)return render();
   if(alive(G.S[G.p]).every(u=>u.acted))return endTurn();
   render();
@@ -753,6 +754,12 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.1',d:'2026/12/11',t:'3v3 對戰',items:[
+ ['新模式','主選單新增「3v3 對戰」:一人建立房間,房號顯示在畫面右上角,其他玩家輸入房號加入(也可直接從連線對戰輸入房號)。6 位玩家各操作 1 位英雄,藍隊對紅隊。'],
+ ['電腦補位','人數不夠時,房主可在空位按「＋電腦」,並可切換強度:簡單(隨機)、普通、困難(會評估擊殺、治療與控制)。'],
+ ['BAN 位與選角','每隊由隊上第一位真人玩家擔任隊長,BAN 最多 2 位角色,雙方都完成才公開。接著每人選 1 位英雄,不限點數,隊友已選的角色不能重複。'],
+ ['戰鬥','各隊階段中,每位玩家只操作自己的英雄,全員出手後換對方。玩家出手超過 60 秒或離線,由電腦代打。結束後房主可按「回到房間」再來一場。'],
+ ['限制','3v3 暫不支援觀戰。']]},
 {v:'v2.0',d:'2026/12/11',t:'新銀夢王:胖達哥、葛城蓮',items:[
  ['新角色','新增銀夢王(4 點)胖達哥與葛城蓮。'],
  ['胖達哥','能力值為 0,開局隨機複製對面一位角色的持久力、撅力、缸、套、技能與被動(頭像與名字不變,戰報會顯示複製了誰;對面若是胖達哥則不會被複製)。07三毛王之首:我方全員持久力 +20%、技能傷害 +10%(含胖達哥自己,在複製之後計算)。'],
@@ -912,7 +919,7 @@ function pmHTML(){
 }
 const flashHTML=()=>{const f=G.flash;if(!f)return '';const a=Date.now()-f.t;if(a>550)return '';return `<div class="sf" style="--c:${f.c};--d:-${a}ms"></div>`};
 const koHTML=()=>{if(!G.over||!G.overAt)return '';const a=Date.now()-G.overAt;if(a>2300)return '';const w=G.over==='勝利!'||(G.spec&&G.over.includes('獲勝')),c=w?'#ffd24d':'#8a93a0';return `<div class="ko" style="--c:${c};--d:-${a}ms"><div class="kf"></div><i class="kr"></i><i class="kr r2"></i><i class="kr r3"></i>${PT.map(p=>`<i class="kp" style="--x:${p[0]*5}px;--y:${p[1]*5}px"></i>`).join('')}<div class="kt">${w?'K.O.!':'DEFEAT'}</div><div class="ks">${w?'撃破!':'敗北…'}</div></div>`};
-const rmBtn=()=>{if(typeof reqRematch!=='function'||!G.on||G.spec)return '';if(G.over!=='勝利!'&&G.over!=='敗北…')return '';if(G.rmGone)return '<p style="text-align:center">對手已離開房間</p>';const t=G.rmMe?'等待對手同意…':G.rmOpp?'接受再戰(對手想再戰)':'再戰';return `<button ${G.rmMe?'disabled':''} onclick="reqRematch()">${t}</button>`};
+const rmBtn=()=>{if(typeof reqRematch!=='function'||!G.on||G.spec)return '';if(G.over!=='勝利!'&&G.over!=='敗北…')return '';if(G.p3)return '<button onclick="p3Lobby()">返回大廳</button>';if(G.rmGone)return '<p style="text-align:center">對手已離開房間</p>';const t=G.rmMe?'等待對手同意…':G.rmOpp?'接受再戰(對手想再戰)':'再戰';return `<button ${G.rmMe?'disabled':''} onclick="reqRematch()">${t}</button>`};
 const endHTML=()=>{const w=G.over==='勝利!',l=G.over==='敗北…';const conf=w?Array.from({length:24},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;animation-delay:${(i%8)*.25}s;animation-duration:${2.4+(i%5)*.4}s">${['🎉','✨','⭐','🎊'][i%4]}</i>`).join(''):'';return `${conf}<h1 class="${w?'vt':l?'dt':''}">${G.over}</h1>${w?'<p style="text-align:center">恭喜你獲得勝利!</p>':''}${rmBtn()}<button onclick="G={menu:true};render()">回主選單</button>`};
 function finishFx(){G.shake={t:Date.now(),big:true};G.S.flat().forEach(u=>{if(u.hp>0&&!u.sm)vfx(u,'buff','rise','✨🎉✨',CCOL[u.ch.id])})}
 const yjHTML=V=>{if(!G.S||!G.S[1-V]||!G.S[1-V].some(x=>x.yj>0&&x.hp>0))return '';const t=Date.now(),L=[[8,12,-6],[60,30,4],[20,52,-3],[55,66,6],[10,80,-4]];return `<div class="yjc">${L.map((l,i)=>`<span style="left:${l[0]}%;top:${l[1]}%;--r:${l[2]}deg;animation-delay:-${(t+i*370)%1800}ms">YAJU &amp; U</span>`).join('')}<span class="yjb">YAJU &amp; U</span></div>`};
@@ -940,13 +947,14 @@ function render(){
   if(G.fx)G.fx=G.fx.filter(f=>Date.now()-f.t<1700);
   if(G.menu&&!G.lobby&&NET.doc)exitNet();
   const ov=$('ov'),app=$('app');ov.className='';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="設定" onclick="G.pm='set';render()">⚙️</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu&&G.lobby&&G.lobby.st==='p3')return p3Render();
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="設定" onclick="G.pm='set';render()">⚙️</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
     ov.innerHTML=c.r===null?`<h1>拋銀幣</h1><p style="text-align:center">正面 = 玩家1 先手,反面 = 玩家2 先手</p><button onclick="flipCoin()">🪙 拋!</button>`
     :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
-    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small>${(G.pre||[]).map(s=>'<br><b>'+s+'</b>').join('')}</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
+    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small>${(G.pre||[]).map(s=>'<br><b>'+s+'</b>').join('')}</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump();if(G.p3)p3Tick()">開始戰鬥</button>`;return}
   if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
   if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
   if(G.dr){const d=G.dr,pk=d.pk,bn=d.bans||[];
@@ -964,20 +972,236 @@ function render(){
   let panel='<div>點金框單位行動。全員行動完換對方。</div>';
   if(G.over)panel='<div>戰鬥結束!</div>';
   else if(G.spec)panel=`<div>觀戰中 · ${G.p===0?'藍方':'紅方'}行動中</div><div class="btns"><button class="ghost" onclick="G.view=1-(G.view||0);render()">換邊檢視</button></div>`;
-  else if(aiT)panel='<div>對手行動中…</div>';
+  else if(aiT)panel=G.p3?p3WaitTxt():'<div>對手行動中…</div>';
   else if(u){
     panel=`<div><b>${u.e} ${u.n}</b>${u.ch.id==='yuk'?` ❄${u.sg}/800`:''}:${G.mode?(G.mode.ally?'點一位隊友':'點紅框的敵人'):'選擇行動'}${u.taunt&&u.taunt.hp>0?'(被嘲諷,只能打'+u.taunt.n+')':''}</div><div class="btns"><button class="bs" ${u.flaw>0?'disabled':''} onclick="pickAct(-1)"><b>普攻</b><small>撅力 ${Math.round(atkOf(u))}</small></button>`+
         u.sk.map((s0,k)=>{const s=ES(u,k),cost=costOf(u,s),cool=G.R<u.rd[k],lk=u.lk.some(l=>l.i===k)||(s.id==='crash'&&u.nolic),nsg=s.rq==='sg'&&u.sg<200,fl=u.flaw>0&&s.atk,bad=u.sil>0||u.en<cost||cool||lk||nsg||fl;return `<button ${bad?'disabled':''} style="--ac:${AC[s.a.split('·')[0]]||'#d9a441'}" onclick="pickAct(${k})"><i class="cg">${cost}</i><b>${s.n}</b><small>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${cool?`<span class="rs">第${u.rd[k]}回合可用</span>`:(u.sil>0||lk)?'<span class="rs">被封</span>':nsg?'<span class="rs">能量不足</span>':fl?'<span class="rs">破綻中</span>':u.en<cost?'<span class="rs">氣不足</span>':''}</small><small>${s.d}</small></button>`}).join('')+
     `<button class="ghost" onclick="skip()">跳過本回合</button><button class="ghost" onclick="G.sel=null;G.mode=null;render()">取消</button></div>`;
   }
-  app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):aiT?'對手回合':'你的回合'}</span><button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
+  app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):G.p3?(G.p===G.me?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):G.p3?(G.p===G.me?'我方回合':'對方回合'):aiT?'對手回合':'你的回合'}</span>${G.code?`<span class="tp" style="background:rgba(255,255,255,.18);color:#fff;font-size:11px;margin-right:6px">房號 ${G.code}</span>`:''}<button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
   ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="rl">${G.spec?(V===0?'紅方':'藍方'):'對手'}</div><div class="row er">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
-  <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}</div><div class="row mr">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
+  <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+G.S[V][G.myIdx].e+G.S[V][G.myIdx].n:''}</div><div class="row mr">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||i===G.myIdx)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
   <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${flashHTML()}${koHTML()}${yjHTML(V)}`;
   const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';if(!sh&&G.S[1-V]&&G.S[1-V].some(x=>x.yj>0&&x.hp>0)){app.className='yj';app.style.animationDelay='-'+(Date.now()%300)+'ms'}
 }
 applyUi();
 render();
+</script>
+<script>
+/* ===== 3v3 對戰 ===== */
+const LVN=['','簡單','普通','困難'];
+const p3U=o=>{try{return Promise.resolve(NET.doc.update(o)).catch(netErr)}catch(e){netErr(e)}};
+const p3W=o=>setTimeout(()=>{if(NET.doc&&NET.p3)p3U(o)},0);
+const p3Name=i=>{const s=NET.p3.d.slots[i];return s.k==='h'?(s.nm||'玩家'):s.k==='a'?'電腦':'空位'};
+const capOf=sd=>{const sl=NET.p3.d.slots;for(let i=sd*3;i<sd*3+3;i++)if(sl[i].k==='h')return i;return -1};
+const p3Done=()=>{const m=G.S&&G.S[G.me]&&G.S[G.me][G.myIdx];return !m||m.hp<=0||m.acted};
+function p3WaitTxt(){const m=G.S[G.me][G.myIdx];if(G.p!==G.me)return '<div>對方行動中…</div>';if(!m||m.hp<=0)return '<div>你的角色已倒下,等待戰鬥結束…</div>';return '<div>你已行動,等待隊友…</div>'}
+function p3cHTML(b){const L=G.lobby;return `<h1>3v3 對戰</h1><p style='text-align:center'>${L.err||'6 位玩家各操作 1 位英雄,每隊先 BAN 2 位。<br>人數不夠可由房主加入電腦(可選強度)。'}</p>`+b('建立房間','createP3()')+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間','joinRoom(rc.value)')+b('返回','G={menu:true};render()',1)}
+const rid=()=>Math.floor(_rnd()*1e9).toString(36);
+const newP3=(cid,host,code,gen)=>({cid,host,code,gen:gen||0,hw:{},gone:{},hm:[],hq:{},trs:{},ps:{},n:0,myq:[],bn:[],sel:null,d:null});
+async function createP3(){
+  G={menu:true,lobby:{st:'busy'}};render();
+  if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
+  if(NET.canW===false)return lobErr('你沒有寫入權限,無法建立房間');
+  try{
+    let code,doc;
+    for(let i=0;i<6;i++){code=String(1000+(_rnd()*9000|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
+    const cid=rid();
+    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:'房主'},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
+    NET.doc=doc;NET.host=true;NET.p3=newP3(cid,true,code,0);
+    NET.unsub=doc.onSnapshot(onDoc,netErr);
+    G={menu:true,lobby:{st:'p3'}};render();
+  }catch(e){lobErr('建立失敗:'+(e.code||e.message))}
+}
+function joinP3(doc,d,code){
+  if(d.ph!=='lobby')return lobErr('這個房間已經開始遊戲了');
+  if(d.slots.every(x=>x.k!=='e'))return lobErr('房間座位已滿');
+  const cid=rid();
+  NET.doc=doc;NET.host=false;NET.p3=newP3(cid,false,code,d.gen||0);NET.p3.n=1;
+  NET.unsub=doc.onSnapshot(onDoc,netErr);
+  G={menu:true,lobby:{st:'p3'}};render();
+  p3U({['w_'+cid]:{s:d.slots.findIndex(x=>x.k==='e'),n:1}});
+}
+function p3Ed(f){const P=NET.p3;if(!P||!P.host||!P.d||P.d.ph!=='lobby')return;const sl=P.d.slots.map(x=>Object.assign({},x));f(sl);p3U({slots:sl})}
+function p3Sit(i){const P=NET.p3,d=P&&P.d;if(!d||d.ph!=='lobby')return;
+  if(P.host)p3Ed(sl=>{if(sl[i].k!=='e')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]={k:'e'};sl[i]={k:'h',cid:P.cid,nm:'房主'}});
+  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n}})}}
+const p3Add=i=>p3Ed(sl=>{if(sl[i].k==='e')sl[i]={k:'a',lv:2}});
+const p3Lv=i=>p3Ed(sl=>{if(sl[i].k==='a')sl[i].lv=sl[i].lv%3+1});
+const p3Clr=i=>p3Ed(sl=>{if(sl[i].k==='a')sl[i]={k:'e'}});
+function p3Start(){const P=NET.p3,d=P.d,sl=d.slots;if(!P.host||d.ph!=='lobby'||sl.some(x=>x.k==='e')||P.seat<0)return;
+  P.hm=[];P.hq={};P.trs={};P.bn=[];P.sel=null;
+  const o={ph:'ban',bt0:null,bt1:null,bans:null,tm0:null,tm1:null,moves:[]};
+  for(let i=0;i<6;i++){o['pk'+i]=null;o['q'+i]=[]}
+  for(let s=0;s<2;s++)if(capOf(s)<0)o['bt'+s]=CH.map((_,x)=>x).sort(()=>_rnd()-.5).slice(0,2);
+  p3U(o)}
+function p3Lobby(){const P=NET.p3;if(!P)return;P.lobPend=false;if(P.host)p3Back();G={menu:true,lobby:{st:'p3'}};render()}
+function p3Back(){const P=NET.p3;if(!P||!P.host)return;P.hm=[];P.hq={};
+  const o={ph:'lobby',moves:[],seed:(_rnd()*2147483647)|0,gen:(P.d.gen||0)+1,bt0:null,bt1:null,bans:null,tm0:null,tm1:null};
+  for(let i=0;i<6;i++){o['pk'+i]=null;o['q'+i]=[]}
+  p3U(o)}
+function p3Ban(i){const P=NET.p3,k=P.bn.indexOf(i);if(k>=0)P.bn.splice(k,1);else if(P.bn.length<2)P.bn.push(i);render()}
+function p3BanOk(){const P=NET.p3,sd=P.seat<3?0:1;p3U({['bt'+sd]:P.bn.slice()})}
+function p3Pick(i){const P=NET.p3,d=P.d;if(d.ph!=='pick'||d['pk'+P.seat]!=null)return;const b=i%100;if((d.bans||[]).includes(b))return;
+  const sd=P.seat<3?0:1;for(let s=sd*3;s<sd*3+3;s++)if(s!==P.seat&&d['pk'+s]!=null&&d['pk'+s]%100===b)return;
+  P.sel=P.sel===i?null:i;render()}
+function p3PickOk(){const P=NET.p3;if(P.sel==null)return;p3U({['pk'+P.seat]:P.sel})}
+function p3LobbyHTML(){
+  const P=NET.p3,d=P.d,sl=d.slots,me=P.seat,host=P.host,sb='min-width:0;padding:5px 10px;font-size:12px';
+  const seat=i=>{const s=sl[i];let h;
+    if(s.k==='h')h=`<b>👤 ${s.nm||'玩家'}${i===me?'(你)':''}</b>`+(i===me?'':'<small style="opacity:.7">真人玩家</small>');
+    else if(s.k==='a')h=`<b>🤖 電腦</b>`+(host?`<button class="g" style="${sb}" onclick="p3Lv(${i})">強度:${LVN[s.lv]} ▸</button><button class="g" style="${sb}" onclick="p3Clr(${i})">移除</button>`:`<small>強度:${LVN[s.lv]}</small>`);
+    else h=`<small style="opacity:.6">空位</small><button style="${sb}" onclick="p3Sit(${i})">坐這裡</button>`+(host?`<button class="g" style="${sb}" onclick="p3Add(${i})">＋電腦</button>`:'');
+    return `<div style="background:rgba(0,0,0,.25);border:2px solid ${i===me?'var(--gold)':'rgba(255,255,255,.08)'};border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;min-height:92px;justify-content:center">${h}</div>`};
+  const col=(t,c,a)=>`<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;color:${c}">${t}</div>${[0,1,2].map(x=>seat(a+x)).join('')}</div>`;
+  const full=sl.every(x=>x.k!=='e')&&me>=0;
+  return `<h1 style="margin-top:34px">3v3 對戰</h1><p style="text-align:center">把房號 <b style="color:#ffd24d;font-size:18px">${P.code}</b> 告訴朋友。<br>點空位入座;人數不夠由房主加入電腦。<br><small>每位玩家操作 1 位英雄,每隊由隊長 BAN 2 位。<br>出手超過 60 秒或離線時,由電腦代打。</small></p><div style="display:flex;gap:10px;width:100%;max-width:440px">${col('🔵 藍隊','#8ec9ff',0)}${col('🔴 紅隊','#ff9a8a',3)}</div>`+(host?`<button ${full?'':'disabled'} onclick="p3Start()">開始遊戲${full?'':'(座位未滿)'}</button>`:`<p style="text-align:center">${me<0?'請先點一個空位入座':'等待房主開始…'}</p>`)+`<button class="g" onclick="G={menu:true};render()">離開房間</button>`;
+}
+function p3Render(){
+  const ov=$('ov'),app=$('app'),P=NET.p3,d=P&&P.d;ov.className='';app.className='';
+  if(G.pm){ov.style.display='flex';ov.className='pg';ov.innerHTML=pmHTML();return}
+  const code=P?P.code:'';
+  const badge=`<div style="position:fixed;top:12px;right:12px;z-index:11;background:var(--gold);color:#2a2118;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.4)">房號 ${code}</div>`;
+  const wait=(t,p)=>{ov.style.display='flex';ov.innerHTML=badge+`<h1>${t}</h1><p style="text-align:center">${p||''}</p><button class="g" onclick="G={menu:true};render()">離開房間</button>`};
+  if(!d)return wait('連線中…');
+  const sl=d.slots,me=P.seat;
+  if(d.ph==='lobby'){ov.style.display='flex';ov.className='pg';ov.innerHTML=badge+p3LobbyHTML();return}
+  if(me<0)return wait('本局你未入座','請等房主開下一場。');
+  if(d.ph==='play')return wait('等待房主回到大廳…','房主返回大廳後,就能在大廳重新開始遊戲。');
+  const sd=me<3?0:1,cap=capOf(sd),bans=d.bans||[];
+  const bar=(t,r)=>`<div class="bar"><span>${t}</span><span>${r}</span><span style="margin-left:auto;font-weight:700">房號 ${code}</span></div>`;
+  const hero=`<button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">離開房間</button>`;
+  if(d.ph==='ban'){
+    if(d['bt'+sd])return wait('等待對方隊伍…','你們隊已完成 BAN 位。');
+    if(cap!==me)return wait('隊長選擇 BAN 位中…','隊長:'+p3Name(cap)+'(隊上第一位真人玩家)');
+    ov.style.display='none';
+    app.innerHTML=bar('BAN 位(你是隊長)',P.bn.length+'/2')+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">你是本隊隊長,請選擇最多 2 位要禁用的角色(也可以不 BAN)。雙方都選完才會公開,被 BAN 的角色雙方都不能選。</p>`+CH.map((c,i)=>`<div class="rc ${P.bn.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="p3Ban(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${P.bn.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button onclick="p3BanOk()">${P.bn.length?'確認 BAN ('+P.bn.length+')':'不 BAN,直接確認'}</button>`+hero;
+    return}
+  if(d.ph==='pick'){
+    if(d['pk'+me]!=null)return wait('等待其他玩家選角…',sl.map((s,i)=>`${i<3?'🔵':'🔴'}${p3Name(i)} ${d['pk'+i]!=null?'✔':'…'}`).join('<br>'));
+    const mates=[];for(let s=sd*3;s<sd*3+3;s++)if(s!==me&&d['pk'+s]!=null)mates.push(d['pk'+s]%100);
+    ov.style.display='none';
+    app.innerHTML=bar('選擇你的英雄',P.sel==null?'尚未選擇':CH[P.sel%100].n)+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">🚫 被 BAN:${bans.length?bans.map(i=>CH[i].n).join('、'):'(無)'}<br>每人選 1 位英雄,不限點數;隊友已選的角色不能重複選。</p>`+CH.map((c,i)=>{const bn=bans.includes(i),mt=mates.includes(i),on=P.sel!=null&&P.sel%100===i;
+      return `<div class="rc ${on?'on':''}${bn||mt?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn||mt?'':`onclick="p3Pick(${i})"`}><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn?' 🚫BAN':mt?' (隊友已選)':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn&&!mt?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();p3Pick(${i+100})">我修院先出</button>${on?(P.sel>=100?' ✔先出:我修院':' ✔先出:德川'):''}`:''}</div></div>`}).join('')+`<button ${P.sel==null?'disabled':''} onclick="p3PickOk()">確認選擇</button>`+hero;
+    return}
+  wait('準備中…');
+}
+function p3Doc(d){
+  const P=NET.p3;if(!P)return;P.d=d;
+  if((d.gen||0)>(P.gen||0)){P.gen=d.gen;P.started=null;P.sel=null;P.bn=[];P.myq=[];P.trs={};P.ps={};unseed();if(P.iv){clearInterval(P.iv);P.iv=null}if(G.p3&&G.over&&!P.host)P.lobPend=true;else G={menu:true,lobby:{st:'p3'}}}
+  if(P.lobPend&&d.ph!=='lobby'){P.lobPend=false;G={menu:true,lobby:{st:'p3'}}}
+  const sl=d.slots||[];P.seat=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);
+  if(P.host)p3Host(d,sl);
+  if(d.ph==='play'&&P.seat>=0&&P.started!==(d.gen||0)){P.started=d.gen||0;return startP3(d)}
+  if(G.p3&&G.on){NET.moves=d.moves||[];pump();if(P.host)p3Tick()}
+  if(G.menu&&G.lobby&&G.lobby.st==='p3')render();
+}
+function p3Push(m){const P=NET.p3;P.hm.push(m);if(P.fl)return;P.fl=1;setTimeout(()=>{P.fl=0;if(NET.doc&&NET.p3)p3U({moves:P.hm.slice()})},0)}
+function p3Host(d,sl){
+  const P=NET.p3,gn=d.gen||0,once=k=>{const key=gn+k;if(P.trs[key])return false;P.trs[key]=1;return true};
+  Object.keys(d).forEach(k=>{if(k.slice(0,2)==='w_'&&d[k]&&d[k].s<0)P.gone[k.slice(2)]=1});
+  if(d.ph==='lobby'){
+    const ns=sl.map(x=>Object.assign({},x));let ch=false;
+    Object.keys(d).forEach(k=>{if(k.slice(0,2)!=='w_')return;const cid=k.slice(2),w=d[k];if(!w||P.hw[cid]===w.n)return;P.hw[cid]=w.n;
+      const cur=ns.findIndex(x=>x.k==='h'&&x.cid===cid);
+      if(w.s<0){if(cur>=0){ns[cur]={k:'e'};ch=true}return}
+      if(ns[w.s]&&ns[w.s].k==='e'){if(cur>=0)ns[cur]={k:'e'};ns[w.s]={k:'h',cid,nm:'玩家'+cid.slice(-3)};ch=true}});
+    if(ch)p3W({slots:ns});
+  }else if(d.ph==='ban'&&d.bt0&&d.bt1){
+    if(once('pick')){const bans=Array.from(new Set(d.bt0.concat(d.bt1))),o={ph:'pick',bans};
+      for(let s=0;s<2;s++){const used=[];for(let i=0;i<3;i++){const seat=s*3+i;if(sl[seat].k!=='a')continue;
+        const pool=CH.map((_,x)=>x).filter(x=>!bans.includes(x)&&!used.includes(x)),x=pool[_rnd()*pool.length|0];used.push(x);o['pk'+seat]=x}}
+      p3W(o)}
+  }else if(d.ph==='pick'&&[0,1,2,3,4,5].every(i=>d['pk'+i]!=null)){
+    if(once('play'))p3W({ph:'play',tm0:[d.pk0,d.pk1,d.pk2],tm1:[d.pk3,d.pk4,d.pk5]});
+  }else if(d.ph==='play'){
+    for(let seat=0;seat<6;seat++){if(seat===P.seat||sl[seat].k!=='h')continue;
+      const arr=d['q'+seat]||[],st=P.hq[seat]||0;
+      if(arr.length>st){P.hq[seat]=arr.length;for(let q=st;q<arr.length;q++){const m=arr[q];if(m&&m.i===seat%3&&m.s===(seat<3?0:1))p3Push(m)}}}
+  }
+}
+function startP3(d){
+  const P=NET.p3;unseed();const seat=P.seat;
+  G={gen:d.gen||0,menu:false,gid:++gid,pm:null,ai:false,on:true,p3:true,me:seat<3?0:1,seat,myIdx:seat%3,code:P.code,seed:d.seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],tm:[d.tm0,d.tm1]},applied:0,started:false,wait:false};
+  NET.moves=[];P.myq=[];P.ps={};
+  if(P.host&&!P.iv)P.iv=setInterval(p3Tick,1000);
+  build();
+}
+async function p3Send(m){
+  const P=NET.p3,ap=G.applied;
+  setTimeout(()=>{if(G.p3&&G.wait&&G.applied===ap){G.wait=false;render()}},8000);
+  if(P.host)return p3Push(m);
+  P.myq=(P.myq||[]).concat([m]);
+  try{await NET.doc.update({['q'+G.seat]:P.myq})}catch(e){G.wait=false;netErr(e)}
+}
+function p3Valid(m){
+  const u=G.S[G.p][m.i];if(!u||u.hp<=0||u.sm||u.acted)return false;
+  if(m.t==='a'){
+    const t=m.j>=100?G.S[G.p][m.j-100]:m.j>=0?G.S[1-G.p][m.j]:null;
+    if(m.k>=0&&(!u.sk[m.k]||!canUse(u,m.k)))return false;
+    if(m.k<0&&u.flaw>0)return false;
+    if((m.k<0||ES(u,m.k).t)&&(!t||t.hp<=0))return false;
+  }
+  if(NET.p3&&NET.p3.ps)delete NET.p3.ps[G.p*3+m.i];
+  return true;
+}
+function p3Tick(){
+  const P=NET.p3;if(!P||!P.host||!G.p3||!G.started||G.over||!P.d||P.d.ph!=='play')return;
+  const ms=NET.moves||[];if(G.applied<ms.length||P.hm.length>ms.length||P.busy)return;
+  const sd=G.p,now=Date.now(),my=G.gid;
+  for(let i=0;i<3;i++){
+    const u=G.S[sd][i];if(!u)continue;const seat=sd*3+i,s=P.d.slots[seat];
+    if(!(u.hp>0&&!u.sm&&!u.acted)){delete P.ps[seat];continue}
+    if(P.ps[seat]==null)P.ps[seat]=now;
+    const ai=s.k==='a',away=s.k==='h'&&(P.gone[s.cid]?now-P.ps[seat]>1500:now-P.ps[seat]>60000);
+    if(!ai&&!away)continue;
+    const ap=G.applied;P.busy=true;
+    setTimeout(()=>{P.busy=false;if(!G.p3||G.over||G.gid!==my||G.applied!==ap||G.p!==sd)return;
+      const uu=G.S[sd][i];if(!uu||uu.hp<=0||uu.acted)return;
+      const dc=aiPick(uu,ai?s.lv:2);
+      p3Push(dc.skip?{t:'s',i,s:sd}:{t:'a',i,k:dc.k,j:dc.j,s:sd})},ai?900:200);
+    return;
+  }
+}
+const AIH=['ban','cha','resc','ramen','tok2','wo2','beer'];
+function aiPick(u,lv){
+  const sd=u.side,E=G.S[1-sd],A=G.S[sd],en=alive(E),al=alive(A),sk=u.sk,rn=()=>_rnd();
+  const tn=u.taunt&&u.taunt.hp>0&&u.taunt.air<=0?u.taunt:null;
+  const tgs=tn?[tn]:en.filter(f=>f.air<=0);
+  const ok=k=>canUse(u,k)&&!(AIH.includes(sk[k].id)&&!al.some(a=>a.hp<a.mhp*.85))&&!(['cos','tau'].includes(sk[k].id)&&en.every(f=>f.en===0))&&!(ES(u,k).t===1&&!tgs.length);
+  const us=sk.map((_,k)=>k).filter(ok),canN=u.flaw<=0&&tgs.length>0;
+  const opts=us.slice();if(canN)opts.push(-1);
+  if(!opts.length)return{skip:1};
+  const lowA=()=>al.slice().sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];
+  const est=(k,t)=>{if(k<0)return atkOf(u)*100/(100+defOf(t,'pd'));const s=ES(u,k),m=s.d.match(/(\d+)\D{0,4}?傷/),b=m?+m[1]:0;if(!b)return 0;return /迫真/.test(s.a)||/^\d+迫真/.test(s.d)?b:b*100/(100+defOf(t,/雪/.test(s.a)?'md':'pd'))};
+  const sc=(k,t)=>{
+    if(k<0){let v=est(k,t);if(v>=t.hp)v+=150;return v+(1-t.hp/t.mhp)*20-(t.inv>0?300:0)-(t.msm>0?60:0)}
+    const s=ES(u,k);let v=0;
+    if(s.t===1){v=est(k,t);if(v>=t.hp)v+=250;v+=(1-t.hp/t.mhp)*40+t.atk*.3;if(/暈眩|沉默|昏睡|封鎖|只能普攻|無慈悲|鎖喉/.test(s.d)&&t.stun<=0&&t.sil<=0)v+=60;if(t.inv>0)v-=300;if(t.msm>0&&/戳/.test(s.a))v-=80}
+    else if(s.t===2){const a=lowA();v=(1-a.hp/a.mhp)*260}
+    else{
+      if(/回復|護盾|減傷|智將/.test(s.d))v+=al.reduce((x,a)=>x+(1-a.hp/a.mhp),0)*130+20;
+      if(/(傷害\+|傷害×|×5|×2)/.test(s.d)&&!/^敵/.test(s.d))v+=70;
+      if(/^敵(全體|全員)/.test(s.d)){const m=s.d.match(/(\d+)\D{0,4}?傷/);v+=(m?+m[1]*.7*en.length:0)+(/暈眩|−|降/.test(s.d)?60:0)}
+      if(v===0)v=25;
+    }
+    return v+(s.o?100:0)-costOf(u,s)*2};
+  const best=k=>tgs.slice().sort((a,b)=>sc(k,b)-sc(k,a))[0];
+  const pt=k=>{
+    const s=k<0?null:ES(u,k);
+    if(s&&s.t===0)return -1;
+    if(s&&s.t===2)return 100+A.indexOf(lowA());
+    let t;
+    if(lv<=1)t=tgs[rn()*tgs.length|0];
+    else if(lv===2){const low=tgs.slice().sort((a,b)=>a.hp-b.hp);t=s&&s.id==='bi'?(tgs.find(f=>f.sil<=0)||low[0]):s&&s.id==='sui'?(tgs.find(f=>f.stun<=0)||low[0]):low[0]}
+    else t=best(k);
+    return E.indexOf(t)};
+  let k;
+  if(lv<=1)k=opts[rn()*opts.length|0];
+  else if(lv===2){const ui=us.find(x=>sk[x].id==='ult');k=ui!==undefined?ui:(us.length&&rn()<.8?us[rn()*us.length|0]:-1);if(k===-1&&!canN)k=us[0]}
+  else{let b=-1e9;opts.forEach(x=>{const s=x<0?null:ES(u,x),t=(s&&s.t!==1)?null:best(x),v=sc(x,t)*(.92+rn()*.16);if(v>b){b=v;k=x}})}
+  return{k,j:pt(k)};
+}
 </script>
 </body>
 </html>
