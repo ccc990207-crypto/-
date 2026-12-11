@@ -171,11 +171,16 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 #ov .ib .nd{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#e0332a;border:2px solid #17352f}
 .hc .inf{position:absolute;top:-9px;left:-6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;z-index:3}
 .rc.bn{opacity:.35;filter:grayscale(1)}
+.hc.big{scale:1.14;z-index:2}
+.yj{animation:yjs .3s linear infinite}@keyframes yjs{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,-2px)}}
+.yjc{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.yjc span{position:absolute;font-weight:900;font-size:30px;letter-spacing:2px;color:#fff;-webkit-text-stroke:1px #000;text-shadow:0 0 10px #ff4d4d,0 3px 0 #000;transform:rotate(var(--r));animation:yjf 1.8s ease-in-out infinite;white-space:nowrap}
+@keyframes yjf{0%,100%{opacity:.15;scale:.9}50%{opacity:1;scale:1.15}}
+.yjc .yjb{left:0;right:0;bottom:16%;text-align:center;font-size:26px;transform:none;background:rgba(0,0,0,.55);padding:4px 0;-webkit-text-stroke:0;animation:none}
 </style>
 </head>
 <body>
 <div id="app"></div><div id="ov"></div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const CH=[
@@ -286,140 +291,97 @@ fm:[
 {id:'worth',n:'值了！',a:'干',c:2,nx:5,t:1,atk:1,d:'偷取目標一項增益與部分護盾,並造成20戳傷'},
 {id:'flaw',n:'是故意的',a:'大喜',c:3,nx:5,t:0,d:'2回合破綻百出:不能攻擊,受到傷害或控制時免疫並反擊100迫真傷;沒被攻擊則全隊回復70'},
 {id:'nine',n:'九轉大腸',a:'干·雪',c:2,nx:7,t:1,atk:1,d:'中毒:每回合40雪傷(無視防禦),3回合;期間撅力−30%'},
-{id:'wash',n:'在清洗的過程中，我保留了一部分（原味）(池沼)',a:'大喜·干',c:5,nx:7,o:7,t:0,d:'清除我方負面效果與敵方護盾,洗掉的狀態化為陳年污垢:敵全體每回合50迫真傷,3回合'}]}
+{id:'wash',n:'在清洗的過程中，我保留了一部分（原味）(池沼)',a:'大喜·干',c:5,nx:7,o:7,t:0,d:'清除我方負面效果與敵方護盾,洗掉的狀態化為陳年污垢:敵全體每回合50迫真傷,3回合'}]},
+{id:'ringo',n:'〈林檎王〉羊',e:'🍎',tr:'銀夢王',ro:'射',pt:4,hp:777,atk:200,pd:70,md:70,ps:'【林檎王】每開局有10%的機率給對方全員餵毒林檎,中招的人氣量會全部消失。<br>【三毛王之一】永久提升我方角色20%的普攻傷害。',sk:[
+{id:'ringo1',n:'林檎汁濺射',a:'戳',c:2,nx:6,t:0,d:'對敵全體造成150戳傷,30%機率使敵全體無慈悲2回合'},
+{id:'ringo2',n:'金金爆裂術',a:'迫真',c:2,nx:6,t:1,d:'200迫真傷;5%機率捏爆目標金金(雙防永久−50%,每個角色只能被捏爆一次)'},
+{id:'ringo3',n:'林檎王的讚賞',a:'戳',c:3,nx:6,t:0,d:'兩個讚隨機按在敵方兩名角色身上,各150戳傷,各50%昏睡2回合'},
+{id:'ringo4',n:'羊巨',a:'大喜',c:3,nx:9,t:0,d:'停止行動1回合;下回合持久力+30%,撅力與技能傷害×2持續3回合(角色卡變大)'},
+{id:'ringoult',n:'〈林檎王〉羊帝(池沼)',a:'大喜·喜·干',c:5,nx:11,o:11,t:0,d:'3回合不可選中,每回合為我方全員回150持久力,我方技能普攻傷害+50%;敵方畫面抖動並出現YAJU & U字幕'}]}
 ];
 const mk=(s,c,f)=>{const F=c.fm?c.fm[f||0]:c,A=c.fm?c.fm[1-(f||0)]:null,h=c.id==='x'?1350:F.hp;
   const o={side:s,ch:c,n:F.n,e:F.e,ro:F.ro||c.ro,hp:h,mhp:h,atk:F.atk,pd:F.pd,md:F.md,sk:F.sk,en:2,adj:{pd:0,md:0},deb:[],bonus:0,stun:0,sil:0,dot:[],amp:1,sh:c.id==='park'?50:0,lk:[],air:0,fs:0,xa:0,mk:null,hc:0,shl:0,rf:0,nolic:false,cam:null,gain:0,pend:false,stk:0,tb:[],taunt:null,sm:false,own:null,acted:false,used:false,rd:F.sk.map(x=>x.o||1),
-  sg:0,snx:0,sbn:0,pb:0,inv:0,gen:0,dr:[],miss:0,dfm:0,msm:0,nm:0,flaw:0,thumb:0,pit:0,ctl:0,aura:c.id==='zhou',dt:null,vg:-9,hx2:false,mk2:null,whipN:0};
+  sg:0,snx:0,sbn:0,pb:0,inv:0,gen:0,dr:[],miss:0,dfm:0,msm:0,nm:0,flaw:0,thumb:0,pit:0,ctl:0,aura:c.id==='zhou',dt:null,vg:-9,hx2:false,mk2:null,whipN:0,nb:0,big:0,jp:0,di:0,yj:0,crush:false};
   if(A)o.alt={n:A.n,e:A.e,ro:A.ro,hp:A.hp,mhp:A.hp,atk:A.atk,pd:A.pd,md:A.md,sk:A.sk,rd:A.sk.map(x=>x.o||1)};
   return o};
 let G={menu:true},gid=0,NET={};
 const _rnd=Math.random;
 function seedRng(s){let a=s>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function unseed(){Math.random=_rnd}
-function exitNet(){try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}NET={};unseed()}
+function exitNet(){try{NET.unsub&&NET.unsub()}catch(e){}if(NET.host&&NET.doc){try{NET.doc.delete().catch(()=>{})}catch(e){}}if(NET.spec&&NET.doc&&NET.canW!==false){const d0=NET.doc;try{d0.get().then(s=>{if(s.exists)return d0.update({nspec:Math.max(0,(s.data().nspec||1)-1)})}).catch(()=>{})}catch(e){}}NET={db:NET.db,canW:NET.canW};unseed()}
 const TIER=[{n:'猴子',pt:1,sk:2},{n:'銀夢民',pt:2,sk:3},{n:'銀夢明星',pt:3,sk:4},{n:'銀夢王',pt:4,sk:5},{n:'銀夢帝',pt:5,sk:6}];
 function start(ai){unseed();G={menu:false,gid:++gid,pm:null,ai,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],cover:false,tm:[]}};render()}
 const lobErr=m=>{G={menu:true,lobby:{st:'choose',err:m}};render()};
-function netErr(e){const m='連線錯誤:'+((e&&(e.type||e.code||e.message))||e);if(G.log){lg('⚠'+m);G.wait=false;render()}else lobErr(m)}
+function netErr(e){const m='連線錯誤:'+(e.code||e.message);if(G.log){lg('⚠'+m);G.wait=false;render()}else lobErr(m)}
 function lobbyHTML(){
   const L=G.lobby,b=(t,f,g)=>`<button ${g?'class=g ':''}style='width:220px' onclick='${f}'>${t}</button>`;
-  if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>觀戰的朋友也用這個房號。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1);
+  if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1);
   if(L.st==='busy')return `<h1>連線中…</h1>`;
-  return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間後把房號給對手,或輸入對手的房號加入。<br>想看別人打,輸入房號按「觀戰房間」。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`specRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
+  return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間給對手房號,或輸入房號加入。<br>需要從發布頁面開啟,且有寫入權限。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`watchRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
 }
-const PID='ginmu-duel-';
-const specSend=m=>(NET.specs||[]).forEach(c=>{try{c.send(m)}catch(e){}});
-function specCnt(){NET.nspec=(NET.specs||[]).length;specSend({t:'cnt',n:NET.nspec});try{NET.conn&&NET.conn.send({t:'cnt',n:NET.nspec})}catch(e){}if(G.on)render()}
-function wire(c){
-  NET.conn=c;
-  c.on('data',onMsg);
-  c.on('close',()=>{if(G.on){if(!G.over){G.over='對手已離線';specSend({t:'end',txt:'玩家已離線'})}else G.rmGone=true;render()}});
-  c.on('error',netErr);
+async function netInit(){
+  if(NET.db)return true;
+  if(typeof claude==='undefined'||!claude.use)return false;
+  try{const u=await claude.use('user'),db=await claude.use('db');if(!db)return false;NET.db=db;NET.canW=u?await u.can('data.write'):null;return true}catch(e){return false}
 }
 async function createRoom(){
   G={menu:true,lobby:{st:'busy'}};render();
-  if(typeof Peer==='undefined')return lobErr('無法載入連線元件,請檢查網路後重新整理');
-  const code=String(1000+(_rnd()*9000|0)),seed=(_rnd()*2147483647)|0;
-  const peer=new Peer(PID+code);NET.peer=peer;NET.host=true;NET.code=code;NET.seed=seed;NET.specs=[];NET.team=[];NET.moves=[];
-  peer.on('open',()=>{G={menu:true,lobby:{st:'wait',code}};render()});
-  peer.on('connection',c=>{
-    if(c.metadata&&c.metadata.role==='spec'){
-      if(NET.specs.length>=8){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>{try{c.close()}catch(e){}},300)});return}
-      c.on('open',()=>{NET.specs.push(c);c.send({t:'snap',seed:NET.seed,teams:NET.team||[],moves:NET.moves||[]});specCnt()});
-      c.on('close',()=>{NET.specs=NET.specs.filter(x=>x!==c);specCnt()});
-      return;
-    }
-    if(NET.conn){c.close();return}
-    wire(c);
-    c.on('open',()=>{c.send({t:'init',seed});startOn(0,code,seed)});
-  });
-  peer.on('error',e=>{
-    if(G.on)return netErr(e);
-    if(e.type==='unavailable-id'){exitNet();return createRoom()}
-    lobErr('連線失敗:'+e.type);
-  });
+  if(!await netInit())return lobErr('連線功能不可用(需要發布後的頁面、登入並有寫入權限)');
+  if(NET.canW===false)return lobErr('你沒有寫入權限,無法建立房間');
+  try{
+    let code,doc;
+    for(let i=0;i<6;i++){code=String(1000+(_rnd()*9000|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
+    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now()});
+    NET.doc=doc;NET.host=true;NET.unsub=doc.onSnapshot(onDoc,netErr);
+    G={menu:true,lobby:{st:'wait',code}};render();
+  }catch(e){lobErr('建立失敗:'+(e.code||e.message))}
+}
+async function watchRoom(c){
+  c=String(c||'').trim();if(!/^\d{4}$/.test(c))return lobErr('請輸入 4 位數字房號');
+  G={menu:true,lobby:{st:'busy'}};render();
+  if(!await netInit())return lobErr('連線功能不可用(需要發布後的頁面、登入並有寫入權限)');
+  try{
+    const doc=NET.db.doc('games/'+c),s=await doc.get();
+    if(!s.exists)return lobErr('找不到房間 '+c);
+    const d=s.data();if(!d.joined)return lobErr('房間還沒有雙方玩家,請等對手加入後再觀戰');
+    if((d.nspec||0)>=8)return lobErr('觀戰人數已滿(最多 8 人)');
+    if(NET.canW!==false){try{await doc.update({nspec:(d.nspec||0)+1})}catch(e){}}
+    NET.doc=doc;NET.host=false;NET.spec=true;NET.nspec=(d.nspec||0)+1;NET.moves=[];NET.unsub=doc.onSnapshot(onDoc,netErr);
+    unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,spec:true,view:0,me:0,code:c,seed:d.seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],tm:[]},applied:0,started:false,wait:false};render();
+  }catch(e){lobErr('觀戰失敗:'+(e.code||e.message))}
 }
 async function joinRoom(c){
   c=String(c||'').trim();if(!/^\d{4}$/.test(c))return lobErr('請輸入 4 位數字房號');
   G={menu:true,lobby:{st:'busy'}};render();
-  if(typeof Peer==='undefined')return lobErr('無法載入連線元件,請檢查網路後重新整理');
-  const peer=new Peer();NET.peer=peer;NET.host=false;NET.code=c;
-  const to=setTimeout(()=>{if(!G.on)lobErr('找不到房間或連線逾時')},15000);
-  peer.on('error',e=>{clearTimeout(to);if(G.on)return netErr(e);lobErr(e.type==='peer-unavailable'?'找不到房間 '+c:'連線失敗:'+e.type)});
-  peer.on('open',()=>{const conn=peer.connect(PID+c,{reliable:true});wire(conn);conn.on('open',()=>clearTimeout(to))});
+  if(!await netInit())return lobErr('連線功能不可用(需要發布後的頁面、登入並有寫入權限)');
+  if(NET.canW===false)return lobErr('你沒有寫入權限,無法加入房間');
+  try{
+    const doc=NET.db.doc('games/'+c),s=await doc.get();
+    if(!s.exists)return lobErr('找不到房間 '+c);
+    const d=s.data();if(d.joined)return lobErr('這個房間已經有人加入了');
+    await doc.update({joined:true});NET.doc=doc;NET.host=false;NET.unsub=doc.onSnapshot(onDoc,netErr);startOn(1,c,d.seed);
+  }catch(e){lobErr('加入失敗:'+(e.code||e.message))}
 }
-async function specRoom(c){
-  c=String(c||'').trim();if(!/^\d{4}$/.test(c))return lobErr('請輸入 4 位數字房號');
-  G={menu:true,lobby:{st:'busy'}};render();
-  if(typeof Peer==='undefined')return lobErr('無法載入連線元件,請檢查網路後重新整理');
-  const peer=new Peer();NET.peer=peer;NET.host=false;NET.code=c;NET.spec=true;
-  const to=setTimeout(()=>{if(!G.on)lobErr('找不到房間或連線逾時')},15000);
-  peer.on('error',e=>{clearTimeout(to);if(G.on)return netErr(e);lobErr(e.type==='peer-unavailable'?'找不到房間 '+c:'連線失敗:'+e.type)});
-  peer.on('open',()=>{
-    const conn=peer.connect(PID+c,{reliable:true,metadata:{role:'spec'}});NET.conn=conn;
-    conn.on('data',onSpecMsg);
-    conn.on('close',()=>{if(G.on&&!G.over){G.over='房主已離線';render()}});
-    conn.on('error',netErr);
-    conn.on('open',()=>clearTimeout(to));
-  });
-}
-function onSpecMsg(m){
-  if(m.t==='full')return lobErr('觀戰人數已滿');
-  if(m.t==='snap'){if(!G.spec)startSpec(m);return}
-  if(!G.spec)return;
-  if(m.t==='team'){NET.team[m.s]=m.team;chkSpec()}
-  else if(m.t==='mv'){NET.moves.push(m.m);pump()}
-  else if(m.t==='end'){G.over=m.txt;render()}
-  else if(m.t==='cnt'){NET.nspec=m.n;render()}
-  else if(m.t==='again'){startSpec({seed:m.seed,moves:[],teams:[]})}
-}
-function startSpec(snap){
-  unseed();
-  G={menu:false,gid:++gid,pm:null,ai:false,on:true,spec:true,me:0,view:0,code:NET.code,seed:snap.seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['進入觀戰'],fx:[],f:0,coin:null,S:[[],[]],dr:null,applied:0,started:false,wait:false};
-  NET.moves=(snap.moves||[]).slice();NET.team=(snap.teams||[]).slice();
-  chkSpec();render();
-}
-function chkSpec(){const t=NET.team||[];if(G.spec&&!G.started&&t[0]&&t[1])buildSpec()}
-function buildSpec(){
-  const t=NET.team;
-  G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();
-  seedRng(G.seed);G.f=Math.random()<.5?0:1;fairStart();G.started=true;G.ff=true;
-  beginPhase(G.f);pump();
-  G.ff=false;G.cut=null;G.flash=null;G.shake=null;G.fx=[];
-  render();
-}
-function startOn(side,code,seed){unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false,phase:'ban',bn:[],bdone:false,bans:[]},applied:0,started:false,wait:false};NET.moves=[];NET.team=[];NET.bans=[];render()}
-function reqRematch(){if(!G.on||G.spec||G.rmMe||G.rmGone)return;G.rmMe=true;try{NET.conn.send({t:'rm'})}catch(e){return netErr(e)}chkRematch();render()}
-function chkRematch(){if(NET.host&&G.rmMe&&G.rmOpp){const seed=(_rnd()*2147483647)|0;NET.seed=seed;try{NET.conn.send({t:'again',seed});specSend({t:'again',seed})}catch(e){return netErr(e)}startOn(0,NET.code,seed)}}
-function onMsg(m){
-  if(m.t==='again'){startOn(1,NET.code,m.seed);return}
-  if(m.t==='rm'){if(G.on){G.rmOpp=true;chkRematch();render()}return}
-  if(m.t==='init'){if(!G.on)startOn(1,NET.code,m.seed);return}
-  if(m.t==='cnt'){NET.nspec=m.n;if(G.on)render();return}
+function startOn(side,code,seed){unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false},applied:0,started:false,wait:false};NET.moves=[];render()}
+function onDoc(snap){
+  if(!snap.exists)return;const d=snap.data();
+  if(G.lobby&&G.lobby.st==='wait'&&d.joined)return startOn(0,G.lobby.code,d.seed);
+  NET.nspec=d.nspec||0;
   if(!G.on)return;
-  if(m.t==='ban'){NET.bans[m.s]=m.list;specSend(m);chkBan()}
-  else if(m.t==='team'){NET.team[m.s]=m.team;specSend(m);chk()}
-  else if(m.t==='mv'){NET.moves.push(m.m);specSend(m);pump()}
+  if(G.dr&&d.t0&&d.t1){G.dr.tm=[d.t0,d.t1];build();if(G.spec){G.coin=null;G.started=true;beginPhase(G.f)}}
+  NET.moves=d.moves||[];pump();if(G.spec&&G.started)render();
 }
-function netBan(list){NET.bans[G.me]=list;try{NET.conn.send({t:'ban',s:G.me,list});specSend({t:'ban',s:G.me,list})}catch(e){G.dr.bdone=false;return netErr(e)}render();chkBan()}
-function chkBan(){const b=NET.bans||[];if(G.dr&&G.dr.phase==='ban'&&G.dr.bdone&&b[0]&&b[1]){G.dr.bans=[...new Set([...b[0],...b[1]])];G.dr.phase='reveal';render()}}
-function chk(){const t=NET.team||[];if(G.dr&&G.dr.done&&t[0]&&t[1]){G.dr.tm=[t[0],t[1]];build()}}
-function netTeam(t){
-  G.dr.done=true;NET.team[G.me]=t;
-  try{NET.conn.send({t:'team',s:G.me,team:t});specSend({t:'team',s:G.me,team:t})}catch(e){G.dr.done=false;return netErr(e)}
-  render();chk();
-}
+async function netTeam(t){G.dr.done=true;render();try{await NET.doc.update({['t'+G.me]:t})}catch(e){G.dr.done=false;netErr(e)}}
 function pump(){
   if(!G.on||!G.started||G.over)return;
   const ms=NET.moves||[];
   while(G.applied<ms.length&&!G.over){const m=ms[G.applied];G.applied++;G.wait=false;applyMv(m)}
 }
 function applyMv(m){if(m.s!==G.p)return;if(m.t==='a')doAct(m.i,m.k,m.j>=100?G.S[G.p][m.j-100]:m.j>=0?G.S[1-G.p][m.j]:null);else doSkip(m.i)}
-function sendMv(m){
-  if(G.wait)return;G.sel=null;G.mode=null;m.s=G.p;
-  try{NET.conn.send({t:'mv',m});specSend({t:'mv',m})}catch(e){return netErr(e)}
-  NET.moves.push(m);G.wait=true;pump();
+async function sendMv(m){
+  if(G.wait)return;G.wait=true;G.sel=null;G.mode=null;render();
+  m.s=G.p;
+  try{await NET.doc.update({moves:(NET.moves||[]).concat([m])})}catch(e){G.wait=false;netErr(e)}
 }
 const pts=a=>a.reduce((s,i)=>s+CH[i%100].pt,0);
 function dban(i){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;const k=d.bn.indexOf(i);if(k>=0)d.bn.splice(k,1);else if(d.bn.length<2)d.bn.push(i);render()}
@@ -427,10 +389,11 @@ function dbanok(){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;d.bdone=true;n
 function dpick(i){const d=G.dr,b=i%100;if(d.bans&&d.bans.includes(b))return;const k=d.pk.findIndex(x=>x%100===b);if(k>=0){const same=d.pk[k]===i;d.pk.splice(k,1);if(same){render();return}}if(d.pk.length<3&&pts(d.pk)+CH[b].pt<=10)d.pk.push(i);render()}
 function rndTeam(){for(;;){const a=CH.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);if(pts(a)<=10)return a}}
 function dok(){const d=G.dr;d.tm[d.p]=d.pk.slice();if(G.ai){d.tm[1]=rndTeam();return build()}netTeam(d.pk.slice())}
-function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();G.dr=null;if(!G.ai)seedRng(G.seed);G.f=Math.random()<.5?0:1;fairStart();G.coin={r:G.f===0?'h':'t'};G.started=false;render()}
+function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();G.dr=null;if(!G.ai)seedRng(G.seed);G.f=Math.random()<.5?0:1;fairStart();ringoStart();G.coin={r:G.f===0?'h':'t'};G.started=false;render()}
+function ringoStart(){G.pre=[];G.S.forEach((s,i)=>{if(s.some(u=>u.ch.id==='ringo')&&Math.random()<.1){G.S[1-i].forEach(u=>{u.en=0});const m=(i?'🔴':'🔵')+'〈林檎王〉羊餵了對方全員毒林檎,氣量全部消失!';lg(m);G.pre.push(m)}})}
 function fairStart(){G.S[1-G.f].forEach(u=>{if(!u.sm)u.en=Math.min(5,u.en+1)});lg('後手補償:後手方每位角色初始氣 +1')}
 const Pu=u=>u.ch.id==='x'&&G.R<=3?1.2:1,bst=r=>r>=8&&(r-8)%12<5,B=()=>bst(G.R)?2:1;
-const atkOf=u=>(u.atk+u.bonus)*Pu(u)*B(),defOf=(u,k)=>Math.max(0,(u[k]*Pu(u)*B()+u.adj[k]-u.deb.filter(d=>d.k===k).reduce((s,d)=>s+d.v,0))*(1-(u.dfm||0)));
+const atkOf=u=>(u.atk+u.bonus)*Pu(u)*B()*(u.big>0?2:1),defOf=(u,k)=>Math.max(0,(u[k]*Pu(u)*B()+u.adj[k]-u.deb.filter(d=>d.k===k).reduce((s,d)=>s+d.v,0))*(1-(u.dfm||0)));
 const alive=a=>a.filter(u=>u.hp>0),real=a=>alive(a).filter(u=>!u.sm),sd=u=>u.side?'🔴':'🔵',lab=u=>sd(u)+u.n,lg=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,60)};
 const aiPh=()=>G.ai&&G.p===1,hs=()=>G.ai?0:G.spec?(G.view||0):(G.me||0),waitPh=()=>(G.ai&&G.p===1)||(G.on&&(G.spec||G.p!==G.me||G.wait));
 const KM={'雪':'snow','戳':'pierce','干':'curse','喜':'heal','大喜':'buff','缸':'guard','套':'ward','迫真':'true'},EM={snow:'❄️',pierce:'💥',curse:'🌀',heal:'💚',buff:'🌟',guard:'🛡️',ward:'🔮',true:'🔥',slash:''},UC={snow:'#7fd0ff',pierce:'#ffb066',curse:'#c79bff',heal:'#6ee08a',buff:'#ffd24d',guard:'#9aa7b5',ward:'#6fd3c0',true:'#ff6a55'};let CURA=null;
@@ -441,10 +404,10 @@ sui:['rain','😴💤😴'],cha:['rise','🍵☕🍵'],tau:['burst','👺'],resc
 pil:['burst','🏠'],dom:['burst','🏠🛡️'],snow1:['rain','❄️🔒❄️'],snow2:['fly','❄️❄️❄️'],extr:['fly','❄️💨'],
 pass:['fly','🏃💨'],bike:['fly','🚲'],wrong:['rain','❄️💢❄️'],fist:['multi','👊'],peek:['burst','👀'],wood:['burst','🪵🛡️'],
 gasp:['spin','😵'],shld:['burst','✋🛡️'],mask:['fly','🏍️💥'],fant:['rise','💭🌸💭'],cam:['flash','📷'],aird:['fly','💨💨💨'],
-shot:['fly','⚽'],crash:['fly','🚐💥'],turn:['fly','⚽🔥']};
+shot:['fly','⚽'],crash:['fly','🚐💥'],turn:['fly','⚽🔥'],ringo1:['rain','🍎🍎🍎'],ringo2:['burst','💛💥'],ringo3:['grab','👍👍'],ringo4:['burst','🐏'],ringoult:['burst','🍎👑🍎']};
 const EMS=s=>s.match(/\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu)||[s];
-const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a'};
-const CHB={x:['slash',''],shim:['multi','👊'],bao:['fly','🥊'],karate:['chop','🖐️'],tea:['burst','☕'],imp:['fly','🖋️'],cop:['fly','🔫'],own:['burst','🏠'],stk:['fly','❄️'],ten:['fly','🚲'],kim:['multi','🪵'],park:['burst','🎒'],pho:['flash','📷'],nak:['fly','⚽']};
+const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a',ringo:'#ff4d4d'};
+const CHB={x:['slash',''],shim:['multi','👊'],bao:['fly','🥊'],karate:['chop','🖐️'],tea:['burst','☕'],imp:['fly','🖋️'],cop:['fly','🔫'],own:['burst','🏠'],stk:['fly','❄️'],ten:['fly','🚲'],kim:['multi','🪵'],park:['burst','🎒'],pho:['flash','📷'],nak:['fly','⚽'],ringo:['fly','🍎']};
 const PT=[[44,0],[31,31],[0,44],[-31,31],[-44,0],[-31,-31],[0,-44],[31,-31],[58,-14],[-58,-14],[14,58],[-14,-58]],IM={bounce:.9,grab:.7,fly:.6,rain:.8,rise:.3,burst:.3,spin:.3,chop:.5,flash:.1,multi:.2,slash:.2,choke:.55},CW={slash:'斬!',pierce:'碰!',snow:'凍!',curse:'咒!',heal:'癒!',buff:'強!',guard:'守!',ward:'結界!',true:'迫真!'};
 const vfx=(u,kind,tpl,em,c)=>{const dl=tpl?G.fx.filter(x=>x.u===u&&x.cls==='vx'&&Date.now()-x.t<500).length*.28:0;G.fx.push({u,text:'',cls:'vx',kind,tpl,em,c,dl,t:Date.now()})};
 const skv=(t,a)=>{const c=CCOL[a.ch.id],sp=CURS&&SKFX[CURS],bk=CURA?(KM[CURA]||'slash'):'slash';if(sp)vfx(t,KM[CURA]||'pierce',sp[0],sp[1],c);else{const b=!CURS&&CHB[a.ch.id];if(b)vfx(t,bk,b[0],b[1],c);else vfx(t,bk,undefined,undefined,c)}};
@@ -466,6 +429,7 @@ function switchForm(u){
   const a=u.alt,c={n:u.n,e:u.e,ro:u.ro,hp:u.hp,mhp:u.mhp,atk:u.atk,pd:u.pd,md:u.md,sk:u.sk,rd:u.rd};
   u.n=a.n;u.e=a.e;u.ro=a.ro;u.hp=a.hp;u.mhp=a.mhp;u.atk=a.atk;u.pd=a.pd;u.md=a.md;u.sk=a.sk;u.rd=a.rd;u.alt=c;u.sh+=50;fx(u,'🔄'+u.n,'bf');lg(lab(u)+' 切換為 '+u.n)}
 function postBuild(){
+  G.S.forEach(s=>{if(s.some(u=>u.ch.id==='ringo')){s.forEach(u=>{u.nb=.2});lg('三毛王之一:我方普攻傷害永久+20%')}});
   const bad=id=>id==='kim'||id==='nak';
   G.S.forEach((s,i)=>s.forEach(u=>{if((u.ch.id==='tado'||u.ch.id==='miura')&&G.S[1-i].some(e=>bad(e.ch.id))){u.mhp=Math.round(u.mhp*1.15);u.hp=Math.round(u.hp*1.15);u.pb=.2;lg(lab(u)+' 前輩:對上後輩,持久力+15%、傷害+20%')}}));
 }
@@ -476,7 +440,7 @@ function hit(a,t,base,k,sk,o){
   if(a.miss>0&&Math.random()<.5){fx(a,'未命中','st');lg(`${lab(a)} 攻擊落空`);return 0}
   let m=base*(a.amp>1?a.amp*B():1)*(1+a.stk*.1)*(1+a.pb)*(a.ch.id==='sai'&&a.vg===G.R-1?2:1)*Math.max(.1,1+a.tb.reduce((s,b)=>s+b.v,0));
   if(a.tb.some(b=>b.once))a.tb=a.tb.filter(b=>!b.once);
-  if(sk)m*=B();if(sk&&a.ch.id==='x'&&a.hp<a.mhp*.5)m*=1.3;a.amp=1;
+  if(sk)m*=B();if(!sk)m*=1+(a.nb||0);if(sk&&a.big>0)m*=2;if(sk&&a.ch.id==='x'&&a.hp<a.mhp*.5)m*=1.3;a.amp=1;
   const tr=(TRU.includes(a.ch.id)&&Math.random()<.4)||(o.tr&&Math.random()<o.tr)||o.force||(a.ch.id==='dio'&&!sk)||t.nm>0;
   if(a.ch.id==='nak'&&k==='pd')m*=1.2;
   const rs=RES[t.ch.id];if(!tr&&(k==='md'||k==='avg')&&rs)m*=1-rs;
@@ -593,6 +557,11 @@ function fxExec(id,u,t,al,en,k){
     else if(id==='worth'){const bi=t.tb.findIndex(b=>b.v>0);if(bi>=0){u.tb.push(t.tb.splice(bi,1)[0]);fx(t,'被偷增益','st')}if(t.sh>0){const sx=Math.round(t.sh/2);t.sh-=sx;u.sh+=sx;fx(u,'🛡+'+sx,'bf')}hit(u,t,20,'pd',true)}
     else if(id==='flaw'){u.flaw=2;u.flawHit=false;fx(u,'🌀破綻百出','bf')}
     else if(id==='nine'){t.dot.push({v:40*B(),left:3});t.tb.push({v:-.3,left:3});fx(t,'☠中毒','st')}
+    else if(id==='ringo1'){alive(en).forEach(f=>hit(u,f,150,'pd',true));if(Math.random()<.3){alive(en).forEach(f=>{f.nm=2;fx(f,'無慈悲','st')});lg('林檎汁:敵全體無慈悲2回合')}}
+    else if(id==='ringo2'){const d=hit(u,t,200,'pd',true,{force:1});if(d>0&&t.hp>0&&!t.crush&&Math.random()<.05){t.crush=true;t.dfm=1-(1-t.dfm)*.5;fx(t,'💥金金被捏爆!','st');lg(lab(t)+' 的金金被捏爆了!雙防永久−50%')}}
+    else if(id==='ringo3'){const pool=alive(en).filter(f=>f.air<=0),es=[];while(es.length<2&&pool.length)es.push(pool.splice(Math.random()*pool.length|0,1)[0]);if(!es.length)lg('沒有可以按讚的對象');else{lg(lab(u)+' 把讚按在 '+es.map(lab).join('、')+' 身上');es.forEach(f=>{fx(f,'👍','st');hit(u,f,150,'pd',true);if(f.hp>0&&Math.random()<.5)stunT(f,2,'😴昏睡')})}}
+    else if(id==='ringo4'){u.stun=Math.max(u.stun,1);u.jp=1;fx(u,'🐏羊巨!','bf');lg(lab(u)+' 變成羊巨,休息1回合,下回合持久力+30%、撅力與技能傷害×2')}
+    else if(id==='ringoult'){u.air=3;u.yj=3;u.di=2;alive(al).forEach(a=>{heal(a,150*B());a.tb.push({v:.5,left:3});fx(a,'⚔+50%','bf')});lg(lab(u)+' 羊帝降臨!3回合不可選中,敵方畫面開始抖動')}
     else if(id==='wash'){let n=0;alive(al).forEach(a=>{const c=a.deb.filter(d=>d.v>0).length+(a.stun>0?1:0)+(a.sil>0?1:0)+a.dot.length+a.tb.filter(b=>b.v<0).length;if(c){n+=c;a.deb=a.deb.filter(d=>d.v<=0);a.stun=0;a.sil=0;a.dot=[];a.tb=a.tb.filter(b=>b.v>=0);a.lk=[];a.miss=0;a.taunt=null;a.ctl=0;a.pit=0;fx(a,'✨洗淨','bf')}});alive(en).forEach(f=>{if(f.sh>0){n++;f.sh=0;f.shx=false;fx(f,'護盾被洗掉','st')}});if(n>0)alive(en).forEach(f=>{f.dot.push({v:50*B(),left:3});fx(f,'陳年污垢','st')})}
 }
 function perform(u,k,t){
@@ -620,6 +589,8 @@ function beginPhase(p){
 }
 function roundFx(){
   G.S.flat().forEach(u=>{if(u.hp<=0)return;
+    if(u.jp>0){u.jp=0;u.mhp=Math.round(u.mhp*1.3);u.hp=Math.round(u.hp*1.3);u.big=3;fx(u,'🐏羊巨!持久+30%','bf');lg(lab(u)+' 羊巨!持久力+30%,撅力與技能傷害×2(3回合)')}
+    if(u.di>0){u.di--;alive(G.S[u.side]).forEach(a=>heal(a,150*B()));lg(lab(u)+' 羊帝:我方全員回復150')}
     if(u.ch.id==='park'&&G.R===4){u.mhp=Math.round(u.mhp*1.15);u.hp=Math.round(u.hp*1.15);fx(u,'持久+15%','bf')}
     if(u.fs>0){heal(u,70*B());if(u.fs===1){const l=alive(G.S[u.side]).sort((a,b)=>a.hp-b.hp)[0];l.adj.md+=l.md*.1;fx(l,'套+10%','bf')}}
     if(u.cam){const t=u.cam.t;if(t.hp>0&&t.air<=0)hit(u,t,80,'pd',true);u.cam.left--;if(u.cam.left<=0)u.cam=null}
@@ -638,7 +609,7 @@ function endTurn(){
   if(G.p===G.f)return beginPhase(1-G.f);
   G.R++;
   if(bst(G.R)!==bst(G.R-1)){const on=bst(G.R);G.S.flat().forEach(u=>{u.mhp=on?u.mhp*2:u.mhp/2;if(u.hp>0)u.hp=on?u.hp*2:Math.max(1,Math.ceil(u.hp/2));if(u.alt){u.alt.mhp=on?u.alt.mhp*2:u.alt.mhp/2;u.alt.hp=on?u.alt.hp*2:Math.max(1,Math.ceil(u.alt.hp/2))}});if(on)G.S.flat().forEach(u=>{if(u.hp>0)fx(u,'💥×2','bf')});if(on)G.S.forEach(sd=>{if(alive(sd).some(x=>x.ch.id==='hun'))alive(sd).forEach(a=>{a.tb.push({v:.2,left:5});fx(a,'⚔+20%','bf')})});lg(on?'💥奮起狀態開始!全員撅力、缸、套、持久力 ×2':'奮起狀態結束,持久力回到一般規模')}
-  G.S.flat().forEach(u=>{u.acted=false;u.en=Math.min(5,u.en+1);u.deb.forEach(d=>d.left--);u.deb=u.deb.filter(d=>d.left>0);u.tb.forEach(b=>b.left--);u.tb=u.tb.filter(b=>b.left>0);u.lk.forEach(l=>l.left--);u.lk=u.lk.filter(l=>l.left>0);if(u.air>0)u.air--;if(u.inv>0)u.inv--;if(u.gen>0)u.gen--;u.dr.forEach(b=>b.left--);u.dr=u.dr.filter(b=>b.left>0);if(u.miss>0)u.miss--;if(u.msm>0)u.msm--;if(u.nm>0)u.nm--;if(u.thumb>0)u.thumb--;if(u.pit>0)u.pit--;if(u.ctl>0)u.ctl--;if(u.dt){u.dt.left--;if(u.dt.left<=0||u.dt.hp<=0)u.dt=null}if(u.flaw>0){u.flaw--;if(u.flaw===0&&!u.flawHit&&u.hp>0){alive(G.S[u.side]).forEach(a=>heal(a,70*B()));lg(lab(u)+' 破綻百出結束,全隊回復70')}}if(u.shl>0&&--u.shl===0){u.sh=0;u.rf=0}
+  G.S.flat().forEach(u=>{u.acted=false;u.en=Math.min(5,u.en+1);u.deb.forEach(d=>d.left--);u.deb=u.deb.filter(d=>d.left>0);u.tb.forEach(b=>b.left--);u.tb=u.tb.filter(b=>b.left>0);u.lk.forEach(l=>l.left--);u.lk=u.lk.filter(l=>l.left>0);if(u.air>0)u.air--;if(u.big>0)u.big--;if(u.yj>0)u.yj--;if(u.inv>0)u.inv--;if(u.gen>0)u.gen--;u.dr.forEach(b=>b.left--);u.dr=u.dr.filter(b=>b.left>0);if(u.miss>0)u.miss--;if(u.msm>0)u.msm--;if(u.nm>0)u.nm--;if(u.thumb>0)u.thumb--;if(u.pit>0)u.pit--;if(u.ctl>0)u.ctl--;if(u.dt){u.dt.left--;if(u.dt.left<=0||u.dt.hp<=0)u.dt=null}if(u.flaw>0){u.flaw--;if(u.flaw===0&&!u.flawHit&&u.hp>0){alive(G.S[u.side]).forEach(a=>heal(a,70*B()));lg(lab(u)+' 破綻百出結束,全隊回復70')}}if(u.shl>0&&--u.shl===0){u.sh=0;u.rf=0}
     if(u.hp>0)u.dot.forEach(d=>{dmg(u,d.v);d.left--;if(d.sl&&u.hp>0&&Math.random()<.3){stunT(u,1,'😴昏睡');d.left=0}lg(`${lab(u)} 受持續傷害 ${d.v}`)});u.dot=u.dot.filter(d=>d.left>0)});
   if(G.R>2&&G.R%2===1)G.S.forEach(s=>{if(alive(s).some(u=>u.ch.id==='x')){alive(s).forEach(a=>a.en=Math.min(5,a.en+2));lg('人渣桑:全隊 +2 氣')}});
   if(G.R>=4&&(G.R-1)%3===0)G.S.flat().forEach(u=>{if(u.hp>0&&u.ch.id==='bao'){u.bonus+=4;fx(u,'撅力+4','bf');lg(lab(u)+' 撅力 +4')}});
@@ -695,6 +666,10 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v1.9',d:'2026/12/11',t:'銀夢王登場',items:[
+ ['新角色','新增銀夢王(4 點)〈林檎王〉羊:持久力 777、撅力 200、缸 70、套 70。被動「林檎王」開局 10% 讓對方全員氣量歸零;「三毛王之一」我方普攻傷害永久 +20%。'],
+ ['技能','林檎汁濺射、金金爆裂術、林檎王的讚賞、羊巨,以及池沼〈林檎王〉羊帝(第 11 回合開放)。羊帝發動時,敵方畫面會抖動並出現 YAJU & U 字幕。'],
+ ['實作說明','昏睡設為 2 回合;羊巨的持久力+30% 為永久,×2 效果從休息回合的下一回合起算 3 回合。']]},
 {v:'v1.8',d:'2026/12/05',t:'再戰系統',items:[
  ['再戰','連線對戰結束後,雙方都按「再戰」就會用同一個房間重新開始(重新 BAN 位、選角、決定先後手)。對手離開房間時會顯示提示。觀戰者會自動跟著進入下一場。']]},
 {v:'v1.7',d:'2026/12/05',t:'先後手公平與 BAN 位',items:[
@@ -759,6 +734,9 @@ const FXL=[
 ['👮','靠山',1,'我方被攻擊時自己傷害 +10%(最高 +50%)。'],
 ['❄','食雪量表',1,'雪王子受到雪傷時累積的能量,供他的技能使用。'],
 ['💚','回復×2',1,'下次回復持久力的效果加倍。'],
+['🐏','羊巨',1,'休息一回合後持久力+30%,撅力與技能傷害×2,角色卡變大。'],
+['🍎','羊帝',1,'不可選中、每回合回復持久力、我方傷害+50%;敵方畫面會抖動並出現字幕。'],
+['🥜','金金被捏爆',0,'雙防永久降低 50%,每個角色只會被捏爆一次。'],
 ['💥','奮起狀態',1,'全場撅力、缸、套、持久力 ×2,技能效果加倍。']];
 const statusList=u=>{
   const L=[],P=(i,n,pos,d,l)=>L.push({i,n,pos,d,l});
@@ -793,6 +771,11 @@ const statusList=u=>{
   if(u.ch.id==='yuk')P('❄','食雪量表',1,u.sg+' / 800','');
   if(u.hx2)P('💚','回復×2',1,'下次回復效果加倍','一次');
   if(u.gain>0)P('🛡⬆','偷拍加成',1,'缸 +'+(u.gain*5)+'%','永久');
+  if(u.nb>0)P('⬆','三毛王之一',1,'普攻傷害 +'+Math.round(u.nb*100)+'%','永久');
+  if(u.jp>0)P('🐏','羊巨準備中',1,'休息中,下回合持久力+30%並變大','下回合');
+  if(u.big>0)P('🐏','羊巨',1,'撅力與技能傷害 ×2',u.big+' 回合');
+  if(u.yj>0)P('🍎','羊帝',1,'不可選中,每回合回復150;敵方畫面抖動並出現字幕',u.yj+' 回合');
+  if(u.crush)P('🥜','金金被捏爆',0,'雙防永久降低 50%','永久');
   if(G.R&&bst(G.R))P('💥','奮起狀態',1,'全場數值與技能效果 ×2','奮起期間');
   return L};
 const row=(i,n,pos,d,l)=>`<div style='display:flex;gap:10px;align-items:flex-start;background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;text-align:left'><div style='font-size:22px;min-width:34px;text-align:center'>${i}</div><div style='font-size:12px;line-height:1.55'><b style='color:${pos?'#8cf0a6':'#ff9a8a'}'>${n}</b> <span style='opacity:.7'>${pos?'[正面]':'[負面]'}${l?' · '+l:''}</span><br>${d}</div></div>`;
@@ -839,6 +822,7 @@ const koHTML=()=>{if(!G.over||!G.overAt)return '';const a=Date.now()-G.overAt;if
 const rmBtn=()=>{if(typeof reqRematch!=='function'||!G.on||G.spec)return '';if(G.over!=='勝利!'&&G.over!=='敗北…')return '';if(G.rmGone)return '<p style="text-align:center">對手已離開房間</p>';const t=G.rmMe?'等待對手同意…':G.rmOpp?'接受再戰(對手想再戰)':'再戰';return `<button ${G.rmMe?'disabled':''} onclick="reqRematch()">${t}</button>`};
 const endHTML=()=>{const w=G.over==='勝利!',l=G.over==='敗北…';const conf=w?Array.from({length:24},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;animation-delay:${(i%8)*.25}s;animation-duration:${2.4+(i%5)*.4}s">${['🎉','✨','⭐','🎊'][i%4]}</i>`).join(''):'';return `${conf}<h1 class="${w?'vt':l?'dt':''}">${G.over}</h1>${w?'<p style="text-align:center">恭喜你獲得勝利!</p>':''}${rmBtn()}<button onclick="G={menu:true};render()">回主選單</button>`};
 function finishFx(){G.shake={t:Date.now(),big:true};G.S.flat().forEach(u=>{if(u.hp>0&&!u.sm)vfx(u,'buff','rise','✨🎉✨',CCOL[u.ch.id])})}
+const yjHTML=V=>{if(!G.S||!G.S[1-V]||!G.S[1-V].some(x=>x.yj>0&&x.hp>0))return '';const t=Date.now(),L=[[8,12,-6],[60,30,4],[20,52,-3],[55,66,6],[10,80,-4]];return `<div class="yjc">${L.map((l,i)=>`<span style="left:${l[0]}%;top:${l[1]}%;--r:${l[2]}deg;animation-delay:-${(t+i*370)%1800}ms">YAJU &amp; U</span>`).join('')}<span class="yjb">YAJU &amp; U</span></div>`};
 const cutHTML=()=>{const c=G.cut;if(!c)return '';const a=Date.now()-c.t;if(a>1950)return '';const col=CCOL[c.id]||UC[c.c]||'#ffd24d';return `<div class="ult" style="--uc:${col};--d:-${a}ms"></div><div class="cin" style="--uc:${col};--d:-${a}ms"><div class="band"></div><div class="cem">${c.ce||''}</div><div class="ctx"><small>${c.who}</small><br>${c.text}</div></div>`};
 const HP='<path d="M30 14H60Q72 14 72 26"/><path d="M32 26H64Q76 26 76 38"/><path d="M32 38H62Q74 38 74 50"/><path d="M32 50H54Q64 50 64 58"/><path d="M14 12Q30 -6 52 4"/>';
 const HAND=f=>`<svg class="ch ${f?'ch2':'ch1'}" viewBox="0 0 90 70"><g ${f?'transform="translate(90,0) scale(-1,1)"':''}><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#5b3318" stroke-width="15">${HP}</g><g stroke="#f4cfa4" stroke-width="10.5">${HP}</g></g><rect x="4" y="10" width="30" height="50" rx="10" fill="#f4cfa4" stroke="#5b3318" stroke-width="3"/></g></svg>`;
@@ -853,23 +837,23 @@ const vxs=u=>G.fx.filter(f=>f.u===u&&f.cls==='vx').map(f=>{
 const fl=u=>G.fx.filter(f=>f.u===u&&f.text).map((f,i)=>`<div class="fl ${f.cls}" style="top:${14+i*15}px;animation-delay:-${Date.now()-f.t}ms">${f.text}</div>`).join('');
 function card(u,cls,fn){
   const fxs=G.fx.filter(x=>x.u===u),age=fxs.length?Math.min(...fxs.map(x=>Date.now()-x.t)):0,tt=100*u.hp/u.mhp,ff=u.shown===undefined?tt:u.shown;u.shown=tt;
-  cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'');
-  const tg=(u.sg?'❄'+u.sg:'')+(u.inv>0?'🛡無敵':'')+(u.gen>0?'🧠':'')+(u.dr.length?'🛡↓':'')+(u.miss>0?'🌑':'')+(u.msm>0?'Ⓜ':'')+(u.nm>0?'🩸':'')+(u.dfm>0?'🔻':'')+(u.thumb>0?'👍':'')+(u.pit>0?'💩':'')+(u.ctl>0?'⛓':'')+(u.flaw>0?'🌀':'')+(u.aura?'👑':'')+(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×5':'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.some(b=>b.v>0)?'⬆':'')+(u.tb.some(b=>b.v<0)?'↘':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'');
+  cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'')+(u.big>0?' big':'');
+  const tg=(u.sg?'❄'+u.sg:'')+(u.inv>0?'🛡無敵':'')+(u.gen>0?'🧠':'')+(u.dr.length?'🛡↓':'')+(u.miss>0?'🌑':'')+(u.msm>0?'Ⓜ':'')+(u.nm>0?'🩸':'')+(u.dfm>0?'🔻':'')+(u.thumb>0?'👍':'')+(u.pit>0?'💩':'')+(u.ctl>0?'⛓':'')+(u.flaw>0?'🌀':'')+(u.aura?'👑':'')+(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×5':'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.some(b=>b.v>0)?'⬆':'')+(u.tb.some(b=>b.v<0)?'↘':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.big>0?'🐏':'')+(u.yj>0?'🍎👑':'')+(u.crush?'🥜💥':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'');
   const gm='<span class="ge">'+'●'.repeat(u.en)+'</span><span class="gd">'+'○'.repeat(5-u.en)+'</span>';
   return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:-${age}ms" onclick="${fn}">${fl(u)}${vxs(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${u.e}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${u.hp}<small>/${u.mhp}</small>${u.sh?`<span class="shd">🛡${u.sh}</span>`:''}</div><div class="st"><span>撅${Math.round(atkOf(u))}</span><span>缸${Math.round(defOf(u,'pd'))}</span><span>套${Math.round(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
 }
 function render(){
   if(G.ff)return;
   if(G.fx)G.fx=G.fx.filter(f=>Date.now()-f.t<1700);
-  if(G.menu&&!G.lobby&&NET.peer)exitNet();
+  if(G.menu&&!G.lobby&&NET.doc)exitNet();
   const ov=$('ov'),app=$('app');ov.className='';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="設定" onclick="G.pm='set';render()">⚙️</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 14 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="設定" onclick="G.pm='set';render()">⚙️</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
     ov.innerHTML=c.r===null?`<h1>拋銀幣</h1><p style="text-align:center">正面 = 玩家1 先手,反面 = 玩家2 先手</p><button onclick="flipCoin()">🪙 拋!</button>`
     :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
-    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small></p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
+    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small>${(G.pre||[]).map(s=>'<br><b>'+s+'</b>').join('')}</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump()">開始戰鬥</button>`;return}
   if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
   if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
   if(G.dr){const d=G.dr,pk=d.pk,bn=d.bans||[];
@@ -896,8 +880,8 @@ function render(){
   app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):aiT?'對手回合':'你的回合'}</span><button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
   ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="rl">${G.spec?(V===0?'紅方':'藍方'):'對手'}</div><div class="row er">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
   <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}</div><div class="row mr">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
-  <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${flashHTML()}${koHTML()}`;
-  const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';
+  <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${flashHTML()}${koHTML()}${yjHTML(V)}`;
+  const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';if(!sh&&G.S[1-V]&&G.S[1-V].some(x=>x.yj>0&&x.hp>0)){app.className='yj';app.style.animationDelay='-'+(Date.now()%300)+'ms'}
 }
 applyUi();
 render();
