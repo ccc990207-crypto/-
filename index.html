@@ -297,11 +297,19 @@ fm:[
 {id:'ringo2',n:'金金爆裂術',a:'迫真',c:2,nx:6,t:1,d:'200迫真傷;5%機率捏爆目標金金(雙防永久−50%,每個角色只能被捏爆一次)'},
 {id:'ringo3',n:'林檎王的讚賞',a:'戳',c:3,nx:6,t:0,d:'兩個讚隨機按在敵方兩名角色身上,各150戳傷,各50%昏睡2回合'},
 {id:'ringo4',n:'羊巨',a:'大喜',c:3,nx:9,t:0,d:'停止行動1回合;下回合持久力+30%,撅力與技能傷害×2持續3回合(角色卡變大)'},
-{id:'ringoult',n:'〈林檎王〉羊帝(池沼)',a:'大喜·喜·干',c:5,nx:11,o:11,t:0,d:'3回合不可選中,每回合為我方全員回150持久力,我方技能普攻傷害+50%;敵方畫面抖動並出現YAJU & U字幕'}]}
+{id:'ringoult',n:'〈林檎王〉羊帝(池沼)',a:'大喜·喜·干',c:5,nx:11,o:11,t:0,d:'3回合不可選中,每回合為我方全員回150持久力,我方技能普攻傷害+50%;敵方畫面抖動並出現YAJU & U字幕'}]},
+{id:'panda',n:'胖達哥',e:'🐼',tr:'銀夢王',ro:'無',pt:4,hp:0,atk:0,pd:0,md:0,ps:'【銀夢學博士】開局隨機複製對面的一位角色全部:持久力、撅力、缸、套、技能與被動(頭像與名字不變)<br>【07三毛王之首】永久提升我方角色20%的持久力與10%技能傷害',sk:[]},
+{id:'kat',n:'葛城蓮',e:'🗡️',tr:'銀夢王',ro:'功',pt:4,hp:900,atk:100,pd:80,md:80,ps:'【虐待叔叔】連續三回合攻擊同一個目標後,附帶暈眩1回合(發動後冷卻4回合)<br>【三銃士之一】攻擊有20%機率破防:目標缸−20(2回合)',sk:[
+{id:'battou',n:'拔刀撅',a:'戳',c:2,nx:6,t:1,d:'150戳傷,30%再行動一次。奮起狀態變為「撅合斬」(3氣):橫斬敵全體各100戳傷,各30%無慈悲2回合,30%再行動一次',b:{n:'撅合斬',c:3,t:0}},
+{id:'itto',n:'一刀撅',a:'戳',c:2,nx:5,t:1,d:'150戳傷;目標持久力在50%以下時,追加50戳傷'},
+{id:'strang',n:'悶絕制裁',a:'干',c:3,nx:9,t:1,d:'指定敵人被鎖喉3回合無法行動,期間每回合受70迫真傷;葛城蓮這段時間無敵、不可選中,但也不能行動'},
+{id:'pot',n:'花盆護盾',a:'大喜·喜',c:3,nx:9,t:0,d:'自身獲得100護盾(5回合);護盾被打爆則進入狂暴:傷害×1.5、技能抗性+30%(3回合)'},
+{id:'uncle',n:'叔叔我啊………(池沼)',a:'戳·干',c:5,nx:8,o:8,t:1,d:'200戳傷,60%無慈悲2回合;之後目標畏怖停止行動2回合'}]}
 ];
+const PS_PANDA=CH.find(c=>c.id==='panda').ps;
 const mk=(s,c,f)=>{const F=c.fm?c.fm[f||0]:c,A=c.fm?c.fm[1-(f||0)]:null,h=c.id==='x'?1350:F.hp;
   const o={side:s,ch:c,n:F.n,e:F.e,ro:F.ro||c.ro,hp:h,mhp:h,atk:F.atk,pd:F.pd,md:F.md,sk:F.sk,en:2,adj:{pd:0,md:0},deb:[],bonus:0,stun:0,sil:0,dot:[],amp:1,sh:c.id==='park'?50:0,lk:[],air:0,fs:0,xa:0,mk:null,hc:0,shl:0,rf:0,nolic:false,cam:null,gain:0,pend:false,stk:0,tb:[],taunt:null,sm:false,own:null,acted:false,used:false,rd:F.sk.map(x=>x.o||1),
-  sg:0,snx:0,sbn:0,pb:0,inv:0,gen:0,dr:[],miss:0,dfm:0,msm:0,nm:0,flaw:0,thumb:0,pit:0,ctl:0,aura:c.id==='zhou',dt:null,vg:-9,hx2:false,mk2:null,whipN:0,nb:0,big:0,jp:0,di:0,yj:0,crush:false};
+  sg:0,snx:0,sbn:0,pb:0,inv:0,gen:0,dr:[],miss:0,dfm:0,msm:0,nm:0,flaw:0,thumb:0,pit:0,ctl:0,aura:c.id==='zhou',dt:null,vg:-9,hx2:false,mk2:null,whipN:0,nb:0,big:0,jp:0,di:0,yj:0,crush:false,ab:[],abcd:0,sdb:0,sres:0,pot:0,hold:null,pnd:false};
   if(A)o.alt={n:A.n,e:A.e,ro:A.ro,hp:A.hp,mhp:A.hp,atk:A.atk,pd:A.pd,md:A.md,sk:A.sk,rd:A.sk.map(x=>x.o||1)};
   return o};
 let G={menu:true},gid=0,NET={};
@@ -440,7 +448,27 @@ function dbanok(){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;d.bdone=true;n
 function dpick(i){const d=G.dr,b=i%100;if(d.bans&&d.bans.includes(b))return;const k=d.pk.findIndex(x=>x%100===b);if(k>=0){const same=d.pk[k]===i;d.pk.splice(k,1);if(same){render();return}}if(d.pk.length<3&&pts(d.pk)+CH[b].pt<=10)d.pk.push(i);render()}
 function rndTeam(){for(;;){const a=CH.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);if(pts(a)<=10)return a}}
 function dok(){const d=G.dr;d.tm[d.p]=d.pk.slice();if(G.ai){d.tm[1]=rndTeam();return build()}netTeam(d.pk.slice())}
-function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];postBuild();G.dr=null;if(!G.ai)seedRng(G.seed);G.f=Math.random()<.5?0:1;fairStart();ringoStart();G.coin={r:G.f===0?'h':'t'};G.started=false;render()}
+function katPass(a,t,d,o){
+  if(a.ch.id!=='kat'||t.hp<=0||o.nf)return;
+  let r=a.ab.find(x=>x.t===t);
+  if(!r){r={t,last:G.R,n:1};a.ab.push(r)}
+  else if(r.last===G.R-1){r.n++;r.last=G.R}
+  else if(r.last!==G.R){r.n=1;r.last=G.R}
+  if(r.n>=3&&G.R>=a.abcd){a.abcd=G.R+4;r.n=0;stunT(t,1,'💫虐待叔叔');lg(lab(a)+' 虐待叔叔:'+lab(t)+' 暈眩1回合')}
+  if(d>0&&t.hp>0&&Math.random()<.2){t.deb.push({k:'pd',v:20,left:2});fx(t,'缸−20','st');lg(lab(t)+' 被破防,缸−20(2回合)')}
+}
+function pandaStart(tm){
+  const boost=[0,1].map(s=>G.S[s].some(u=>u.ch.id==='panda'));
+  [0,1].forEach(s=>G.S[s].forEach(u=>{
+    if(u.ch.id!=='panda')return;
+    const pool=tm[1-s].filter(v=>CH[v%100].id!=='panda');
+    if(!pool.length)return;
+    const v=pool[Math.random()*pool.length|0],tmp=mkT(s,v);
+    ['ch','ro','hp','mhp','atk','pd','md','sk','rd','alt','sh','aura'].forEach(k=>{u[k]=tmp[k]});
+    u.pnd=true;lg(lab(u)+' 銀夢學博士:複製了 '+tmp.n)}));
+  [0,1].forEach(s=>{if(!boost[s])return;G.S[s].forEach(u=>{u.mhp=Math.round(u.mhp*1.2);u.hp=Math.round(u.hp*1.2);if(u.alt){u.alt.mhp=Math.round(u.alt.mhp*1.2);u.alt.hp=Math.round(u.alt.hp*1.2)}u.sdb+=.1});lg((s?'🔴':'🔵')+'07三毛王之首:我方持久力+20%、技能傷害+10%')});
+}
+function build(){const t=G.dr.tm;G.S=[t[0].map(i=>mkT(0,i)),t[1].map(i=>mkT(1,i))];G.dr=null;if(!G.ai)seedRng(G.seed);pandaStart(t);postBuild();G.f=Math.random()<.5?0:1;fairStart();ringoStart();G.coin={r:G.f===0?'h':'t'};G.started=false;render()}
 function ringoStart(){G.pre=[];G.S.forEach((s,i)=>{if(s.some(u=>u.ch.id==='ringo')&&Math.random()<.1){G.S[1-i].forEach(u=>{u.en=0});const m=(i?'🔴':'🔵')+'〈林檎王〉羊餵了對方全員毒林檎,氣量全部消失!';lg(m);G.pre.push(m)}})}
 function fairStart(){G.S[1-G.f].forEach(u=>{if(!u.sm)u.en=Math.min(5,u.en+1)});lg('後手補償:後手方每位角色初始氣 +1')}
 const Pu=u=>u.ch.id==='x'&&G.R<=3?1.2:1,bst=r=>r>=8&&(r-8)%12<5,B=()=>bst(G.R)?2:1;
@@ -455,10 +483,10 @@ sui:['rain','😴💤😴'],cha:['rise','🍵☕🍵'],tau:['burst','👺'],resc
 pil:['burst','🏠'],dom:['burst','🏠🛡️'],snow1:['rain','❄️🔒❄️'],snow2:['fly','❄️❄️❄️'],extr:['fly','❄️💨'],
 pass:['fly','🏃💨'],bike:['fly','🚲'],wrong:['rain','❄️💢❄️'],fist:['multi','👊'],peek:['burst','👀'],wood:['burst','🪵🛡️'],
 gasp:['spin','😵'],shld:['burst','✋🛡️'],mask:['fly','🏍️💥'],fant:['rise','💭🌸💭'],cam:['flash','📷'],aird:['fly','💨💨💨'],
-shot:['fly','⚽'],crash:['fly','🚐💥'],turn:['fly','⚽🔥'],ringo1:['rain','🍎🍎🍎'],ringo2:['burst','💛💥'],ringo3:['grab','👍👍'],ringo4:['burst','🐏'],ringoult:['burst','🍎👑🍎']};
+shot:['fly','⚽'],crash:['fly','🚐💥'],turn:['fly','⚽🔥'],ringo1:['rain','🍎🍎🍎'],ringo2:['burst','💛💥'],ringo3:['grab','👍👍'],ringo4:['burst','🐏'],ringoult:['burst','🍎👑🍎'],battou:['chop','🗡️'],itto:['fly','🗡️'],strang:['choke','💢'],pot:['burst','🪴🛡️'],uncle:['burst','👴💢😨']};
 const EMS=s=>s.match(/\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu)||[s];
-const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a',ringo:'#ff4d4d'};
-const CHB={x:['slash',''],shim:['multi','👊'],bao:['fly','🥊'],karate:['chop','🖐️'],tea:['burst','☕'],imp:['fly','🖋️'],cop:['fly','🔫'],own:['burst','🏠'],stk:['fly','❄️'],ten:['fly','🚲'],kim:['multi','🪵'],park:['burst','🎒'],pho:['flash','📷'],nak:['fly','⚽'],ringo:['fly','🍎']};
+const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a',ringo:'#ff4d4d',kat:'#e04a4a',panda:'#e8e8e8'};
+const CHB={x:['slash',''],shim:['multi','👊'],bao:['fly','🥊'],karate:['chop','🖐️'],tea:['burst','☕'],imp:['fly','🖋️'],cop:['fly','🔫'],own:['burst','🏠'],stk:['fly','❄️'],ten:['fly','🚲'],kim:['multi','🪵'],park:['burst','🎒'],pho:['flash','📷'],nak:['fly','⚽'],ringo:['fly','🍎'],kat:['chop','🗡️']};
 const PT=[[44,0],[31,31],[0,44],[-31,31],[-44,0],[-31,-31],[0,-44],[31,-31],[58,-14],[-58,-14],[14,58],[-14,-58]],IM={bounce:.9,grab:.7,fly:.6,rain:.8,rise:.3,burst:.3,spin:.3,chop:.5,flash:.1,multi:.2,slash:.2,choke:.55},CW={slash:'斬!',pierce:'碰!',snow:'凍!',curse:'咒!',heal:'癒!',buff:'強!',guard:'守!',ward:'結界!',true:'迫真!'};
 const vfx=(u,kind,tpl,em,c)=>{const dl=tpl?G.fx.filter(x=>x.u===u&&x.cls==='vx'&&Date.now()-x.t<500).length*.28:0;G.fx.push({u,text:'',cls:'vx',kind,tpl,em,c,dl,t:Date.now()})};
 const skv=(t,a)=>{const c=CCOL[a.ch.id],sp=CURS&&SKFX[CURS],bk=CURA?(KM[CURA]||'slash'):'slash';if(sp)vfx(t,KM[CURA]||'pierce',sp[0],sp[1],c);else{const b=!CURS&&CHB[a.ch.id];if(b)vfx(t,bk,b[0],b[1],c);else vfx(t,bk,undefined,undefined,c)}};
@@ -467,18 +495,19 @@ const RES={shim:.1,stk:.1,park:.1,tok:.2,yuk:.5};
 const heal=(a,v)=>{const mm=(a.ch.id==='tok'?1.1:1)*(a.hx2?2:1);if(a.hx2&&v>0)a.hx2=false;const h=Math.round(Math.min(a.mhp,a.hp+Math.round(v*mm))-a.hp);if(h>0){a.hp+=h;fx(a,'+'+h,'hl')}};
 const dmg=(t,d)=>{if(t.inv>0){fx(t,'無敵','bf');return}
   if(t.dt&&t.dt.hp>0){const s0=Math.min(t.dt.hp,d);t.dt.hp-=s0;d-=s0;if(s0)fx(t,'🧻抵擋'+s0,'st')}
-  const s=Math.min(t.sh,d);t.sh-=s;if(s&&t.shx){t.sh=0;t.shx=false}
+  const s=Math.min(t.sh,d);t.sh-=s;if(s&&t.shx){t.sh=0;t.shx=false}if(s>0&&t.sh<=0&&t.pot){t.pot=0;t.shl=0;t.tb.push({v:.5,left:3});t.sres=3;fx(t,'💢狂暴','bf');lg(lab(t)+' 花盆被打爆,進入狂暴!傷害×1.5、技能抗性+30%(3回合)')}
   const was=t.hp;t.hp=Math.max(0,t.hp-(d-s));if(s)fx(t,'🛡抵擋'+s,'st');if(d-s>0)fx(t,'-'+(d-s),'dm');if(was>0&&t.hp<=0)onDeath(t)};
 function onDeath(t){
   const en=G.S[1-t.side];
   if(t.ch.id==='wei'&&!t.dd){t.dd=1;lg(lab(t)+' 死了啦都你害得!');alive(en).forEach(f=>{fx(f,'迫真傷!','st');dmg(f,100)})}
   if(t.ch.id==='pang'&&!t.dd){t.dd=1;lg(lab(t)+' 頂級陽謀!');alive(en).forEach(f=>{f.dfm=Math.min(.4,f.dfm+.1);f.tb.push({v:-.1,left:99});fx(f,'防禦傷害−10%','st')})}
 }
-const costOf=(u,s)=>(s.id==='sai4'&&u.mk2&&u.mk2.r===G.R&&u.mk2.t.hp>0)?0:s.c;
+const ES=(u,k)=>{const s=u.sk[k];return s.b&&bst(G.R)?Object.assign({},s,s.b):s};
+const costOf=(u,s)=>(s.id==='sai4'&&u.mk2&&u.mk2.r===G.R&&u.mk2.t.hp>0)?0:(s.b&&bst(G.R)&&s.b.c!==undefined?s.b.c:s.c);
 const canUse=(u,k)=>{const s=u.sk[k];return u.sil<=0&&!u.lk.some(l=>l.i===k)&&u.en>=costOf(u,s)&&G.R>=u.rd[k]&&!(s.id==='crash'&&u.nolic)&&!(s.rq==='sg'&&u.sg<200)&&!(u.flaw>0&&s.atk)};
 function switchForm(u){
   const a=u.alt,c={n:u.n,e:u.e,ro:u.ro,hp:u.hp,mhp:u.mhp,atk:u.atk,pd:u.pd,md:u.md,sk:u.sk,rd:u.rd};
-  u.n=a.n;u.e=a.e;u.ro=a.ro;u.hp=a.hp;u.mhp=a.mhp;u.atk=a.atk;u.pd=a.pd;u.md=a.md;u.sk=a.sk;u.rd=a.rd;u.alt=c;u.sh+=50;fx(u,'🔄'+u.n,'bf');lg(lab(u)+' 切換為 '+u.n)}
+  if(!u.pnd){u.n=a.n;u.e=a.e}u.ro=a.ro;u.hp=a.hp;u.mhp=a.mhp;u.atk=a.atk;u.pd=a.pd;u.md=a.md;u.sk=a.sk;u.rd=a.rd;u.alt=c;u.sh+=50;fx(u,'🔄'+u.n,'bf');lg(lab(u)+' 切換為 '+u.n)}
 function postBuild(){
   G.S.forEach(s=>{if(s.some(u=>u.ch.id==='ringo')){s.forEach(u=>{u.nb=.2});lg('三毛王之一:我方普攻傷害永久+20%')}});
   const bad=id=>id==='kim'||id==='nak';
@@ -491,11 +520,11 @@ function hit(a,t,base,k,sk,o){
   if(a.miss>0&&Math.random()<.5){fx(a,'未命中','st');lg(`${lab(a)} 攻擊落空`);return 0}
   let m=base*(a.amp>1?a.amp*B():1)*(1+a.stk*.1)*(1+a.pb)*(a.ch.id==='sai'&&a.vg===G.R-1?2:1)*Math.max(.1,1+a.tb.reduce((s,b)=>s+b.v,0));
   if(a.tb.some(b=>b.once))a.tb=a.tb.filter(b=>!b.once);
-  if(sk)m*=B();if(!sk)m*=1+(a.nb||0);if(sk&&a.big>0)m*=2;if(sk&&a.ch.id==='x'&&a.hp<a.mhp*.5)m*=1.3;a.amp=1;
+  if(sk)m*=B()*(1+(a.sdb||0));if(!sk)m*=1+(a.nb||0);if(sk&&a.big>0)m*=2;if(sk&&a.ch.id==='x'&&a.hp<a.mhp*.5)m*=1.3;a.amp=1;
   const tr=(TRU.includes(a.ch.id)&&Math.random()<.4)||(o.tr&&Math.random()<o.tr)||o.force||(a.ch.id==='dio'&&!sk)||t.nm>0;
   if(a.ch.id==='nak'&&k==='pd')m*=1.2;
   const rs=RES[t.ch.id];if(!tr&&(k==='md'||k==='avg')&&rs)m*=1-rs;
-  if(!tr&&t.dr.length)m*=1-Math.min(.8,t.dr.reduce((s,b)=>s+b.v,0));
+  if(!tr&&t.dr.length)m*=1-Math.min(.8,t.dr.reduce((s,b)=>s+b.v,0));if(!tr&&sk&&t.sres>0)m*=.7;
   const had=t.sh>0&&t.rf>0;let d=Math.round(tr?m:m*100/(100+dfk(t,k)));
   if(t.aura&&sk){t.aura=false;fx(t,'👑天王氣場','bf');lg(lab(t)+' 天王氣場抵擋了技能傷害');alive(G.S[t.side]).forEach(c=>{c.tb.push({v:.15,left:3});fx(c,'自信爆棚+15%','bf')});return 0}
   if(t.flaw>0){t.flawHit=true;fx(t,'破綻:免疫','bf');if(a.hp>0&&!o.ctr){fx(a,'反擊-100','dm');dmg(a,100)}return 0}
@@ -506,7 +535,7 @@ function hit(a,t,base,k,sk,o){
   if(had&&a.hp>0){dmg(a,50);fx(a,'反傷-50','dm')}
   if(d>0){t.hc++;if((t.ch.id==='kim'||t.ch.id==='nak')&&t.hc%3===0){t.adj.pd+=10;fx(t,'缸+10','bf')}}
   if(a.ch.id==='pho'&&!t.sm){if(t.mk===a){t.mk=null;a.pend=true;fx(a,'📷觸發','bf')}else{t.mk=a;fx(t,'📷標記','st')}}
-  t.vg=G.R;
+  t.vg=G.R;katPass(a,t,d,o);
   if(t.ch.id==='sin'&&t.hp>0&&t.hp<t.mhp*.2&&!t.sorry){t.sorry=1;t.inv=2;fx(t,'🙇私密馬賽!','bf');lg(lab(t)+' 私密馬賽!進入2回合無敵')}
   if(t.ch.id==='yuk'&&(k==='md'||k==='avg')&&d>0){t.sg=Math.min(800,t.sg+d);t.snx+=d;while(t.snx>=200){t.snx-=200;t.bonus+=30;t.sbn+=30;fx(t,'撅力+30','bf')}if(Math.random()<.3)heal(t,60)}
   if(t.ch.id==='tado'&&d>0)G.S[t.side].forEach(c=>{c.tb.concat(c.deb).forEach(e=>{if(e.ex&&e.x<3){e.left++;e.x++}})});
@@ -518,6 +547,7 @@ function hit(a,t,base,k,sk,o){
 }
 function check(){check0();if(G.over&&!G.overAt){G.overAt=Date.now();G.sel=null;G.mode=null;finishFx()}}
 function check0(){
+  G.S.flat().forEach(u=>{if(u.hold&&u.hold.t.hp<=0){u.hold=null;u.inv=0;u.air=0;lg(lab(u)+' 鎖喉結束')}});
   if(!real(G.S[0]).length)G.over=G.spec?'紅方獲勝!':hs()===0?'敗北…':'勝利!';
   else if(!real(G.S[1]).length)G.over=G.spec?'藍方獲勝!':hs()===0?'勝利!':'敗北…';
 }
@@ -608,6 +638,11 @@ function fxExec(id,u,t,al,en,k){
     else if(id==='worth'){const bi=t.tb.findIndex(b=>b.v>0);if(bi>=0){u.tb.push(t.tb.splice(bi,1)[0]);fx(t,'被偷增益','st')}if(t.sh>0){const sx=Math.round(t.sh/2);t.sh-=sx;u.sh+=sx;fx(u,'🛡+'+sx,'bf')}hit(u,t,20,'pd',true)}
     else if(id==='flaw'){u.flaw=2;u.flawHit=false;fx(u,'🌀破綻百出','bf')}
     else if(id==='nine'){t.dot.push({v:40*B(),left:3});t.tb.push({v:-.3,left:3});fx(t,'☠中毒','st')}
+    else if(id==='battou'){if(bst(G.R)){alive(en).forEach(f=>{hit(u,f,100,'pd',true);if(f.hp>0&&Math.random()<.3){f.nm=2;fx(f,'無慈悲','st')}})}else hit(u,t,150,'pd',true);if(Math.random()<.3){u.xa++;fx(u,'⚡再行動','bf');lg(lab(u)+' 拔刀撅:再行動一次')}}
+    else if(id==='itto'){const low=t.hp<=t.mhp*.5;hit(u,t,150,'pd',true);if(low&&t.hp>0)hit(u,t,50,'pd',true)}
+    else if(id==='strang'){if(imun(t)){fx(t,'免疫','bf')}else{t.stun=Math.max(t.stun,3);fx(t,'🫱鎖喉','st');t.dot.push({v:70*B(),left:3});u.hold={t,left:3};u.inv=Math.max(u.inv,3);u.air=Math.max(u.air,3);fx(u,'🛡無敵','bf');lg(lab(u)+' 鎖喉 '+lab(t)+',自身3回合無敵')}}
+    else if(id==='pot'){u.sh+=100;u.shl=5;u.pot=1;fx(u,'🪴🛡+100','bf')}
+    else if(id==='uncle'){hit(u,t,200,'pd',true);if(t.hp>0){if(Math.random()<.6){t.nm=2;fx(t,'無慈悲','st')}stunT(t,2,'😨畏怖')}}
     else if(id==='ringo1'){alive(en).forEach(f=>hit(u,f,150,'pd',true));if(Math.random()<.3){alive(en).forEach(f=>{f.nm=2;fx(f,'無慈悲','st')});lg('林檎汁:敵全體無慈悲2回合')}}
     else if(id==='ringo2'){const d=hit(u,t,200,'pd',true,{force:1});if(d>0&&t.hp>0&&!t.crush&&Math.random()<.05){t.crush=true;t.dfm=1-(1-t.dfm)*.5;fx(t,'💥金金被捏爆!','st');lg(lab(t)+' 的金金被捏爆了!雙防永久−50%')}}
     else if(id==='ringo3'){const pool=alive(en).filter(f=>f.air<=0),es=[];while(es.length<2&&pool.length)es.push(pool.splice(Math.random()*pool.length|0,1)[0]);if(!es.length)lg('沒有可以按讚的對象');else{lg(lab(u)+' 把讚按在 '+es.map(lab).join('、')+' 身上');es.forEach(f=>{fx(f,'👍','st');hit(u,f,150,'pd',true);if(f.hp>0&&Math.random()<.5)stunT(f,2,'😴昏睡')})}}
@@ -620,17 +655,17 @@ function perform(u,k,t){
   if(k<0){lg(lab(u)+' 普攻');hit(u,t,atkOf(u),'pd',false);
     if(u.ch.id==='imp'&&Math.random()<.1&&!alive(al).some(x=>x.sm&&x.own===u)){G.S[u.side]=G.S[u.side].filter(x=>!(x.sm&&x.own===u));const m=mk(u.side,{id:'sm',n:'猴子',e:'🐵',hp:50,atk:0,pd:20,md:20,sk:[]});m.sm=true;m.own=u;m.acted=true;G.S[u.side].push(m);fx(m,'🐵召喚!','bf');lg(lab(u)+' 召喚了猴子!')}}
   else{
-    const s=u.sk[k],id=s.id;u.en-=costOf(u,s);u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);CURA=s.a.split('·')[0];CURS=id;if(s.o)G.cut={t:Date.now(),text:s.n.replace('(池沼)',''),who:lab(u),c:KM[CURA]||'buff',e:(SKFX[id]||[])[1],ce:u.e,id:u.ch.id};if(s.o)G.shake={t:Date.now(),big:true};
+    const s=ES(u,k),id=s.id;u.en-=costOf(u,s);u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);CURA=s.a.split('·')[0];CURS=id;if(s.o)G.cut={t:Date.now(),text:s.n.replace('(池沼)',''),who:lab(u),c:KM[CURA]||'buff',e:(SKFX[id]||[])[1],ce:u.e,id:u.ch.id};if(s.o)G.shake={t:Date.now(),big:true};
     fxExec(id,u,t,al,en,k);
   }
-  if(k>=0&&!G.hv){const sa=u.sk[k].a,at=sa.split('·').find(x=>/喜|缸|套/.test(x))||sa.split('·')[0],gr=(u.sk[k].t===2&&t)?[t]:/喜|缸|套/.test(sa)?alive(al):(t&&u.sk[k].t?[t]:alive(en));gr.forEach(x=>{const sp=CURS&&SKFX[CURS];sp?vfx(x,KM[at]||'buff',sp[0],sp[1],CCOL[u.ch.id]):vfx(x,KM[at]||'buff',undefined,undefined,CCOL[u.ch.id])})}
+  if(k>=0&&!G.hv){const sa=ES(u,k).a,at=sa.split('·').find(x=>/喜|缸|套/.test(x))||sa.split('·')[0],gr=(ES(u,k).t===2&&t)?[t]:/喜|缸|套/.test(sa)?alive(al):(t&&ES(u,k).t?[t]:alive(en));gr.forEach(x=>{const sp=CURS&&SKFX[CURS];sp?vfx(x,KM[at]||'buff',sp[0],sp[1],CCOL[u.ch.id]):vfx(x,KM[at]||'buff',undefined,undefined,CCOL[u.ch.id])})}
   CURA=null;CURS=null;
   u.acted=true;
 }
 function flipCoin(){const my=G.gid;G.coin={r:'w'};render();setTimeout(()=>{if(G.gid!==my||!G.coin)return;const h=Math.random()<.5;G.coin={r:h?'h':'t'};G.f=h?0:1;render()},1000)}
 function beginPhase(p){
   G.p=p;G.sel=null;G.mode=null;
-  alive(G.S[p]).forEach(u=>{if(u.stun>0){u.stun--;u.acted=true;fx(u,'💫無法行動','st');lg(lab(u)+' 無法行動')}if(u.fs>0){u.fs--;u.acted=true;fx(u,'🌸幻想中','bf')}});
+  alive(G.S[p]).forEach(u=>{if(u.hold&&!u.acted){u.acted=true;fx(u,'🫱鎖喉中','bf');lg(lab(u)+' 正在鎖喉,無法行動')}if(u.stun>0){u.stun--;u.acted=true;fx(u,'💫無法行動','st');lg(lab(u)+' 無法行動')}if(u.fs>0){u.fs--;u.acted=true;fx(u,'🌸幻想中','bf')}});
   alive(G.S[p]).forEach(u=>{if(u.acted)return;if(u.pit>0&&Math.random()<.4){u.acted=true;fx(u,'💩無法行動','st');lg(lab(u)+' 困在糞坑,無法行動')}else if(u.ctl>0){const al=alive(G.S[p]).filter(x=>x!==u);if(al.length){const v=al[Math.random()*al.length|0];lg(lab(u)+' 被控制,攻擊同伴!');perform(u,-1,v)}u.acted=true}});
   alive(G.S[p]).filter(u=>u.sm&&!u.acted).forEach(u=>{const es=alive(G.S[1-p]).filter(f=>f.air<=0);if(!es.length)return;const t=u.taunt&&u.taunt.hp>0?u.taunt:es[Math.random()*es.length|0];lg(lab(u)+' 協助攻擊');hit(u,t,atkOf(u.own),'pd',false);u.acted=true});
   check();if(G.over)return render();
@@ -660,7 +695,7 @@ function endTurn(){
   if(G.p===G.f)return beginPhase(1-G.f);
   G.R++;
   if(bst(G.R)!==bst(G.R-1)){const on=bst(G.R);G.S.flat().forEach(u=>{u.mhp=on?u.mhp*2:u.mhp/2;if(u.hp>0)u.hp=on?u.hp*2:Math.max(1,Math.ceil(u.hp/2));if(u.alt){u.alt.mhp=on?u.alt.mhp*2:u.alt.mhp/2;u.alt.hp=on?u.alt.hp*2:Math.max(1,Math.ceil(u.alt.hp/2))}});if(on)G.S.flat().forEach(u=>{if(u.hp>0)fx(u,'💥×2','bf')});if(on)G.S.forEach(sd=>{if(alive(sd).some(x=>x.ch.id==='hun'))alive(sd).forEach(a=>{a.tb.push({v:.2,left:5});fx(a,'⚔+20%','bf')})});lg(on?'💥奮起狀態開始!全員撅力、缸、套、持久力 ×2':'奮起狀態結束,持久力回到一般規模')}
-  G.S.flat().forEach(u=>{u.acted=false;u.en=Math.min(5,u.en+1);u.deb.forEach(d=>d.left--);u.deb=u.deb.filter(d=>d.left>0);u.tb.forEach(b=>b.left--);u.tb=u.tb.filter(b=>b.left>0);u.lk.forEach(l=>l.left--);u.lk=u.lk.filter(l=>l.left>0);if(u.air>0)u.air--;if(u.big>0)u.big--;if(u.yj>0)u.yj--;if(u.inv>0)u.inv--;if(u.gen>0)u.gen--;u.dr.forEach(b=>b.left--);u.dr=u.dr.filter(b=>b.left>0);if(u.miss>0)u.miss--;if(u.msm>0)u.msm--;if(u.nm>0)u.nm--;if(u.thumb>0)u.thumb--;if(u.pit>0)u.pit--;if(u.ctl>0)u.ctl--;if(u.dt){u.dt.left--;if(u.dt.left<=0||u.dt.hp<=0)u.dt=null}if(u.flaw>0){u.flaw--;if(u.flaw===0&&!u.flawHit&&u.hp>0){alive(G.S[u.side]).forEach(a=>heal(a,70*B()));lg(lab(u)+' 破綻百出結束,全隊回復70')}}if(u.shl>0&&--u.shl===0){u.sh=0;u.rf=0}
+  G.S.flat().forEach(u=>{u.acted=false;u.en=Math.min(5,u.en+1);u.deb.forEach(d=>d.left--);u.deb=u.deb.filter(d=>d.left>0);u.tb.forEach(b=>b.left--);u.tb=u.tb.filter(b=>b.left>0);u.lk.forEach(l=>l.left--);u.lk=u.lk.filter(l=>l.left>0);if(u.air>0)u.air--;if(u.big>0)u.big--;if(u.yj>0)u.yj--;if(u.inv>0)u.inv--;if(u.gen>0)u.gen--;u.dr.forEach(b=>b.left--);u.dr=u.dr.filter(b=>b.left>0);if(u.miss>0)u.miss--;if(u.msm>0)u.msm--;if(u.nm>0)u.nm--;if(u.thumb>0)u.thumb--;if(u.pit>0)u.pit--;if(u.ctl>0)u.ctl--;if(u.dt){u.dt.left--;if(u.dt.left<=0||u.dt.hp<=0)u.dt=null}if(u.flaw>0){u.flaw--;if(u.flaw===0&&!u.flawHit&&u.hp>0){alive(G.S[u.side]).forEach(a=>heal(a,70*B()));lg(lab(u)+' 破綻百出結束,全隊回復70')}}if(u.shl>0&&--u.shl===0){u.sh=0;u.rf=0;u.pot=0}if(u.sres>0)u.sres--;if(u.hold){u.hold.left--;if(u.hold.left<=0)u.hold=null}
     if(u.hp>0)u.dot.forEach(d=>{dmg(u,d.v);d.left--;if(d.sl&&u.hp>0&&Math.random()<.3){stunT(u,1,'😴昏睡');d.left=0}lg(`${lab(u)} 受持續傷害 ${d.v}`)});u.dot=u.dot.filter(d=>d.left>0)});
   if(G.R>2&&G.R%2===1)G.S.forEach(s=>{if(alive(s).some(u=>u.ch.id==='x')){alive(s).forEach(a=>a.en=Math.min(5,a.en+2));lg('人渣桑:全隊 +2 氣')}});
   if(G.R>=4&&(G.R-1)%3===0)G.S.flat().forEach(u=>{if(u.hp>0&&u.ch.id==='bao'){u.bonus+=4;fx(u,'撅力+4','bf');lg(lab(u)+' 撅力 +4')}});
@@ -690,7 +725,7 @@ async function aiPhase(){
   if(!G.over){await sleep(500);if(G.gid===my)endTurn()}
 }
 function pickMe(i){if(G.over||waitPh()||G.hide)return;if(G.mode&&G.mode.ally){const a=G.S[G.p][i];if(a.hp>0)run(G.mode.k,a);return}const u=G.S[G.p][i];if(u.hp<=0||u.acted)return;G.sel=i;G.mode=null;render()}
-function pickAct(k){const u=G.S[G.p][G.sel];if(k>=0&&!u.sk[k].t)return run(k,null);if(k>=0&&u.sk[k].t===2){G.mode={k,ally:true};return render()}G.mode={k};render()}
+function pickAct(k){const u=G.S[G.p][G.sel];if(k>=0&&!ES(u,k).t)return run(k,null);if(k>=0&&ES(u,k).t===2){G.mode={k,ally:true};return render()}G.mode={k};render()}
 function pickFoe(j){if(!G.mode||G.mode.ally||G.over||waitPh())return;const t=G.S[1-G.p][j],me=G.S[G.p][G.sel];if(t.hp<=0)return;if(t.air>0){lg('空氣狀態,選不到');return render()}if(me.taunt&&me.taunt.hp>0&&t!==me.taunt){lg('被嘲諷!只能攻擊'+me.taunt.n);return render()}run(G.mode.k,t)}
 function skip(){if(waitPh()||G.sel===null)return;{const su=G.S[G.p][G.sel];if(su.taunt&&su.taunt.hp>0&&su.taunt.ch.id==='sin'){lg('被嘲諷!不能跳過,必須先攻擊'+su.taunt.n);return render()}}if(G.on)return sendMv({t:'s',i:G.sel});doSkip(G.sel)}
 function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');G.sel=null;G.mode=null;if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
@@ -702,7 +737,7 @@ function doAct(si,k,t){
   render();
 }
 const burstTag=()=>{const r=G.R;if(bst(r))return ' 💥奮起剩'+(5-((r-8)%12))+'回合';const n=r<8?8:8+12*(Math.floor((r-8)/12)+1);return ' ⏳'+(n-r)+'回合後奮起'};
-const AC={'雪':'#7fd0ff','戳':'#ffb066','干':'#c79bff','缸':'#9aa7b5','套':'#6fd3c0','喜':'#7fe38a','大喜':'#ffd24d','迫真':'#ff6a55'},RC={'功':'#e0674f','受':'#4f8fe0','具':'#4fbf7a','射':'#e0a24f'};
+const AC={'雪':'#7fd0ff','戳':'#ffb066','干':'#c79bff','缸':'#9aa7b5','套':'#6fd3c0','喜':'#7fe38a','大喜':'#ffd24d','迫真':'#ff6a55'},RC={'功':'#e0674f','受':'#4f8fe0','具':'#4fbf7a','射':'#e0a24f','無':'#b9a98a'};
 const chip=(t,c)=>`<span style='display:inline-block;padding:1px 7px;border-radius:9px;font-size:10px;margin:0 3px 2px 0;background:${c};color:#1a1a1a;font-weight:700'>${t}</span>`;
 const info=c=>{
   const forms=c.fm||[c];
@@ -710,13 +745,18 @@ const info=c=>{
   const body=forms.map(f=>{
     const hp=c.id==='x'?1350:f.hp;
     const st=[['持久',hp,'❤'],['撅力',f.atk,'⚔'],['缸',f.pd,'🛡'],['套',f.md,'✨']].map(([n,v,i])=>`<div style='flex:1;background:rgba(0,0,0,.25);border-radius:8px;padding:4px 2px;text-align:center'><div style='font-size:10px;opacity:.7'>${i}${n}</div><b style='font-size:14px'>${v}</b></div>`).join('');
-    const sk=f.sk.map(s=>`<div style='background:rgba(0,0,0,.2);border-radius:8px;padding:6px 8px;margin:4px 0'><b>${s.n}</b><div style='margin:2px 0'>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${chip(s.c+'氣','#f1e6cc')}${chip('用後隔'+s.nx+'回合再用','#d9a441')}${s.o?chip('第'+s.o+'回合開放','#ff9a9a'):''}</div><div style='opacity:.9'>${s.d}</div></div>`).join('')||`<div style='opacity:.7;margin:4px 0'>(捨棄所有技能,只能普攻)</div>`;
+    const sk=f.sk.map(s=>`<div style='background:rgba(0,0,0,.2);border-radius:8px;padding:6px 8px;margin:4px 0'><b>${s.n}</b><div style='margin:2px 0'>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${chip(s.c+'氣','#f1e6cc')}${chip('用後隔'+s.nx+'回合再用','#d9a441')}${s.o?chip('第'+s.o+'回合開放','#ff9a9a'):''}</div><div style='opacity:.9'>${s.d}</div></div>`).join('')||`<div style='opacity:.7;margin:4px 0'>${c.id==='panda'?'(開局複製對手角色的技能)':'(捨棄所有技能,只能普攻)'}</div>`;
     return (c.fm?`<div style='font-weight:700;margin-top:8px'>${f.e} ${f.n}(${f.ro})</div>`:'')+`<div style='display:flex;gap:6px;margin-bottom:6px'>${st}</div>`+(c.fm?'':`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`)+`<div style='font-weight:700;margin-top:6px'>技能</div>${sk}`;
   }).join('');
   return `<div style='display:flex;align-items:center;gap:10px;margin-bottom:6px'><div style='width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--gold)'>${c.e}</div><div><b style='font-size:16px'>${c.n}</b><div>${chip(c.tr,'#f1e6cc')}${chip(c.fm?'受/具':c.ro,RC[c.ro])}${chip(c.pt+'點','#d9a441')}</div></div></div>`+(c.fm?`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`:'')+body;
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.0',d:'2026/12/11',t:'新銀夢王:胖達哥、葛城蓮',items:[
+ ['新角色','新增銀夢王(4 點)胖達哥與葛城蓮。'],
+ ['胖達哥','能力值為 0,開局隨機複製對面一位角色的持久力、撅力、缸、套、技能與被動(頭像與名字不變,戰報會顯示複製了誰;對面若是胖達哥則不會被複製)。07三毛王之首:我方全員持久力 +20%、技能傷害 +10%(含胖達哥自己,在複製之後計算)。'],
+ ['葛城蓮','持久力 900、撅力 100、缸 80、套 80。被動虐待叔叔、三銃士之一。技能:拔刀撅(奮起時變撅合斬)、一刀撅、悶絕制裁、花盆護盾,以及池沼〈叔叔我啊………〉(第 8 回合開放)。'],
+ ['實作說明','一刀撅的「50% 以下」以出手前的目標持久力判斷。悶絕制裁的迫真傷以每回合結算,葛城蓮無敵與不能行動共持續 3 回合。花盆護盾的技能抗性解釋為受到的技能傷害 −30%。']]},
 {v:'v1.9',d:'2026/12/11',t:'銀夢王登場',items:[
  ['新角色','新增銀夢王(4 點)〈林檎王〉羊:持久力 777、撅力 200、缸 70、套 70。被動「林檎王」開局 10% 讓對方全員氣量歸零;「三毛王之一」我方普攻傷害永久 +20%。'],
  ['技能','林檎汁濺射、金金爆裂術、林檎王的讚賞、羊巨,以及池沼〈林檎王〉羊帝(第 11 回合開放)。羊帝發動時,敵方畫面會抖動並出現 YAJU & U 字幕。'],
@@ -823,7 +863,7 @@ const statusList=u=>{
   if(u.hx2)P('💚','回復×2',1,'下次回復效果加倍','一次');
   if(u.gain>0)P('🛡⬆','偷拍加成',1,'缸 +'+(u.gain*5)+'%','永久');
   if(u.nb>0)P('⬆','三毛王之一',1,'普攻傷害 +'+Math.round(u.nb*100)+'%','永久');
-  if(u.jp>0)P('🐏','羊巨準備中',1,'休息中,下回合持久力+30%並變大','下回合');
+  if(u.sdb>0)P('⬆','三毛王之首',1,'技能傷害 +'+Math.round(u.sdb*100)+'%','永久');if(u.hold)P('🫱','鎖喉中',1,'無敵、不可選中,但不能行動',u.hold.left+' 回合');if(u.sres>0)P('🛡↓','技能抗性',1,'受到的技能傷害 −30%',u.sres+' 回合');if(u.jp>0)P('🐏','羊巨準備中',1,'休息中,下回合持久力+30%並變大','下回合');
   if(u.big>0)P('🐏','羊巨',1,'撅力與技能傷害 ×2',u.big+' 回合');
   if(u.yj>0)P('🍎','羊帝',1,'不可選中,每回合回復150;敵方畫面抖動並出現字幕',u.yj+' 回合');
   if(u.crush)P('🥜','金金被捏爆',0,'雙防永久降低 50%','永久');
@@ -837,7 +877,7 @@ function effectsPage(){
 }
 function unitPage(){
   const u=G.stu,L=statusList(u);
-  return pgHead(u.e+' '+u.n,'G.pm=null;render()')+`<div style='margin:48px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px'><div style='background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>持久力 <b>${u.hp}/${u.mhp}</b> · 氣 ${u.en}/5<br>撅力 ${Math.round(atkOf(u))} · 缸 ${Math.round(defOf(u,'pd'))} · 套 ${Math.round(defOf(u,'md'))}</div><div style='font-weight:700;text-align:left'>目前效果</div>`+(L.length?L.map(x=>row(x.i,x.n,x.pos,x.d,x.l)).join(''):`<div style='opacity:.7;font-size:12px'>目前沒有任何效果</div>`)+`<div style='font-weight:700;text-align:left;margin-top:6px'>被動</div><div style='background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>${u.ch.ps}</div></div>`;
+  return pgHead(u.e+' '+u.n,'G.pm=null;render()')+`<div style='margin:48px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px'><div style='background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>持久力 <b>${u.hp}/${u.mhp}</b> · 氣 ${u.en}/5<br>撅力 ${Math.round(atkOf(u))} · 缸 ${Math.round(defOf(u,'pd'))} · 套 ${Math.round(defOf(u,'md'))}</div><div style='font-weight:700;text-align:left'>目前效果</div>`+(L.length?L.map(x=>row(x.i,x.n,x.pos,x.d,x.l)).join(''):`<div style='opacity:.7;font-size:12px'>目前沒有任何效果</div>`)+`<div style='font-weight:700;text-align:left;margin-top:6px'>被動</div><div style='background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>${(u.pnd?PS_PANDA+'<br>':'')+u.ch.ps}</div></div>`;
 }
 function showUnit(sd,i){G.stu=G.S[sd][i];G.pm='unit';render()}
 const UIZ={s:.88,m:1,l:1.15,xl:1.3},UIN={s:'小',m:'標準',l:'大',xl:'特大'};
@@ -925,7 +965,7 @@ function render(){
   else if(aiT)panel='<div>對手行動中…</div>';
   else if(u){
     panel=`<div><b>${u.e} ${u.n}</b>${u.ch.id==='yuk'?` ❄${u.sg}/800`:''}:${G.mode?(G.mode.ally?'點一位隊友':'點紅框的敵人'):'選擇行動'}${u.taunt&&u.taunt.hp>0?'(被嘲諷,只能打'+u.taunt.n+')':''}</div><div class="btns"><button class="bs" ${u.flaw>0?'disabled':''} onclick="pickAct(-1)"><b>普攻</b><small>撅力 ${Math.round(atkOf(u))}</small></button>`+
-        u.sk.map((s,k)=>{const cost=costOf(u,s),cool=G.R<u.rd[k],lk=u.lk.some(l=>l.i===k)||(s.id==='crash'&&u.nolic),nsg=s.rq==='sg'&&u.sg<200,fl=u.flaw>0&&s.atk,bad=u.sil>0||u.en<cost||cool||lk||nsg||fl;return `<button ${bad?'disabled':''} style="--ac:${AC[s.a.split('·')[0]]||'#d9a441'}" onclick="pickAct(${k})"><i class="cg">${cost}</i><b>${s.n}</b><small>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${cool?`<span class="rs">第${u.rd[k]}回合可用</span>`:(u.sil>0||lk)?'<span class="rs">被封</span>':nsg?'<span class="rs">能量不足</span>':fl?'<span class="rs">破綻中</span>':u.en<cost?'<span class="rs">氣不足</span>':''}</small><small>${s.d}</small></button>`}).join('')+
+        u.sk.map((s0,k)=>{const s=ES(u,k),cost=costOf(u,s),cool=G.R<u.rd[k],lk=u.lk.some(l=>l.i===k)||(s.id==='crash'&&u.nolic),nsg=s.rq==='sg'&&u.sg<200,fl=u.flaw>0&&s.atk,bad=u.sil>0||u.en<cost||cool||lk||nsg||fl;return `<button ${bad?'disabled':''} style="--ac:${AC[s.a.split('·')[0]]||'#d9a441'}" onclick="pickAct(${k})"><i class="cg">${cost}</i><b>${s.n}</b><small>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${cool?`<span class="rs">第${u.rd[k]}回合可用</span>`:(u.sil>0||lk)?'<span class="rs">被封</span>':nsg?'<span class="rs">能量不足</span>':fl?'<span class="rs">破綻中</span>':u.en<cost?'<span class="rs">氣不足</span>':''}</small><small>${s.d}</small></button>`}).join('')+
     `<button class="ghost" onclick="skip()">跳過本回合</button><button class="ghost" onclick="G.sel=null;G.mode=null;render()">取消</button></div>`;
   }
   app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):aiT?'對手回合':'你的回合'}</span><button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
