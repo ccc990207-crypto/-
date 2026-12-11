@@ -412,7 +412,7 @@ async function joinRoom(c){
 }
 function startOn(side,code,seed,gen){unseed();NET.me=side;G={gen:gen||0,menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false,phase:'ban',bn:[],bdone:false,bans:[]},applied:0,started:false,wait:false};NET.moves=[];NET.bans=[];render()}
 function startSpec(c,seed,gen){unseed();G={gen:gen||0,menu:false,gid:++gid,pm:null,ai:false,on:true,spec:true,view:0,me:0,code:c,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],tm:[]},applied:0,started:false,wait:false};NET.moves=[];render()}
-async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.dr)G.dr.bdone=false;netErr(e)}}
+async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.dr)G.dr.bdone=false;render();netErr(e)}}
 async function reqRematch(){if(!G.on||G.spec||G.rmMe)return;G.rmMe=true;render();try{await NET.doc.update({['rm'+G.me]:true})}catch(e){G.rmMe=false;netErr(e)}}
 function onDoc(snap){
   if(!snap.exists)return;const d=snap.data(),g0=G;
@@ -445,7 +445,7 @@ async function sendMv(m){
 }
 const pts=a=>a.reduce((s,i)=>s+CH[i%100].pt,0);
 function dban(i){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;const k=d.bn.indexOf(i);if(k>=0)d.bn.splice(k,1);else if(d.bn.length<2)d.bn.push(i);render()}
-function dbanok(){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;d.bdone=true;netBan(d.bn.slice())}
+function dbanok(){const d=G.dr;if(d.phase!=='ban'||d.bdone)return;d.bdone=true;render();netBan(d.bn.slice())}
 function dpick(i){const d=G.dr,b=i%100;if(d.bans&&d.bans.includes(b))return;const k=d.pk.findIndex(x=>x%100===b);if(k>=0){const same=d.pk[k]===i;d.pk.splice(k,1);if(same){render();return}}if(d.pk.length<3&&pts(d.pk)+CH[b].pt<=10)d.pk.push(i);render()}
 function rndTeam(){for(;;){const a=CH.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);if(pts(a)<=10)return a}}
 function dok(){const d=G.dr;d.tm[d.p]=d.pk.slice();if(G.ai){d.tm[1]=rndTeam();return build()}netTeam(d.pk.slice())}
