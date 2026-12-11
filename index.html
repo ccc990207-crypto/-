@@ -754,6 +754,9 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.2',d:'2026/12/11',t:'3v3 BAN 位討論與交換座位',items:[
+ ['BAN 位','改成全隊一起討論:任何隊友點角色,全隊畫面同步(最多 2 位),並有隊伍聊天室。全隊真人都按「同意」才鎖定,有人改選就要重新同意。'],
+ ['交換位置','大廳點其他真人玩家座位的「交換位置」,對方按接受後互換座位,可跟對方隊伍交換。真人也可以點電腦座位的「坐這裡」換掉電腦。']]},
 {v:'v2.1',d:'2026/12/11',t:'3v3 對戰',items:[
  ['新模式','主選單新增「3v3 對戰」:一人建立房間,房號顯示在畫面右上角,其他玩家輸入房號加入(也可直接從連線對戰輸入房號)。6 位玩家各操作 1 位英雄,藍隊對紅隊。'],
  ['電腦補位','人數不夠時,房主可在空位按「＋電腦」,並可切換強度:簡單(隨機)、普通、困難(會評估擊殺、治療與控制)。'],
@@ -990,6 +993,8 @@ render();
 <script>
 /* ===== 3v3 對戰 ===== */
 const LVN=['','簡單','普通','困難'];
+const canon=a=>(a||[]).slice().sort((x,y)=>x-y).join(',');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p3U=o=>{try{return Promise.resolve(NET.doc.update(o)).catch(netErr)}catch(e){netErr(e)}};
 const p3W=o=>setTimeout(()=>{if(NET.doc&&NET.p3)p3U(o)},0);
 const p3Name=i=>{const s=NET.p3.d.slots[i];return s.k==='h'?(s.nm||'玩家'):s.k==='a'?'電腦':'空位'};
@@ -1015,47 +1020,57 @@ async function createP3(){
 }
 function joinP3(doc,d,code){
   if(d.ph!=='lobby')return lobErr('這個房間已經開始遊戲了');
-  if(d.slots.every(x=>x.k!=='e'))return lobErr('房間座位已滿');
+  if(d.slots.every(x=>x.k==='h'))return lobErr('房間座位已滿');
   const cid=rid();
   NET.doc=doc;NET.host=false;NET.p3=newP3(cid,false,code,d.gen||0);NET.p3.n=1;
   NET.unsub=doc.onSnapshot(onDoc,netErr);
   G={menu:true,lobby:{st:'p3'}};render();
-  p3U({['w_'+cid]:{s:d.slots.findIndex(x=>x.k==='e'),n:1}});
+  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1}})}
 }
 function p3Ed(f){const P=NET.p3;if(!P||!P.host||!P.d||P.d.ph!=='lobby')return;const sl=P.d.slots.map(x=>Object.assign({},x));f(sl);p3U({slots:sl})}
 function p3Sit(i){const P=NET.p3,d=P&&P.d;if(!d||d.ph!=='lobby')return;
-  if(P.host)p3Ed(sl=>{if(sl[i].k!=='e')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]={k:'e'};sl[i]={k:'h',cid:P.cid,nm:'房主'}});
+  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:'房主'}});
   else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n}})}}
+function swOp(ns,sq,op){let ch=false;
+  if(op.k==='req'){const f=op.f,t=op.t;if(f>=0&&t>=0&&t<6&&f!==t&&ns[t]&&ns[t].k==='h'&&ns[f].k==='h'){sq=sq.filter(r=>r.f!==f);sq.push({f,t,fc:ns[f].cid,tc:ns[t].cid})}}
+  else if(op.k==='ans'){const r=sq.find(x=>x.t===op.t&&x.f===op.f);if(r){sq=sq.filter(x=>x!==r);if(op.ok&&ns[r.f].cid===r.fc&&ns[r.t].cid===r.tc){const a=ns[r.f];ns[r.f]=ns[r.t];ns[r.t]=a;ch=true}}}
+  sq=sq.filter(r=>ns[r.f]&&ns[r.f].cid===r.fc&&ns[r.t]&&ns[r.t].cid===r.tc);
+  return{sq,ch}}
+function p3SwHost(op){const P=NET.p3,d=P.d;if(!d||d.ph!=='lobby')return;const ns=d.slots.map(x=>Object.assign({},x)),r=swOp(ns,(d.swq||[]).slice(),op);p3U({slots:ns,swq:r.sq})}
+function p3SwReq(t){const P=NET.p3,d=P.d;if(!d||d.ph!=='lobby'||P.seat<0)return;if(P.host)p3SwHost({k:'req',f:P.seat,t});else{P.n=(P.n||0)+1;p3U({['sr_'+P.cid]:{t,n:P.n}})}}
+function p3SwAns(f,ok){const P=NET.p3,d=P.d;if(!d||d.ph!=='lobby'||P.seat<0)return;if(P.host)p3SwHost({k:'ans',f,t:P.seat,ok:!!ok});else{P.n=(P.n||0)+1;p3U({['sp_'+P.cid]:{f,ok:!!ok,n:P.n}})}}
 const p3Add=i=>p3Ed(sl=>{if(sl[i].k==='e')sl[i]={k:'a',lv:2}});
 const p3Lv=i=>p3Ed(sl=>{if(sl[i].k==='a')sl[i].lv=sl[i].lv%3+1});
 const p3Clr=i=>p3Ed(sl=>{if(sl[i].k==='a')sl[i]={k:'e'}});
 function p3Start(){const P=NET.p3,d=P.d,sl=d.slots;if(!P.host||d.ph!=='lobby'||sl.some(x=>x.k==='e')||P.seat<0)return;
   P.hm=[];P.hq={};P.trs={};P.bn=[];P.sel=null;
-  const o={ph:'ban',bt0:null,bt1:null,bans:null,tm0:null,tm1:null,moves:[]};
-  for(let i=0;i<6;i++){o['pk'+i]=null;o['q'+i]=[]}
+  const o={ph:'ban',bt0:null,bt1:null,bs0:[],bs1:[],bans:null,tm0:null,tm1:null,moves:[],swq:[]};
+  for(let i=0;i<6;i++){o['pk'+i]=null;o['q'+i]=[];o['br'+i]=null;o['cm'+i]=[]}
   for(let s=0;s<2;s++)if(capOf(s)<0)o['bt'+s]=CH.map((_,x)=>x).sort(()=>_rnd()-.5).slice(0,2);
   p3U(o)}
 function p3Lobby(){const P=NET.p3;if(!P)return;P.lobPend=false;if(P.host)p3Back();G={menu:true,lobby:{st:'p3'}};render()}
 function p3Back(){const P=NET.p3;if(!P||!P.host)return;P.hm=[];P.hq={};
-  const o={ph:'lobby',moves:[],seed:(_rnd()*2147483647)|0,gen:(P.d.gen||0)+1,bt0:null,bt1:null,bans:null,tm0:null,tm1:null};
-  for(let i=0;i<6;i++){o['pk'+i]=null;o['q'+i]=[]}
+  const o={ph:'lobby',swq:[],bs0:[],bs1:[],moves:[],seed:(_rnd()*2147483647)|0,gen:(P.d.gen||0)+1,bt0:null,bt1:null,bans:null,tm0:null,tm1:null};
+  for(let i=0;i<6;i++){o['pk'+i]=null;o['q'+i]=[];o['br'+i]=null;o['cm'+i]=[]}
   p3U(o)}
-function p3Ban(i){const P=NET.p3,k=P.bn.indexOf(i);if(k>=0)P.bn.splice(k,1);else if(P.bn.length<2)P.bn.push(i);render()}
-function p3BanOk(){const P=NET.p3,sd=P.seat<3?0:1;p3U({['bt'+sd]:P.bn.slice()})}
+function p3Ban(i){const P=NET.p3,d=P.d,sd=P.seat<3?0:1;if(d.ph!=='ban'||d['bt'+sd])return;const cur=(d['bs'+sd]||[]).slice(),k=cur.indexOf(i);if(k>=0)cur.splice(k,1);else if(cur.length<2)cur.push(i);else return;p3U({['bs'+sd]:cur})}
+function p3Agree(){const P=NET.p3,d=P.d,sd=P.seat<3?0:1;p3U({['br'+P.seat]:canon(d['bs'+sd])})}
+function p3Chat(){const P=NET.p3,d=P.d,v=(P.cmv||'').trim();if(!v)return;P.cmv='';const ci=$('cmi');if(ci)ci.value='';p3U({['cm'+P.seat]:(d['cm'+P.seat]||[]).concat([{t:Date.now(),x:v.slice(0,60)}]).slice(-30)})}
 function p3Pick(i){const P=NET.p3,d=P.d;if(d.ph!=='pick'||d['pk'+P.seat]!=null)return;const b=i%100;if((d.bans||[]).includes(b))return;
   const sd=P.seat<3?0:1;for(let s=sd*3;s<sd*3+3;s++)if(s!==P.seat&&d['pk'+s]!=null&&d['pk'+s]%100===b)return;
   P.sel=P.sel===i?null:i;render()}
 function p3PickOk(){const P=NET.p3;if(P.sel==null)return;p3U({['pk'+P.seat]:P.sel})}
 function p3LobbyHTML(){
-  const P=NET.p3,d=P.d,sl=d.slots,me=P.seat,host=P.host,sb='min-width:0;padding:5px 10px;font-size:12px';
+  const P=NET.p3,d=P.d,sl=d.slots,me=P.seat,host=P.host,sw=d.swq||[],sb='min-width:0;padding:5px 10px;font-size:12px';
   const seat=i=>{const s=sl[i];let h;
-    if(s.k==='h')h=`<b>👤 ${s.nm||'玩家'}${i===me?'(你)':''}</b>`+(i===me?'':'<small style="opacity:.7">真人玩家</small>');
-    else if(s.k==='a')h=`<b>🤖 電腦</b>`+(host?`<button class="g" style="${sb}" onclick="p3Lv(${i})">強度:${LVN[s.lv]} ▸</button><button class="g" style="${sb}" onclick="p3Clr(${i})">移除</button>`:`<small>強度:${LVN[s.lv]}</small>`);
+    if(s.k==='h')h=`<b>👤 ${s.nm||'玩家'}${i===me?'(你)':''}</b>`+(i===me?'':me<0?'<small style="opacity:.7">真人玩家</small>':sw.some(r=>r.f===me&&r.t===i)?'<small>已送出交換請求…</small>':`<button class="g" style="${sb}" onclick="p3SwReq(${i})">🔄 交換位置</button>`);
+    else if(s.k==='a')h=`<b>🤖 電腦</b>`+(host?`<button class="g" style="${sb}" onclick="p3Lv(${i})">強度:${LVN[s.lv]} ▸</button><button class="g" style="${sb}" onclick="p3Clr(${i})">移除</button>`:`<small>強度:${LVN[s.lv]}</small>`)+`<button style="${sb}" onclick="p3Sit(${i})">坐這裡</button>`;
     else h=`<small style="opacity:.6">空位</small><button style="${sb}" onclick="p3Sit(${i})">坐這裡</button>`+(host?`<button class="g" style="${sb}" onclick="p3Add(${i})">＋電腦</button>`:'');
     return `<div style="background:rgba(0,0,0,.25);border:2px solid ${i===me?'var(--gold)':'rgba(255,255,255,.08)'};border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;min-height:92px;justify-content:center">${h}</div>`};
   const col=(t,c,a)=>`<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;color:${c}">${t}</div>${[0,1,2].map(x=>seat(a+x)).join('')}</div>`;
   const full=sl.every(x=>x.k!=='e')&&me>=0;
-  return `<h1 style="margin-top:34px">3v3 對戰</h1><p style="text-align:center">把房號 <b style="color:#ffd24d;font-size:18px">${P.code}</b> 告訴朋友。<br>點空位入座;人數不夠由房主加入電腦。<br><small>每位玩家操作 1 位英雄,每隊由隊長 BAN 2 位。<br>出手超過 60 秒或離線時,由電腦代打。</small></p><div style="display:flex;gap:10px;width:100%;max-width:440px">${col('🔵 藍隊','#8ec9ff',0)}${col('🔴 紅隊','#ff9a8a',3)}</div>`+(host?`<button ${full?'':'disabled'} onclick="p3Start()">開始遊戲${full?'':'(座位未滿)'}</button>`:`<p style="text-align:center">${me<0?'請先點一個空位入座':'等待房主開始…'}</p>`)+`<button class="g" onclick="G={menu:true};render()">離開房間</button>`;
+  const inc=me<0?'':sw.filter(r=>r.t===me).map(r=>`<div style="background:#3b82a6;border-radius:10px;padding:8px 10px;font-size:13px;width:100%;max-width:440px;display:flex;gap:6px;align-items:center;justify-content:space-between"><span>🔄 ${esc(sl[r.f].nm||'玩家')}(${r.f<3?'藍':'紅'}隊)想和你交換位置</span><span><button style="${sb}" onclick="p3SwAns(${r.f},1)">接受</button> <button class="g" style="${sb}" onclick="p3SwAns(${r.f},0)">拒絕</button></span></div>`).join('');
+  return `<h1 style="margin-top:34px">3v3 對戰</h1><p style="text-align:center">把房號 <b style="color:#ffd24d;font-size:18px">${P.code}</b> 告訴朋友。<br>點空位入座;人數不夠由房主加入電腦。<br><small>每位玩家操作 1 位英雄,每隊全員一起討論 BAN 2 位。<br>點別人的座位可請求交換位置(含對方隊伍)。<br>出手超過 60 秒或離線時,由電腦代打。</small></p>${inc}<div style="display:flex;gap:10px;width:100%;max-width:440px">${col('🔵 藍隊','#8ec9ff',0)}${col('🔴 紅隊','#ff9a8a',3)}</div>`+(host?`<button ${full?'':'disabled'} onclick="p3Start()">開始遊戲${full?'':'(座位未滿)'}</button>`:`<p style="text-align:center">${me<0?'請先點一個空位入座':'等待房主開始…'}</p>`)+`<button class="g" onclick="G={menu:true};render()">離開房間</button>`;
 }
 function p3Render(){
   const ov=$('ov'),app=$('app'),P=NET.p3,d=P&&P.d;ov.className='';app.className='';
@@ -1073,9 +1088,12 @@ function p3Render(){
   const hero=`<button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">離開房間</button>`;
   if(d.ph==='ban'){
     if(d['bt'+sd])return wait('等待對方隊伍…','你們隊已完成 BAN 位。');
-    if(cap!==me)return wait('隊長選擇 BAN 位中…','隊長:'+p3Name(cap)+'(隊上第一位真人玩家)');
+    const bs=d['bs'+sd]||[],cur=canon(bs),mine=d['br'+me]===cur,mate=[];
+    for(let q=sd*3;q<sd*3+3;q++)if(sl[q].k==='h')mate.push(q);
+    const chat=mate.flatMap(q=>(d['cm'+q]||[]).map(m=>({t:m.t,q,x:m.x}))).sort((x,y)=>x.t-y.t).slice(-30);
     ov.style.display='none';
-    app.innerHTML=bar('BAN 位(你是隊長)',P.bn.length+'/2')+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">你是本隊隊長,請選擇最多 2 位要禁用的角色(也可以不 BAN)。雙方都選完才會公開,被 BAN 的角色雙方都不能選。</p>`+CH.map((c,i)=>`<div class="rc ${P.bn.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="p3Ban(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${P.bn.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button onclick="p3BanOk()">${P.bn.length?'確認 BAN ('+P.bn.length+')':'不 BAN,直接確認'}</button>`+hero;
+    app.innerHTML=bar('BAN 位討論',bs.length+'/2')+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">全隊一起討論:任何隊友點角色,大家畫面都會同步(最多 2 位)。全隊真人都按「同意」才會鎖定;有人改選後要重新同意。</p><div style="background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;font-size:12px">隊友同意狀況:${mate.map(q=>`${esc(p3Name(q))}${q===me?'(你)':''} ${d['br'+q]===cur?'✔':'…'}`).join(' · ')}</div><div id="cmb" style="background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.5;max-height:18vh;overflow-y:auto;text-align:left">${chat.length?chat.map(m=>`<div><b>${esc(p3Name(m.q))}</b>:${esc(m.x)}</div>`).join(''):'<span style="opacity:.6">隊伍聊天室(可討論要 BAN 誰)</span>'}</div><div style="display:flex;gap:6px"><input id="cmi" maxlength="60" placeholder="輸入訊息…" oninput="NET.p3.cmv=this.value" onfocus="NET.p3.cmf=1" onblur="NET.p3.cmf=0" onkeydown="if(event.key==='Enter')p3Chat()" style="flex:1;min-width:0;font-size:14px;padding:8px;border-radius:10px;border:0"><button style="min-width:0;padding:8px 14px" onclick="p3Chat()">送出</button></div>`+CH.map((c,i)=>`<div class="rc ${bs.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="p3Ban(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bs.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button ${mine?'disabled':''} onclick="p3Agree()">${mine?'已同意,等待隊友…':(bs.length?'同意 BAN ('+bs.length+')':'同意:不 BAN')}</button>`+hero;
+    {const ci=$('cmi');if(ci){ci.value=P.cmv||'';if(P.cmf)ci.focus()}const cb=$('cmb');if(cb)cb.scrollTop=cb.scrollHeight}
     return}
   if(d.ph==='pick'){
     if(d['pk'+me]!=null)return wait('等待其他玩家選角…',sl.map((s,i)=>`${i<3?'🔵':'🔴'}${p3Name(i)} ${d['pk'+i]!=null?'✔':'…'}`).join('<br>'));
@@ -1105,10 +1123,15 @@ function p3Host(d,sl){
     Object.keys(d).forEach(k=>{if(k.slice(0,2)!=='w_')return;const cid=k.slice(2),w=d[k];if(!w||P.hw[cid]===w.n)return;P.hw[cid]=w.n;
       const cur=ns.findIndex(x=>x.k==='h'&&x.cid===cid);
       if(w.s<0){if(cur>=0){ns[cur]={k:'e'};ch=true}return}
-      if(ns[w.s]&&ns[w.s].k==='e'){if(cur>=0)ns[cur]={k:'e'};ns[w.s]={k:'h',cid,nm:'玩家'+cid.slice(-3)};ch=true}});
-    if(ch)p3W({slots:ns});
-  }else if(d.ph==='ban'&&d.bt0&&d.bt1){
-    if(once('pick')){const bans=Array.from(new Set(d.bt0.concat(d.bt1))),o={ph:'pick',bans};
+      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s];if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:'玩家'+cid.slice(-3)};ch=true}});
+    let sq=(d.swq||[]).slice();
+    Object.keys(d).forEach(k=>{const p=k.slice(0,3),w=d[k];if((p!=='sr_'&&p!=='sp_')||!w||P.hw[k]===w.n)return;P.hw[k]=w.n;const cid=k.slice(3),me=ns.findIndex(x=>x.k==='h'&&x.cid===cid);if(me<0)return;
+      const r=p==='sr_'?swOp(ns,sq,{k:'req',f:me,t:w.t}):swOp(ns,sq,{k:'ans',f:w.f,t:me,ok:w.ok});sq=r.sq;if(r.ch)ch=true});
+    sq=swOp(ns,sq,{k:'noop'}).sq;
+    if(ch||JSON.stringify(sq)!==JSON.stringify(d.swq||[]))p3W({slots:ns,swq:sq});
+  }else if(d.ph==='ban'){
+    for(let s=0;s<2;s++)if(!d['bt'+s]){const hs=[];for(let i=s*3;i<s*3+3;i++)if(sl[i].k==='h'&&!P.gone[sl[i].cid])hs.push(i);const cur=canon(d['bs'+s]);if(hs.length&&hs.every(i=>d['br'+i]===cur)&&once('bt'+s))p3W({['bt'+s]:(d['bs'+s]||[]).slice()})}
+    if(d.bt0&&d.bt1&&once('pick')){const bans=Array.from(new Set(d.bt0.concat(d.bt1))),o={ph:'pick',bans};
       for(let s=0;s<2;s++){const used=[];for(let i=0;i<3;i++){const seat=s*3+i;if(sl[seat].k!=='a')continue;
         const pool=CH.map((_,x)=>x).filter(x=>!bans.includes(x)&&!used.includes(x)),x=pool[_rnd()*pool.length|0];used.push(x);o['pk'+seat]=x}}
       p3W(o)}
