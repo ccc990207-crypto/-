@@ -308,7 +308,7 @@ let G={menu:true},gid=0,NET={};
 const _rnd=Math.random;
 function seedRng(s){let a=s>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function unseed(){Math.random=_rnd}
-function exitNet(){try{NET.unsub&&NET.unsub()}catch(e){}if(NET.host&&NET.doc){try{NET.doc.delete().catch(()=>{})}catch(e){}}if(NET.spec&&NET.doc&&NET.canW!==false){const d0=NET.doc;try{d0.get().then(s=>{if(s.exists)return d0.update({nspec:Math.max(0,(s.data().nspec||1)-1)})}).catch(()=>{})}catch(e){}}NET={db:NET.db,canW:NET.canW};unseed()}
+function exitNet(){try{NET.unsub&&NET.unsub()}catch(e){}if(NET.host&&NET.doc){try{NET.doc.delete().catch(()=>{})}catch(e){}}if(NET.spec&&NET.doc&&NET.canW!==false){const d0=NET.doc;try{d0.get().then(s=>{if(s.exists)return d0.update({nspec:Math.max(0,(s.data().nspec||1)-1)})}).catch(()=>{})}catch(e){}}if(NET.doc&&NET.doc.close){const d1=NET.doc;setTimeout(()=>d1.close(),800)}NET={db:NET.db,canW:NET.canW};unseed()}
 const TIER=[{n:'猴子',pt:1,sk:2},{n:'銀夢民',pt:2,sk:3},{n:'銀夢明星',pt:3,sk:4},{n:'銀夢王',pt:4,sk:5},{n:'銀夢帝',pt:5,sk:6}];
 function start(ai){unseed();G={menu:false,gid:++gid,pm:null,ai,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],cover:false,tm:[]}};render()}
 const lobErr=m=>{G={menu:true,lobby:{st:'choose',err:m}};render()};
@@ -317,16 +317,56 @@ function lobbyHTML(){
   const L=G.lobby,b=(t,f,g)=>`<button ${g?'class=g ':''}style='width:220px' onclick='${f}'>${t}</button>`;
   if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1);
   if(L.st==='busy')return `<h1>連線中…</h1>`;
-  return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間給對手房號,或輸入房號加入。<br>需要從發布頁面開啟,且有寫入權限。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`watchRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
+  return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間給對手房號,或輸入房號加入、觀戰。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`watchRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
+}
+function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';const t=setTimeout(()=>rej(new Error('load')),10000);s.onload=()=>{clearTimeout(t);window.Peer?res():rej(new Error('load'))};s.onerror=()=>{clearTimeout(t);rej(new Error('load'))};document.head.appendChild(s)})}
+function p2pDb(){
+  const docs={},cp=o=>JSON.parse(JSON.stringify(o)),snap=s=>({exists:s!=null,data:()=>cp(s),metadata:{fromCache:false}});
+  return {doc(path){
+    if(docs[path])return docs[path];
+    const pid='ymhd-'+path.split('/')[1],D={host:false,opened:false,state:null,ls:[],errs:[],conn:null,conns:[],peer:null};
+    const emit=()=>D.ls.slice().forEach(f=>{try{f(snap(D.state))}catch(e){console.error(e)}});
+    const fail=e=>D.errs.slice().forEach(f=>{try{f(e)}catch(_){}});
+    const bcast=()=>D.conns.forEach(c=>{try{c.open&&c.send({t:'st',d:D.state})}catch(e){}});
+    D.get=()=>new Promise(res=>{
+      if(D.state)return res(snap(D.state));
+      if(D.host)return res(snap(null));
+      let done=false;
+      const nf=()=>{if(done)return;done=true;clearTimeout(tm);try{D.peer&&D.peer.destroy()}catch(e){}D.peer=null;res(snap(null))};
+      const tm=setTimeout(nf,9000);
+      const peer=new Peer();D.peer=peer;
+      peer.on('error',e=>{if(!done)nf();else fail({code:e.type})});
+      peer.on('open',()=>{const c=peer.connect(pid,{reliable:true});D.conn=c;
+        c.on('data',m=>{if(m&&m.t==='st'){D.state=m.d;if(!done){done=true;clearTimeout(tm);res(snap(D.state))}emit()}});
+        c.on('close',()=>{if(done&&D.state)fail({code:'host-left'})})})
+    });
+    D.set=obj=>new Promise((res,rej)=>{
+      if(D.peer){try{D.peer.destroy()}catch(e){}D.peer=null}
+      D.host=true;D.state=cp(obj);
+      const peer=new Peer(pid);D.peer=peer;
+      peer.on('open',()=>{D.opened=true;res()});
+      peer.on('error',e=>{if(!D.opened){D.host=false;D.state=null;rej({code:e.type})}else fail({code:e.type})});
+      peer.on('connection',c=>{D.conns.push(c);c.on('open',()=>c.send({t:'st',d:D.state}));
+        c.on('data',m=>{if(m&&m.t==='up'&&D.state){Object.assign(D.state,cp(m.d));bcast();emit()}});
+        c.on('close',()=>{D.conns=D.conns.filter(x=>x!==c)})})
+    });
+    D.update=async o=>{if(D.host){Object.assign(D.state,cp(o));bcast();emit()}else if(D.conn&&D.conn.open)D.conn.send({t:'up',d:o});else throw {code:'not-connected'}};
+    D.onSnapshot=(cb,er)=>{D.ls.push(cb);if(er)D.errs.push(er);if(D.state)setTimeout(()=>cb(snap(D.state)),0);return()=>{D.ls=D.ls.filter(f=>f!==cb)}};
+    D.delete=async()=>{D.conns.forEach(c=>{try{c.close()}catch(e){}});try{D.peer&&D.peer.destroy()}catch(e){}D.state=null;delete docs[path]};
+    D.close=()=>{try{D.conn&&D.conn.close()}catch(e){}try{D.peer&&D.peer.destroy()}catch(e){}delete docs[path]};
+    docs[path]=D;return D}}
 }
 async function netInit(){
   if(NET.db)return true;
-  if(typeof claude==='undefined'||!claude.use)return false;
-  try{const u=await claude.use('user'),db=await claude.use('db');if(!db)return false;NET.db=db;NET.canW=u?await u.can('data.write'):null;return true}catch(e){return false}
+  if(typeof claude!=='undefined'&&claude.use){
+    try{const u=await claude.use('user'),db=await claude.use('db');if(db){NET.db=db;NET.canW=u?await u.can('data.write'):null;return true}}catch(e){}
+  }
+  try{await loadPeer()}catch(e){return false}
+  NET.db=p2pDb();NET.canW=true;return true;
 }
 async function createRoom(){
   G={menu:true,lobby:{st:'busy'}};render();
-  if(!await netInit())return lobErr('連線功能不可用(需要發布後的頁面、登入並有寫入權限)');
+  if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
   if(NET.canW===false)return lobErr('你沒有寫入權限,無法建立房間');
   try{
     let code,doc;
@@ -339,7 +379,7 @@ async function createRoom(){
 async function watchRoom(c){
   c=String(c||'').trim();if(!/^\d{4}$/.test(c))return lobErr('請輸入 4 位數字房號');
   G={menu:true,lobby:{st:'busy'}};render();
-  if(!await netInit())return lobErr('連線功能不可用(需要發布後的頁面、登入並有寫入權限)');
+  if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
   try{
     const doc=NET.db.doc('games/'+c),s=await doc.get();
     if(!s.exists)return lobErr('找不到房間 '+c);
@@ -353,7 +393,7 @@ async function watchRoom(c){
 async function joinRoom(c){
   c=String(c||'').trim();if(!/^\d{4}$/.test(c))return lobErr('請輸入 4 位數字房號');
   G={menu:true,lobby:{st:'busy'}};render();
-  if(!await netInit())return lobErr('連線功能不可用(需要發布後的頁面、登入並有寫入權限)');
+  if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
   if(NET.canW===false)return lobErr('你沒有寫入權限,無法加入房間');
   try{
     const doc=NET.db.doc('games/'+c),s=await doc.get();
