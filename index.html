@@ -314,7 +314,7 @@ function specCnt(){NET.nspec=(NET.specs||[]).length;specSend({t:'cnt',n:NET.nspe
 function wire(c){
   NET.conn=c;
   c.on('data',onMsg);
-  c.on('close',()=>{if(G.on&&!G.over){G.over='對手已離線';specSend({t:'end',txt:'玩家已離線'});render()}});
+  c.on('close',()=>{if(G.on){if(!G.over){G.over='對手已離線';specSend({t:'end',txt:'玩家已離線'})}else G.rmGone=true;render()}});
   c.on('error',netErr);
 }
 async function createRoom(){
@@ -372,6 +372,7 @@ function onSpecMsg(m){
   else if(m.t==='mv'){NET.moves.push(m.m);pump()}
   else if(m.t==='end'){G.over=m.txt;render()}
   else if(m.t==='cnt'){NET.nspec=m.n;render()}
+  else if(m.t==='again'){startSpec({seed:m.seed,moves:[],teams:[]})}
 }
 function startSpec(snap){
   unseed();
@@ -389,7 +390,11 @@ function buildSpec(){
   render();
 }
 function startOn(side,code,seed){unseed();G={menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false,phase:'ban',bn:[],bdone:false,bans:[]},applied:0,started:false,wait:false};NET.moves=[];NET.team=[];NET.bans=[];render()}
+function reqRematch(){if(!G.on||G.spec||G.rmMe||G.rmGone)return;G.rmMe=true;try{NET.conn.send({t:'rm'})}catch(e){return netErr(e)}chkRematch();render()}
+function chkRematch(){if(NET.host&&G.rmMe&&G.rmOpp){const seed=(_rnd()*2147483647)|0;NET.seed=seed;try{NET.conn.send({t:'again',seed});specSend({t:'again',seed})}catch(e){return netErr(e)}startOn(0,NET.code,seed)}}
 function onMsg(m){
+  if(m.t==='again'){startOn(1,NET.code,m.seed);return}
+  if(m.t==='rm'){if(G.on){G.rmOpp=true;chkRematch();render()}return}
   if(m.t==='init'){if(!G.on)startOn(1,NET.code,m.seed);return}
   if(m.t==='cnt'){NET.nspec=m.n;if(G.on)render();return}
   if(!G.on)return;
@@ -690,6 +695,8 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v1.8',d:'2026/12/05',t:'再戰系統',items:[
+ ['再戰','連線對戰結束後,雙方都按「再戰」就會用同一個房間重新開始(重新 BAN 位、選角、決定先後手)。對手離開房間時會顯示提示。觀戰者會自動跟著進入下一場。']]},
 {v:'v1.7',d:'2026/12/05',t:'先後手公平與 BAN 位',items:[
  ['先後手','單人對電腦也改成隨機決定先後手(各 50%),會先顯示結果。為了平衡先手優勢,後手方每位角色的初始氣 +1。'],
  ['BAN 位(連線)','連線對戰在選角前多了 BAN 位:雙方同時選擇最多 2 位要禁用的角色,也可以不 BAN。都選完才會公開,被 BAN 的角色雙方都不能選,接著才開始選角。']]},
@@ -829,7 +836,8 @@ function pmHTML(){
 }
 const flashHTML=()=>{const f=G.flash;if(!f)return '';const a=Date.now()-f.t;if(a>550)return '';return `<div class="sf" style="--c:${f.c};--d:-${a}ms"></div>`};
 const koHTML=()=>{if(!G.over||!G.overAt)return '';const a=Date.now()-G.overAt;if(a>2300)return '';const w=G.over==='勝利!'||(G.spec&&G.over.includes('獲勝')),c=w?'#ffd24d':'#8a93a0';return `<div class="ko" style="--c:${c};--d:-${a}ms"><div class="kf"></div><i class="kr"></i><i class="kr r2"></i><i class="kr r3"></i>${PT.map(p=>`<i class="kp" style="--x:${p[0]*5}px;--y:${p[1]*5}px"></i>`).join('')}<div class="kt">${w?'K.O.!':'DEFEAT'}</div><div class="ks">${w?'撃破!':'敗北…'}</div></div>`};
-const endHTML=()=>{const w=G.over==='勝利!',l=G.over==='敗北…';const conf=w?Array.from({length:24},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;animation-delay:${(i%8)*.25}s;animation-duration:${2.4+(i%5)*.4}s">${['🎉','✨','⭐','🎊'][i%4]}</i>`).join(''):'';return `${conf}<h1 class="${w?'vt':l?'dt':''}">${G.over}</h1>${w?'<p style="text-align:center">恭喜你獲得勝利!</p>':''}<button onclick="G={menu:true};render()">回主選單</button>`};
+const rmBtn=()=>{if(typeof reqRematch!=='function'||!G.on||G.spec)return '';if(G.over!=='勝利!'&&G.over!=='敗北…')return '';if(G.rmGone)return '<p style="text-align:center">對手已離開房間</p>';const t=G.rmMe?'等待對手同意…':G.rmOpp?'接受再戰(對手想再戰)':'再戰';return `<button ${G.rmMe?'disabled':''} onclick="reqRematch()">${t}</button>`};
+const endHTML=()=>{const w=G.over==='勝利!',l=G.over==='敗北…';const conf=w?Array.from({length:24},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;animation-delay:${(i%8)*.25}s;animation-duration:${2.4+(i%5)*.4}s">${['🎉','✨','⭐','🎊'][i%4]}</i>`).join(''):'';return `${conf}<h1 class="${w?'vt':l?'dt':''}">${G.over}</h1>${w?'<p style="text-align:center">恭喜你獲得勝利!</p>':''}${rmBtn()}<button onclick="G={menu:true};render()">回主選單</button>`};
 function finishFx(){G.shake={t:Date.now(),big:true};G.S.flat().forEach(u=>{if(u.hp>0&&!u.sm)vfx(u,'buff','rise','✨🎉✨',CCOL[u.ch.id])})}
 const cutHTML=()=>{const c=G.cut;if(!c)return '';const a=Date.now()-c.t;if(a>1950)return '';const col=CCOL[c.id]||UC[c.c]||'#ffd24d';return `<div class="ult" style="--uc:${col};--d:-${a}ms"></div><div class="cin" style="--uc:${col};--d:-${a}ms"><div class="band"></div><div class="cem">${c.ce||''}</div><div class="ctx"><small>${c.who}</small><br>${c.text}</div></div>`};
 const HP='<path d="M30 14H60Q72 14 72 26"/><path d="M32 26H64Q76 26 76 38"/><path d="M32 38H62Q74 38 74 50"/><path d="M32 50H54Q64 50 64 58"/><path d="M14 12Q30 -6 52 4"/>';
