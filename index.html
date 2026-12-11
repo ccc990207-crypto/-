@@ -415,16 +415,17 @@ function startSpec(c,seed,gen){unseed();G={gen:gen||0,menu:false,gid:++gid,pm:nu
 async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.dr)G.dr.bdone=false;netErr(e)}}
 async function reqRematch(){if(!G.on||G.spec||G.rmMe)return;G.rmMe=true;render();try{await NET.doc.update({['rm'+G.me]:true})}catch(e){G.rmMe=false;netErr(e)}}
 function onDoc(snap){
-  if(!snap.exists)return;const d=snap.data();
+  if(!snap.exists)return;const d=snap.data(),g0=G;
   if(G.lobby&&G.lobby.st==='wait'&&d.joined)return startOn(0,G.lobby.code,d.seed);
   NET.nspec=d.nspec||0;
   if(!G.on)return;
   if((d.gen||0)>(G.gen||0)){return G.spec?startSpec(G.code,d.seed,d.gen):startOn(G.me,G.code,d.seed,d.gen)}
+  if(G.on&&(d.gen||0)<(G.gen||0))return;
   if(!G.spec){
     if(d.left&&G.over)G.rmGone=true;
     if(G.over){G.rmMe=!!d['rm'+G.me];G.rmOpp=!!d['rm'+(1-G.me)];
       if(G.me===0&&d.rm0&&d.rm1&&!G.rmReset){G.rmReset=true;NET.doc.update({t0:null,t1:null,b0:null,b1:null,moves:[],rm0:false,rm1:false,left:false,seed:(_rnd()*2147483647)|0,gen:(d.gen||0)+1}).catch(netErr)}
-      render()}
+      if(G!==g0)return;render()}
     if(G.dr&&G.dr.phase==='ban'&&G.dr.bdone&&d.b0&&d.b1){NET.bans=[d.b0,d.b1];G.dr.bans=Array.from(new Set(d.b0.concat(d.b1)));G.dr.pk=G.dr.pk.filter(x=>!G.dr.bans.includes(x%100));G.dr.phase='reveal';render()}
   }
   if(G.dr&&d.t0&&d.t1){G.dr.tm=[d.t0,d.t1];build();if(G.spec){G.coin=null;G.started=true;beginPhase(G.f)}}
@@ -756,6 +757,7 @@ const NOTES=[
  ['新角色','新增銀夢王(4 點)胖達哥與葛城蓮。'],
  ['胖達哥','能力值為 0,開局隨機複製對面一位角色的持久力、撅力、缸、套、技能與被動(頭像與名字不變,戰報會顯示複製了誰;對面若是胖達哥則不會被複製)。07三毛王之首:我方全員持久力 +20%、技能傷害 +10%(含胖達哥自己,在複製之後計算)。'],
  ['葛城蓮','持久力 900、撅力 100、缸 80、套 80。被動虐待叔叔、三銃士之一。技能:拔刀撅(奮起時變撅合斬)、一刀撅、悶絕制裁、花盆護盾,以及池沼〈叔叔我啊………〉(第 8 回合開放)。'],
+ ['修正','連線再戰:房主按下再戰後,不會再用上一場的陣容直接開打,會正確回到 BAN 位階段;雙方 BAN 完先到等待畫面,等對方也完成才公開。'],
  ['實作說明','一刀撅的「50% 以下」以出手前的目標持久力判斷。悶絕制裁的迫真傷以每回合結算,葛城蓮無敵與不能行動共持續 3 回合。花盆護盾的技能抗性解釋為受到的技能傷害 −30%。']]},
 {v:'v1.9',d:'2026/12/11',t:'銀夢王登場',items:[
  ['新角色','新增銀夢王(4 點)〈林檎王〉羊:持久力 777、撅力 200、缸 70、套 70。被動「林檎王」開局 10% 讓對方全員氣量歸零;「三毛王之一」我方普攻傷害永久 +20%。'],
