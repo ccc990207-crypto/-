@@ -794,22 +794,20 @@ const info=c=>{
 const eh=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SYS={msg:'',mail:null};
 const ITEMS={
-  coin:{n:'銀夢幣',e:'🪙',d:'遊戲通用貨幣(目前還沒有商店可以花)'},
   t_new:{n:'新人',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   t_lepu:{n:'雷普王的朋友',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   badge:{n:'飲夢紀念徽章',e:'🎖️',d:'紀念品'}};
 const MAILS=[
-  {id:'m1',t:'歡迎來到銀夢英雄對決',from:'系統',d:'2026/12/13',b:'歡迎你!這是給新朋友的見面禮,祝你玩得開心。',r:{coin:100,t_new:1}},
-  {id:'m2',t:'〈雷普王〉喧 登場紀念',from:'系統',d:'2026/12/13',b:'新角色〈雷普王〉喧登場!送你一點銀夢幣慶祝。',r:{coin:50}},
+  {id:'m1',t:'歡迎來到銀夢英雄對決',from:'系統',d:'2026/12/13',b:'歡迎你!這是給新朋友的見面禮,祝你玩得開心。',r:{t_new:1}},
+  {id:'m2',t:'〈雷普王〉喧 登場紀念',from:'系統',d:'2026/12/13',b:'新角色〈雷普王〉喧登場!快到選角畫面試試看。',r:null},
   {id:'m3',t:'飲夢職業比賽開放報名',from:'系統',d:'2026/12/13',b:'飲夢職業比賽現在可以報名了!到「系統 → 公告」就能報名。',r:null}];
 const CODES={
-  WELCOME:{r:{coin:200},d:'歡迎禮'},
   LEPUKING:{r:{t_lepu:1},d:'雷普王紀念稱號'},
-  DRINKDREAM:{r:{badge:1,coin:100},d:'飲夢紀念'}};
+  DRINKDREAM:{r:{badge:1},d:'飲夢紀念'}};
 const TOURN={name:'飲夢職業比賽',mode:'3v3 對戰',time:'報名截止與比賽時間將另行公布',
   info:['賽制:3v3 對戰(每人一隻英雄,每隊 BAN 兩隻)','資格:任何擁有帳號的玩家都可以報名','報名後可以隨時修改資料或取消報名']};
 const ROLES=['不限','功','射','受','具'];
-const rwText=r=>Object.keys(r||{}).map(k=>`${ITEMS[k].e}${ITEMS[k].n}${r[k]>1||k==='coin'?' ×'+r[k]:''}`).join('、');
+const rwText=r=>Object.keys(r||{}).map(k=>`${ITEMS[k].e}${ITEMS[k].n}${r[k]>1?' ×'+r[k]:''}`).join('、');
 const grant=(m,r)=>{m.inv=m.inv||{};Object.keys(r||{}).forEach(k=>{m.inv[k]=(m.inv[k]||0)+r[k]})};
 const sysBack=()=>(G.dr||G.menu)?"G.pm=null;render()":"G.pm='main';render()";
 const subHead=t=>pgHead(t,"SYS.msg='';SYS.mail=null;G.pm='set';render()");
@@ -827,11 +825,11 @@ function systemPage(){
   return pgHead('系統',sysBack())+sysWrap(
     row('🖥️','螢幕大小','目前:'+UIN[UI]+'('+Math.round(UIZ[UI]*100)+'%)',"G.pm='size';render()")
    +row('📬','信箱',n?`${n} 封信有新內容或可領取`:'沒有新信件',"G.pm='mail';SYS.mail=null;render()",n)
-   +row('🎒','倉庫','查看你的物品與稱號',"G.pm='inv';render()")
+   +row('🎒','倉庫','查看你的物品',"G.pm='inv';render()")
    +row('🔑','代碼','輸入兌換碼領取獎勵',"G.pm='code';SYS.msg='';render()")
    +row('📢','公告',reg?'飲夢職業比賽:已報名 ✔':'飲夢職業比賽開放報名',"G.pm='ann';render()",!reg)
    +row('👥','好友',me?'我的 ID:'+me.uid+((me.fin||[]).length?' · '+(me.fin||[]).length+' 個邀請':'')+(chatUnread(me)?' · '+chatUnread(me)+' 則新訊息':''):'用 ID 加好友,聊天、邀請進房間',"G.pm='fr';FR.msg='';FR.del=null;render();friendRefresh()",me&&((me.fin||[]).length||chatUnread(me)))
-   +row('👤','帳號','改名、切換帳號、戰績',"G.pm='acc';ACC.err='';render()"));
+   +row('👤','帳號','改名、稱號、切換帳號、戰績',"G.pm='acc';ACC.err='';render()"));
 }
 function sizePage(){
   const opt=v=>`<button class="${UI===v?'':'g'}" style="width:100%;padding:12px;font-size:${Math.round(14*UIZ[v])}px;text-align:left;display:flex;justify-content:space-between;align-items:center" onclick="setUi('${v}')"><span>${UIN[v]}</span><span style="font-size:12px;opacity:.8">${Math.round(UIZ[v]*100)}%${UI===v?' ✔':''}</span></button>`;
@@ -853,9 +851,10 @@ function mailClaim(id){const x=MAILS.find(y=>y.id===id);if(!x||!x.r)return;let o
 function mailClaimAll(){let got={},n=0;ACC.upd(m=>{m.mail=m.mail||{};MAILS.forEach(x=>{if(!x.r)return;const e=m.mail[x.id]||{};if(e.c)return;grant(m,x.r);Object.keys(x.r).forEach(k=>got[k]=(got[k]||0)+x.r[k]);m.mail[x.id]=Object.assign(e,{r:1,c:1});n++})});SYS.msg=n?'✔ 已領取 '+n+' 封:'+rwText(got):'';render()}
 function invPage(){
   const me=ACC.me();if(!me)return subHead('倉庫')+sysWrap('請先建立帳號');
-  const inv=me.inv||{},ks=Object.keys(ITEMS).filter(k=>inv[k]>0);
-  return subHead('倉庫')+sysWrap(`<div style="font-size:12px;opacity:.75">目前稱號:${me.title&&ITEMS[me.title]?'【'+ITEMS[me.title].n+'】':'(未裝備)'}</div>`+(ks.length?ks.map(k=>{const it=ITEMS[k];return `<div style="${CARD};display:flex;gap:12px;align-items:center"><span style="font-size:30px">${it.e}</span><span style="flex:1"><b>${it.n}</b> <span style="opacity:.8">×${inv[k]}</span><br><small style="opacity:.7">${it.d||''}</small></span>${it.title?`<button class="${me.title===k?'':'g'}" style="min-width:0;padding:6px 14px;font-size:13px" onclick="invEquip('${k}')">${me.title===k?'卸下':'裝備'}</button>`:''}</div>`}).join(''):`<div style="${CARD};text-align:center;opacity:.8">倉庫是空的。到信箱領取附件,或輸入代碼看看!</div>`));
+  const inv=me.inv||{},ks=Object.keys(ITEMS).filter(k=>inv[k]>0&&!ITEMS[k].title);
+  return subHead('倉庫')+sysWrap((ks.length?ks.map(k=>{const it=ITEMS[k];return `<div style="${CARD};display:flex;gap:12px;align-items:center"><span style="font-size:30px">${it.e}</span><span style="flex:1"><b>${it.n}</b> <span style="opacity:.8">×${inv[k]}</span><br><small style="opacity:.7">${it.d||''}</small></span></div>`}).join(''):`<div style="${CARD};text-align:center;opacity:.8">倉庫是空的。到信箱領取附件,或輸入代碼看看!<br><small style="opacity:.8">稱號請到「系統 → 帳號」裝備。</small></div>`));
 }
+const titleBox=(me,box)=>{const inv=me.inv||{},ts=Object.keys(ITEMS).filter(k=>ITEMS[k].title&&inv[k]>0);return `<div style="${box}"><b>🏷️ 稱號</b><div style="font-size:13px;opacity:.85">目前:${me.title&&ITEMS[me.title]?'【'+ITEMS[me.title].n+'】':'(未裝備)'}</div>`+(ts.length?ts.map(k=>`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span style="font-size:14px">${ITEMS[k].e} ${ITEMS[k].n}</span><button class="${me.title===k?'':'g'}" style="min-width:0;padding:5px 12px;font-size:13px" onclick="invEquip('${k}')">${me.title===k?'卸下':'裝備'}</button></div>`).join(''):'<div style="font-size:13px;opacity:.75">還沒有稱號。到信箱領取附件或輸入代碼看看!</div>')+'</div>'};
 function invEquip(k){ACC.upd(m=>{m.title=m.title===k?null:k});render()}
 function codePage(){
   const me=ACC.me();if(!me)return subHead('代碼')+sysWrap('請先建立帳號');
@@ -993,6 +992,7 @@ function accPage(){
   return head+`<div style="margin:${first?'0':'56px'} 0 20px;display:flex;flex-direction:column;gap:12px;align-items:center;width:100%">`
    +(first?`<div style="${box}">${inp('an','你的名字(最多 12 字)')}<button onclick="accDo(()=>ACC.create(an.value))">建立帳號</button>${msg}</div>`
    :`<div style="${box}"><div style="font-size:12px;opacity:.7">目前帳號</div><div style="font-size:26px;font-weight:800">👤 ${me.name}</div><div style="font-size:14px">我的 ID:<b style="letter-spacing:1px">${me.uid}</b>${SPECIALS[me.uid]?' <span style="color:#ffd24d">'+SPECIALS[me.uid].tag+'</span>':''}</div><div style="font-size:13px;opacity:.85">對戰紀錄:${me.w||0} 勝 ${me.l||0} 敗(勝率 ${rate})<br><small style="opacity:.7">只計算連線與 3v3 對戰</small></div></div>
+   ${titleBox(me,box)}
    <div style="${box}"><b>改名</b>${inp('an2','新名字',me.name)}<button onclick="accDo(()=>ACC.rename(an2.value))">確認改名</button>${msg}</div>
    <div style="${box}"><b>新增另一個帳號</b>${inp('an3','新帳號名字')}<button class="g" onclick="accDo(()=>ACC.create(an3.value))">新增並切換</button></div>`
    +(others.length?`<div style="${box}"><b>切換帳號</b>${others.map(a=>`<div style="display:flex;gap:6px;align-items:center;justify-content:space-between"><span style="font-size:15px">👤 ${a.name} <small style="opacity:.7">${a.w||0}勝${a.l||0}敗</small></span><span><button style="min-width:0;padding:5px 12px;font-size:13px" onclick="ACC.use('${a.id}');ACC.err='';ACC.del=null;render()">切換</button> <button class="g" style="min-width:0;padding:5px 12px;font-size:13px" onclick="${ACC.del===a.id?`ACC.remove('${a.id}');ACC.del=null`:`ACC.del='${a.id}'`};render()">${ACC.del===a.id?'確定刪除?':'刪除'}</button></span></div>`).join('')}</div>`:'')
@@ -1279,7 +1279,7 @@ const NOTES=[
 {v:'v2.8',d:'2026/12/14',t:'好友聊天、邀請進房間、通知、達胖 ID',items:[['通知','有人加你好友時,主畫面會直接彈出通知,可以同意、拒絕或稍後;收到房間邀請和新訊息也會彈出。'],['邀請好友','連線對戰和 3v3 的房間畫面多了「邀請好友加入房間」,好友在線上就能一鍵邀請;好友按「加入」就會進到房間(房號也還是可以手動輸入)。'],['聊天','「系統 → 好友」每位好友旁有 💬,可以跟好友一對一聊天,有未讀會顯示紅點。對方要在線上才收得到,沒送到會標示。'],['特殊 ID','新增特殊 ID 1919810(達胖專屬),和作者 114514 一樣在名字旁顯示專屬標籤。']]},
 {v:'v2.7',d:'2026/12/13',t:'自動存檔與報名信',items:[['自動存檔','帳號資料(名字、ID、物品、稱號、好友、戰績、報名)每次變動都會自動存檔,並保留 2 份備份;主存檔損毀時會自動從備份還原。「系統 → 帳號」可看到最近一次存檔時間。'],['匯出匯入','「系統 → 帳號 → 💾 自動存檔與備份」可以匯出存檔代碼、貼上代碼匯入,換裝置或清除網站資料前先匯出就不會丟失。'],['報名信','報名、更新或取消飲夢職業比賽時,資料會自動寄到 ID 114514(作者)的信箱;作者不在線時會自動重試,上線後送達。報名頁會顯示是否已送達。']]},
 {v:'v2.6',d:'2026/12/13',t:'好友系統與 ID',items:[['ID','每個帳號都有自己的 6 位數 ID,每個帳號都不一樣;作者的 ID 是 114514(其他人不會抽到)。ID 顯示在「系統 → 帳號」和「系統 → 好友」。'],['加好友','「系統 → 好友」輸入朋友的 ID 就能送出邀請,對方同意後成為好友;也能拒絕、取消邀請、移除好友,並看到好友是否在線上。'],['限制','沒有伺服器時是點對點連線,對方要開著遊戲才收得到邀請;好友名單存在這個帳號(這個瀏覽器)裡。']]},
-{v:'v2.5',d:'2026/12/13',t:'系統選單',items:[['系統','主選單的 ⚙️ 改成「系統」,可上下滑動,裡面有:螢幕大小、信箱、倉庫、代碼、公告、帳號。'],['信箱','可以領取附件(銀夢幣、稱號等),領取後放進倉庫;有未領取的會顯示紅點。'],['倉庫','查看物品,稱號可以裝備,會顯示在名字前面。'],['代碼','輸入兌換碼領取獎勵,每個帳號每個代碼只能兌換一次。'],['公告','可報名飲夢職業比賽,也能隨時修改或取消。']]},
+{v:'v2.5',d:'2026/12/13',t:'系統選單',items:[['系統','主選單的 ⚙️ 改成「系統」,可上下滑動,裡面有:螢幕大小、信箱、倉庫、代碼、公告、帳號。'],['信箱','可以領取附件(稱號、紀念品等),領取後放進倉庫;有未領取的會顯示紅點。'],['倉庫','查看物品,稱號可以裝備,會顯示在名字前面。'],['代碼','輸入兌換碼領取獎勵,每個帳號每個代碼只能兌換一次。'],['公告','可報名飲夢職業比賽,也能隨時修改或取消。']]},
 {v:'v2.4',d:'2026/12/13',t:'帳號系統',items:[['帳號','第一次進遊戲會先取名字(最多 12 字);主選單左上角的「👤 名字」可以改名、新增帳號、切換或刪除帳號。'],['顯示','名字會顯示在 3v3 房間的座位、交換請求和隊伍聊天室,房主與其他玩家都看得到。'],['戰績','連線與 3v3 對戰的勝敗會記在目前帳號上。'],['限制','帳號存在這個瀏覽器,沒有密碼;換裝置或清除網站資料就會消失。']]},
 {v:'v2.3',d:'2026/12/13',t:'新角色〈雷普王〉喧',items:[['新角色','銀夢王・4點。持久力1100、撅力0、缸70、套60。跳過回合疊50撅力,普攻後歸0;技能:雷噗嘰啪、雷普剛烈、那你受著(池沼);三毛王之一:我方普攻傷害永久+20%。']]},
 {v:'v2.2',d:'2026/12/11',t:'3v3 BAN 位討論與交換座位',items:[
