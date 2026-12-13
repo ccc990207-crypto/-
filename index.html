@@ -815,7 +815,11 @@ const sysBack=()=>(G.dr||G.menu)?"G.pm=null;render()":"G.pm='main';render()";
 const subHead=t=>pgHead(t,"SYS.msg='';SYS.mail=null;G.pm='set';render()");
 const sysWrap=h=>`<div style='margin:56px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;text-align:left'>${h}</div>`;
 const CARD='background:rgba(0,0,0,.22);border-radius:12px;padding:12px';
-const mailUnread=()=>{const m=ACC.me();if(!m)return 0;const st=m.mail||{};return MAILS.filter(x=>!(st[x.id]&&st[x.id].r)||(x.r&&!(st[x.id]&&st[x.id].c))).length};
+const pad2=n=>String(n).padStart(2,'0'),fmtT=t=>{const d=new Date(t);return d.getFullYear()+'/'+pad2(d.getMonth()+1)+'/'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const tmails=m=>m&&m.uid===AUTHOR_ID?(m.tmail||[]).slice().sort((a,b)=>b.at-a.at).map(e=>({id:'t'+e.id,t:(e.off?'❌ 取消報名:':'📝 報名:')+eh(e.n||e.name),from:'報名系統 · ID '+eh(e.id),d:fmtT(e.at),r:null,
+  b:['狀態:'+(e.off?'已取消報名':'報名 / 更新報名'),'選手名稱:'+eh(e.n),'帳號名稱:'+eh(e.name),'玩家 ID:'+eh(e.id),'擅長定位:'+eh(e.r),'備註:'+(eh(e.m)||'(無)'),'收到時間:'+fmtT(e.at)].join('<br>')})):[];
+const allMails=m=>tmails(m).concat(MAILS);
+const mailUnread=()=>{const m=ACC.me();if(!m)return 0;const st=m.mail||{};return allMails(m).filter(x=>!(st[x.id]&&st[x.id].r)||(x.r&&!(st[x.id]&&st[x.id].c))).length};
 function systemPage(){
   const n=mailUnread(),me=ACC.me();
   const row=(e,t,sub,go,dot)=>`<button class="g" style="width:100%;padding:14px;display:flex;align-items:center;gap:12px;text-align:left;position:relative" onclick="${go}"><span style="font-size:28px">${e}</span><span style="flex:1"><b style="font-size:16px">${t}</b><br><small style="opacity:.75">${sub}</small></span>${dot?'<i style="width:10px;height:10px;border-radius:50%;background:#e0332a"></i>':''}<span style="opacity:.6;font-size:18px">›</span></button>`;
@@ -836,10 +840,11 @@ function sizePage(){
 function mailPage(){
   const me=ACC.me();if(!me)return subHead('信箱')+sysWrap('請先建立帳號');
   const st=me.mail||{};
-  if(SYS.mail){const x=MAILS.find(y=>y.id===SYS.mail),c=st[x.id]&&st[x.id].c;
+  if(SYS.mail&&!allMails(me).some(y=>y.id===SYS.mail))SYS.mail=null;
+  if(SYS.mail){const x=allMails(me).find(y=>y.id===SYS.mail),c=st[x.id]&&st[x.id].c;
     return pgHead('信件',"SYS.mail=null;render()")+sysWrap(`<div style="${CARD}"><div style="font-size:17px;font-weight:800">${x.t}</div><div style="font-size:12px;opacity:.7;margin:4px 0 10px">${x.from} · ${x.d}</div><div style="font-size:14px;line-height:1.7">${x.b}</div>${x.r?`<div style="margin-top:12px;padding:10px;border-radius:10px;background:rgba(255,210,77,.12)"><small style="opacity:.8">附件</small><br><b>${rwText(x.r)}</b></div>`:''}</div>`+(x.r?`<button ${c?'disabled':''} onclick="mailClaim('${x.id}')">${c?'已領取':'領取附件'}</button>`:'')+(SYS.msg?`<div style="color:#8fe39a;text-align:center;font-size:13px">${SYS.msg}</div>`:''));}
   const pend=MAILS.filter(x=>x.r&&!(st[x.id]&&st[x.id].c)).length;
-  return subHead('信箱')+sysWrap(`<button ${pend?'':'disabled'} onclick="mailClaimAll()">${pend?`一鍵領取全部(${pend})`:'沒有可領取的附件'}</button>${SYS.msg?`<div style="color:#8fe39a;text-align:center;font-size:13px">${SYS.msg}</div>`:''}`+MAILS.map(x=>{const r=st[x.id]&&st[x.id].r,c=st[x.id]&&st[x.id].c;
+  return subHead('信箱')+sysWrap(`<button ${pend?'':'disabled'} onclick="mailClaimAll()">${pend?`一鍵領取全部(${pend})`:'沒有可領取的附件'}</button>${SYS.msg?`<div style="color:#8fe39a;text-align:center;font-size:13px">${SYS.msg}</div>`:''}`+allMails(me).map(x=>{const r=st[x.id]&&st[x.id].r,c=st[x.id]&&st[x.id].c;
     return `<div style="${CARD};display:flex;gap:10px;align-items:center;cursor:pointer;opacity:${r&&(!x.r||c)?.65:1}" onclick="SYS.mail='${x.id}';SYS.msg='';mailRead('${x.id}')"><span style="font-size:24px">${x.r?(c?'📭':'🎁'):(r?'📭':'✉️')}</span><span style="flex:1"><b>${x.t}</b><br><small style="opacity:.7">${x.from} · ${x.d}${x.r?(c?' · 已領取':' · 有附件'):''}</small></span>${!r?'<i style="width:10px;height:10px;border-radius:50%;background:#e0332a"></i>':''}</div>`}).join(''));
 }
 function mailRead(id){ACC.upd(m=>{m.mail=m.mail||{};m.mail[id]=Object.assign({},m.mail[id],{r:1})});render()}
@@ -878,13 +883,34 @@ function tournPage(){
    `<div style="${CARD};font-size:13px;line-height:1.8">${TOURN.info.map(x=>'• '+x).join('<br>')}<br>• ${TOURN.time}</div>`
   +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>${r?'你的報名資料':'報名表'}</b><label style="font-size:12px;opacity:.8">選手名稱</label><input id="tn" maxlength="12" value="${eh(r?r.n:me.name)}" style="${inp}"><label style="font-size:12px;opacity:.8">擅長定位</label><select id="tr" style="${inp}">${ROLES.map(x=>`<option ${r&&r.r===x?'selected':''}>${x}</option>`).join('')}</select><label style="font-size:12px;opacity:.8">備註(選填)</label><input id="tm" maxlength="40" value="${eh(r?r.m:'')}" style="${inp}" placeholder="例如:希望和誰同隊">`
   +`<button onclick="tournGo()">${r?'更新報名資料':'確認報名'}</button>${r?`<button class="g" style="background:#8a3b3b" onclick="tournCancel()">取消報名</button>`:''}${SYS.msg?`<div style="font-size:13px;text-align:center;color:${SYS.bad?'#ff9a8a':'#8fe39a'}">${SYS.msg}</div>`:''}</div>`
-  +`<p style="font-size:11px;opacity:.65;margin:0">報名資料會存在你這個帳號(這個瀏覽器)裡。</p>`);
+  +`<p style="font-size:11px;opacity:.65;margin:0">報名資料會存在你這個帳號(這個瀏覽器)裡。${me.regq?'<br>📮 報名資料正在傳送到作者(ID '+AUTHOR_ID+')的信箱,作者上線時就會送達。':(me.regok&&r?'<br>✔ 報名資料已送到作者(ID '+AUTHOR_ID+')的信箱。':'')}</p>`);
 }
 function tournGo(){
   const g=id=>(document.getElementById(id)||{}).value||'',n=cn(g('tn').trim()),role=ROLES.includes(g('tr'))?g('tr'):'不限',note=g('tm').replace(/[<>&"'`\\]/g,'').trim().slice(0,40);
   if(!n){SYS.bad=true;SYS.msg='請輸入選手名稱';return render()}
-  let e;ACC.upd(m=>{m.reg=e={n,r:role,m:note,at:(m.reg&&m.reg.at)||Date.now(),id:m.id}});SYS.bad=false;SYS.msg='✔ 報名資料已儲存';tournSync(e);render()}
-function tournCancel(){ACC.upd(m=>{const id=m.id;m.reg=null;tournSync({id,off:1})});SYS.bad=false;SYS.msg='已取消報名';render()}
+  let e;ACC.upd(m=>{m.reg=e={n,r:role,m:note,at:(m.reg&&m.reg.at)||Date.now(),id:m.id}});SYS.bad=false;SYS.msg='✔ 報名資料已儲存';tournSync(e);tournMail(0);render()}
+function tournCancel(){const old=ACC.me()&&ACC.me().reg;ACC.upd(m=>{const id=m.id;m.reg=null;tournSync({id,off:1})});tournMail(1,old);SYS.bad=false;SYS.msg='已取消報名';render()}
+const TD={busy:false};
+function tournMail(off,old){
+  ACC.upd(m=>{const r=off?old:m.reg;if(!r)return;m.regq={id:m.uid,name:m.name,n:r.n,r:r.r,m:r.m,off:off?1:0,at:Date.now()};m.regok=0});
+  setTimeout(()=>{try{tournDeliver()}catch(e){}},0)}
+function tmailStore(v){
+  const id=String(v.id);if(!okId(id))return;
+  const e={id,name:cn(v.name)||id,n:cn(v.n)||cn(v.name)||id,r:ROLES.includes(v.r)?v.r:'不限',m:String(v.m==null?'':v.m).replace(/[<>&"'`\\]/g,'').trim().slice(0,40),off:v.off?1:0,at:Date.now()};
+  ACC.upd(m=>{if(m.uid!==AUTHOR_ID)return;m.tmail=m.tmail||[];const i=m.tmail.findIndex(x=>x.id===id);if(i>=0)m.tmail[i]=e;else m.tmail.push(e);if(m.tmail.length>200)m.tmail=m.tmail.slice(-200);m.mail=m.mail||{};delete m.mail['t'+id]})}
+async function tournDeliver(){
+  const me=ACC.me();if(!me||!me.regq||TD.busy)return;
+  const q=me.regq;TD.busy=true;
+  const same=()=>{const c=ACC.me();return !!c&&c.id===me.id};
+  const done=()=>{if(same())ACC.upd(m=>{if(m.regq&&m.regq.at===q.at){m.regq=null;m.regok=q.at}})};
+  try{
+    if(me.uid===AUTHOR_ID){tmailStore(q);done();return}
+    if(!await netInit()||NET.canW===false)return;
+    const doc=NET.db.doc('users/'+AUTHOR_ID),sn=await doc.get();
+    if(!sn.exists){fclose(doc);return}
+    await doc.update({['t_'+q.id]:q});fclose(doc);done()}
+  catch(e){}
+  finally{TD.busy=false;if(G.pm==='tourn'||G.pm==='ann')render()}}
 async function tournSync(e){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(db)await db.doc('tournament/'+e.id).set(Object.assign({},e,{t:Date.now()}))}catch(x){}}
 /* ===== 帳號系統(本機帳號:取名、改名、切換、戰績)===== */
 const cn=x=>String(x==null?'':x).replace(/[<>&"'`\\]/g,'').slice(0,12);
@@ -893,11 +919,28 @@ const hash32=x=>{let h=2166136261;for(const ch of String(x)){h^=ch.codePointAt(0
 const rndN=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(e){return _rnd()}};
 const newUid=others=>{for(let i=0;i<300;i++){const u=String(100000+Math.floor(rndN()*900000));if(u!==AUTHOR_ID&&!others.some(a=>a.uid===u))return u}for(let n=100000;n<1000000;n++){const u=String(n);if(u!==AUTHOR_ID&&!others.some(a=>a.uid===u))return u}return '999999'};
 const newTok=()=>Math.floor(rndN()*4294967296).toString(36)+Math.floor(rndN()*4294967296).toString(36)+Date.now().toString(36);
+const b64e=t=>{const b=new TextEncoder().encode(t);let r='';b.forEach(c=>{r+=String.fromCharCode(c)});return btoa(r)};
+const b64d=t=>{const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b)};
 const ACC=(()=>{
-  let mem=null;
+  let mem=null,savedAt=0,rest=0;
   const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,bad=!/^\d{6}$/.test(a.uid||'')||(a.uid===AUTHOR_ID&&a.tk!=='AUTHOR');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}});return ch};
-  const load=()=>{let v=null;try{v=JSON.parse(localStorage.getItem('acc2')||'null')}catch(e){}if(!(v&&Array.isArray(v.list)))v=mem||{cur:null,list:[]};if(fix(v)){try{localStorage.setItem('acc2',JSON.stringify(v))}catch(e){}mem=v}return v};
-  const save=v=>{mem=v;try{localStorage.setItem('acc2',JSON.stringify(v))}catch(e){}};
+  const rd=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.list)?v:null}catch(e){return null}};
+  const wr=(k,t)=>{try{localStorage.setItem(k,t);return true}catch(e){return false}};
+  const load=()=>{
+    let v=rd('acc2'),src=0;
+    if(!v){v=mem;if(v)src=1;else{const b=rd('acc2b1')||rd('acc2b2');if(b){v=b;src=2;rest=1}}}
+    if(!v)v={cur:null,list:[]};
+    mem=v;
+    if(fix(v)||src)wr('acc2',JSON.stringify(v));
+    return v};
+  const save=v=>{
+    mem=v;const t=JSON.stringify(v);let prev=null;
+    try{prev=localStorage.getItem('acc2')}catch(e){}
+    if(wr('acc2',t)){
+      wr('acc2b1',t);
+      let at=0;try{at=+localStorage.getItem('acc2t')||0}catch(e){}
+      if(prev&&Date.now()-at>300000){wr('acc2b2',prev);wr('acc2t',String(Date.now()))}
+      savedAt=Date.now()}};
   const A={err:'',del:null,ok:0,
     all:()=>load().list,
     me:()=>{const d=load();return d.list.find(a=>a.id===d.cur)||null},
@@ -915,6 +958,24 @@ const ACC=(()=>{
     remove(id){const d=load();d.list=d.list.filter(a=>a.id!==id);if(d.cur===id)d.cur=d.list.length?d.list[0].id:null;save(d);A.hook()},
     upd(fn){const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m)return false;fn(m);save(d);return true},
     rec(win){const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m)return;if(win)m.w=(m.w||0)+1;else m.l=(m.l||0)+1;save(d)}};
+  A.savedAt=()=>savedAt;A.restored=()=>rest;
+  A.exportCode=()=>'YMHD1:'+b64e(JSON.stringify(load()));
+  A.importCode=raw=>{
+    const t=String(raw||'').replace(/\s+/g,'');
+    if(!t)return{e:'請貼上存檔代碼'};
+    if(!t.startsWith('YMHD1:'))return{e:'這不是有效的存檔代碼'};
+    if(t.length>3000000)return{e:'存檔代碼太大'};
+    let j;try{j=JSON.parse(b64d(t.slice(6)))}catch(e){return{e:'存檔代碼損毀或不完整'}}
+    if(!j||!Array.isArray(j.list))return{e:'存檔內容不正確'};
+    const d=load();let n=0;
+    j.list.forEach(a=>{
+      if(!a||typeof a!=='object'||typeof a.id!=='string'||!a.id||a.id.length>40)return;
+      a.name=cn(a.name)||'玩家';
+      const i=d.list.findIndex(x=>x.id===a.id);
+      if(i>=0)d.list[i]=a;else d.list.push(a);n++});
+    if(!n)return{e:'存檔裡沒有帳號'};
+    if(!d.cur||!d.list.some(a=>a.id===d.cur))d.cur=j.list.some(a=>a&&a.id===j.cur)?j.cur:d.list[0].id;
+    fix(d);save(d);A.hook();return{n}};
   A.hook=()=>{setTimeout(()=>{try{friendBoot()}catch(e){}},0)};
   A.regen=()=>{const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m||m.uid===AUTHOR_ID)return;m.uid=newUid(d.list.filter(x=>x!==m));save(d)};
   A.setAuthor=()=>{const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m)return{e:'請先建立帳號'};if(m.uid===AUTHOR_ID)return{ok:1};if(d.list.some(a=>a.uid===AUTHOR_ID))return{e:'這個瀏覽器已經有另一個帳號是作者了'};m.uid=AUTHOR_ID;m.tk='AUTHOR';save(d);A.hook();return{ok:1}};
@@ -935,7 +996,17 @@ function accPage(){
    <div style="${box}"><b>新增另一個帳號</b>${inp('an3','新帳號名字')}<button class="g" onclick="accDo(()=>ACC.create(an3.value))">新增並切換</button></div>`
    +(others.length?`<div style="${box}"><b>切換帳號</b>${others.map(a=>`<div style="display:flex;gap:6px;align-items:center;justify-content:space-between"><span style="font-size:15px">👤 ${a.name} <small style="opacity:.7">${a.w||0}勝${a.l||0}敗</small></span><span><button style="min-width:0;padding:5px 12px;font-size:13px" onclick="ACC.use('${a.id}');ACC.err='';ACC.del=null;render()">切換</button> <button class="g" style="min-width:0;padding:5px 12px;font-size:13px" onclick="${ACC.del===a.id?`ACC.remove('${a.id}');ACC.del=null`:`ACC.del='${a.id}'`};render()">${ACC.del===a.id?'確定刪除?':'刪除'}</button></span></div>`).join('')}</div>`:'')
    +(me?`<div style="${box}"><button class="g" style="background:#8a3b3b" onclick="${ACC.del==='me'?`ACC.remove('${me.id}');ACC.del=null`:`ACC.del='me'`};render()">${ACC.del==='me'?'再按一次確定刪除目前帳號':'刪除目前帳號'}</button></div>`:''))
-   +`<p style="text-align:center;font-size:12px;opacity:.7;max-width:340px">帳號存在這個瀏覽器裡,不用密碼;換裝置或清除網站資料,帳號和戰績就會消失。</p></div>`}
+   +bkBox(me)+`<p style="text-align:center;font-size:12px;opacity:.7;max-width:340px">帳號不用密碼,資料存在這個瀏覽器裡並自動備份;要換裝置請先「匯出存檔代碼」,清除網站資料前也建議先匯出。</p></div>`}
+const BK={out:'',msg:'',bad:false};
+function bkBox(me){
+  if(!me)return '';
+  const t=ACC.savedAt(),tm=t?new Date(t).toLocaleTimeString('zh-TW',{hour12:false}):'';
+  const box='background:rgba(0,0,0,.22);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px;box-sizing:border-box;text-align:center';
+  const ta='width:100%;box-sizing:border-box;height:70px;border-radius:10px;border:0;padding:8px;font-size:12px;resize:none';
+  return `<div style="${box}"><b>💾 自動存檔與備份</b><div style="font-size:12px;opacity:.85;line-height:1.7">名字、ID、物品、稱號、好友、戰績、報名資料每次變動都會自動存檔,並保留 2 份備份;資料損毀時會自動從備份還原。${tm?'<br>最近一次自動存檔:'+tm:''}${ACC.restored()?'<br><span style="color:#8fe39a">⚠ 剛才已從備份還原帳號資料</span>':''}</div><button class="g" onclick="bkExport()">匯出存檔代碼</button>${BK.out?`<textarea readonly onclick="this.select()" style="${ta}">${eh(BK.out)}</textarea><button class="g" onclick="bkCopy()">複製代碼</button>`:''}<textarea id="bki" placeholder="要匯入時,把存檔代碼貼在這裡" style="${ta}"></textarea><button onclick="bkImport()">匯入存檔</button>${BK.msg?`<div style="font-size:13px;color:${BK.bad?'#ff9a8a':'#8fe39a'}">${eh(BK.msg)}</div>`:''}</div>`}
+function bkExport(){BK.out=ACC.exportCode();BK.msg='';render()}
+function bkCopy(){Promise.resolve().then(()=>navigator.clipboard.writeText(BK.out)).then(()=>{BK.msg='已複製';BK.bad=false;render()}).catch(()=>{BK.msg='無法自動複製,請點一下代碼框手動複製';BK.bad=true;render()})}
+function bkImport(){const el=document.getElementById('bki'),r=ACC.importCode(el?el.value:'');BK.bad=!!r.e;BK.msg=r.e||'✔ 已匯入 '+r.n+' 個帳號';BK.out='';render()}
 function accRecord(){if(G.ai||G.spec||G.over==null)return;if(G.over==='勝利!')ACC.rec(1);else if(G.over==='敗北…')ACC.rec(0)}
 /* ===== 好友系統(用 6 位數 ID 加好友)===== */
 const FR={doc:null,id:null,tk:null,name:null,unsub:null,iv:null,busy:false,again:false,ref:false,add:'',msg:'',bad:false,del:null,on:{}};
@@ -979,7 +1050,7 @@ async function friendBoot(){
       FR.unsub=doc.onSnapshot(sn=>{try{friendInbox(sn.data())}catch(e){}},()=>{});
       FR.iv=setInterval(()=>{try{doc.update({t:Date.now()}).catch(()=>{})}catch(e){}},60000);
       if(G.pm==='fr')render();
-      setTimeout(()=>friendRefresh(true),800);
+      setTimeout(()=>friendRefresh(true),800);setTimeout(()=>{try{tournDeliver()}catch(e){}},2000);
       return}
   }catch(e){}
   finally{FR.busy=false;if(FR.again){FR.again=false;friendBoot()}}
@@ -997,7 +1068,7 @@ function friendInbox(d){
   Object.keys(d).forEach(k=>{
     const v=d[k];if(!v||typeof v!=='object')return;
     const id=k.slice(2),nm=cn(v.name)||id;
-    if(!okId(id)||id===me.uid||String(v.id)!==id){if(/^[rudx]_|^a_/.test(k))clr[k]=null;return}
+    if(!okId(id)||id===me.uid||String(v.id)!==id){if(/^[rudxat]_/.test(k))clr[k]=null;return}
     if(k.startsWith('r_')){
       let act='';
       ACC.upd(m=>{
@@ -1010,7 +1081,8 @@ function friendInbox(d){
     else if(k.startsWith('u_')){
       ACC.upd(m=>{m.friends=(m.friends||[]).filter(f=>f.id!==id)});clr[k]=null;ch=true}
     else if(k.startsWith('a_')){applyAck(id,true,v.name);clr[k]=null;ch=true}
-    else if(k.startsWith('d_')){applyAck(id,false,v.name);clr[k]=null;ch=true}});
+    else if(k.startsWith('d_')){applyAck(id,false,v.name);clr[k]=null;ch=true}
+    else if(k.startsWith('t_')){if(me.uid===AUTHOR_ID)tmailStore(v);clr[k]=null;ch=true}});
   if(Object.keys(clr).length){try{FR.doc.update(clr).catch(()=>{})}catch(e){}}
   if(ch&&G.pm==='fr')render()}
 async function friendSend(id,patch){
@@ -1102,6 +1174,7 @@ function friendPage(){
   +`<div style="${CARD}"><div style="display:flex;justify-content:space-between;align-items:center"><b>我的好友(${fr.length})</b><button class="g" ${FR.ref?'disabled':''} style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`+(fr.length?fr.map(f=>row(dot(f.id)+' '+nmid(f),`<button class="g" style="${sb}" onclick="${FR.del===f.id?`friendRemove('${f.id}')`:`FR.del='${f.id}';render()`}">${FR.del===f.id?'確定移除?':'移除'}</button>`)).join(''):`<div style="opacity:.75;font-size:13px;margin-top:8px;text-align:center">還沒有好友,輸入朋友的 ID 加看看!</div>`)+`<div style="font-size:11px;opacity:.6;margin-top:8px">🟢 在線上 ⚪ 離線或查不到</div></div>`)}
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.7',d:'2026/12/13',t:'自動存檔與報名信',items:[['自動存檔','帳號資料(名字、ID、物品、稱號、好友、戰績、報名)每次變動都會自動存檔,並保留 2 份備份;主存檔損毀時會自動從備份還原。「系統 → 帳號」可看到最近一次存檔時間。'],['匯出匯入','「系統 → 帳號 → 💾 自動存檔與備份」可以匯出存檔代碼、貼上代碼匯入,換裝置或清除網站資料前先匯出就不會丟失。'],['報名信','報名、更新或取消飲夢職業比賽時,資料會自動寄到 ID 114514(作者)的信箱;作者不在線時會自動重試,上線後送達。報名頁會顯示是否已送達。']]},
 {v:'v2.6',d:'2026/12/13',t:'好友系統與 ID',items:[['ID','每個帳號都有自己的 6 位數 ID,每個帳號都不一樣;作者的 ID 是 114514(其他人不會抽到)。ID 顯示在「系統 → 帳號」和「系統 → 好友」。'],['加好友','「系統 → 好友」輸入朋友的 ID 就能送出邀請,對方同意後成為好友;也能拒絕、取消邀請、移除好友,並看到好友是否在線上。'],['限制','沒有伺服器時是點對點連線,對方要開著遊戲才收得到邀請;好友名單存在這個帳號(這個瀏覽器)裡。']]},
 {v:'v2.5',d:'2026/12/13',t:'系統選單',items:[['系統','主選單的 ⚙️ 改成「系統」,可上下滑動,裡面有:螢幕大小、信箱、倉庫、代碼、公告、帳號。'],['信箱','可以領取附件(銀夢幣、稱號等),領取後放進倉庫;有未領取的會顯示紅點。'],['倉庫','查看物品,稱號可以裝備,會顯示在名字前面。'],['代碼','輸入兌換碼領取獎勵,每個帳號每個代碼只能兌換一次。'],['公告','可報名飲夢職業比賽,也能隨時修改或取消。']]},
 {v:'v2.4',d:'2026/12/13',t:'帳號系統',items:[['帳號','第一次進遊戲會先取名字(最多 12 字);主選單左上角的「👤 名字」可以改名、新增帳號、切換或刪除帳號。'],['顯示','名字會顯示在 3v3 房間的座位、交換請求和隊伍聊天室,房主與其他玩家都看得到。'],['戰績','連線與 3v3 對戰的勝敗會記在目前帳號上。'],['限制','帳號存在這個瀏覽器,沒有密碼;換裝置或清除網站資料就會消失。']]},
@@ -1354,6 +1427,7 @@ function render(){
 applyUi();
 render();
 setTimeout(()=>{try{friendBoot()}catch(e){}},1200);
+setTimeout(()=>{try{tournDeliver()}catch(e){}},4000);setInterval(()=>{try{tournDeliver()}catch(e){}},90000);
 </script>
 <script>
 /* ===== 3v3 對戰 ===== */
