@@ -854,7 +854,14 @@ function invPage(){
   const inv=me.inv||{},ks=Object.keys(ITEMS).filter(k=>inv[k]>0&&!ITEMS[k].title);
   return subHead('倉庫')+sysWrap((ks.length?ks.map(k=>{const it=ITEMS[k];return `<div style="${CARD};display:flex;gap:12px;align-items:center"><span style="font-size:30px">${it.e}</span><span style="flex:1"><b>${it.n}</b> <span style="opacity:.8">×${inv[k]}</span><br><small style="opacity:.7">${it.d||''}</small></span></div>`}).join(''):`<div style="${CARD};text-align:center;opacity:.8">倉庫是空的。到信箱領取附件,或輸入代碼看看!<br><small style="opacity:.8">稱號請到「系統 → 帳號」裝備。</small></div>`));
 }
-const titleBox=(me,box)=>{const inv=me.inv||{},ts=Object.keys(ITEMS).filter(k=>ITEMS[k].title&&inv[k]>0);return `<div style="${box}"><b>🏷️ 稱號</b><div style="font-size:13px;opacity:.85">目前:${me.title&&ITEMS[me.title]?'【'+ITEMS[me.title].n+'】':'(未裝備)'}</div>`+(ts.length?ts.map(k=>`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span style="font-size:14px">${ITEMS[k].e} ${ITEMS[k].n}</span><button class="${me.title===k?'':'g'}" style="min-width:0;padding:5px 12px;font-size:13px" onclick="invEquip('${k}')">${me.title===k?'卸下':'裝備'}</button></div>`).join(''):'<div style="font-size:13px;opacity:.75">還沒有稱號。到信箱領取附件或輸入代碼看看!</div>')+'</div>'};
+const TP={open:false};
+const titleName=me=>me.title&&ITEMS[me.title]?'【'+ITEMS[me.title].n+'】':'(未裝備)';
+const titleBox=(me,box)=>{
+  const inv=me.inv||{},ts=Object.keys(ITEMS).filter(k=>ITEMS[k].title&&inv[k]>0);
+  const rowS=on=>`display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;width:100%;min-width:0;padding:10px 12px;border-radius:10px;font-size:14px;overflow-wrap:anywhere;background:${on?'var(--gold)':'rgba(255,255,255,.12)'};color:${on?'#2a2118':'inherit'}`;
+  const pop=TP.open?`<div onclick="TP.open=false;render()" style="position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px"><div onclick="event.stopPropagation()" style="background:var(--felt2);border-radius:16px;padding:14px;width:100%;max-width:320px;max-height:70vh;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.6)"><b>選擇稱號</b><div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px"><button style="${rowS(!me.title)}" onclick="titlePick(null)"><span>不裝備稱號</span><span>${!me.title?'✔':''}</span></button>${ts.map(k=>`<button style="${rowS(me.title===k)}" onclick="titlePick('${k}')"><span>${ITEMS[k].e} ${ITEMS[k].n}</span><span>${me.title===k?'✔':''}</span></button>`).join('')}${ts.length?'':'<div style="font-size:13px;opacity:.75;padding:6px 2px">還沒有稱號。到信箱領取附件或輸入代碼看看!</div>'}</div><button class="g" onclick="TP.open=false;render()">關閉</button></div></div>`:'';
+  return `<div style="${box}"><b>🏷️ 稱號</b><button class="g" style="min-width:0;width:100%;padding:10px 12px;font-size:15px;overflow-wrap:anywhere" onclick="TP.open=true;render()">${titleName(me)} ▸</button></div>${pop}`};
+function titlePick(k){ACC.upd(m=>{m.title=k||null});TP.open=false;render()}
 function invEquip(k){ACC.upd(m=>{m.title=m.title===k?null:k});render()}
 function codePage(){
   const me=ACC.me();if(!me)return subHead('代碼')+sysWrap('請先建立帳號');
@@ -988,7 +995,7 @@ function accPage(){
   const box='background:rgba(0,0,0,.22);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px;box-sizing:border-box;text-align:center';
   const ok=ACC.ok;ACC.ok=0;
   const msg=ACC.err?`<div style="color:#ff9a8a;font-size:13px">${ACC.err}</div>`:ok?`<div style="color:#8fe39a;font-size:13px">✔ 已儲存</div>`:'';
-  const head=first?'<h1>建立帳號</h1><p style="text-align:center">歡迎!先幫自己取一個名字吧。<br>這個名字會顯示在 3v3 房間和聊天室,之後隨時可以改名。</p>':pgHead('帳號','G.pm=null;render()');
+  const head=first?'<h1>建立帳號</h1><p style="text-align:center">歡迎!先幫自己取一個名字吧。<br>這個名字會顯示在 3v3 房間和聊天室,之後隨時可以改名。</p>':pgHead('帳號','TP.open=false;G.pm=null;render()');
   return head+`<div style="margin:${first?'0':'56px'} 0 20px;display:flex;flex-direction:column;gap:12px;align-items:center;width:100%">`
    +(first?`<div style="${box}">${inp('an','你的名字(最多 12 字)')}<button onclick="accDo(()=>ACC.create(an.value))">建立帳號</button>${msg}</div>`
    :`<div style="${box}"><div style="font-size:12px;opacity:.7">目前帳號</div><div style="font-size:26px;font-weight:800">👤 ${me.name}</div><div style="font-size:14px">我的 ID:<b style="letter-spacing:1px">${me.uid}</b>${SPECIALS[me.uid]?' <span style="color:#ffd24d">'+SPECIALS[me.uid].tag+'</span>':''}</div><div style="font-size:13px;opacity:.85">對戰紀錄:${me.w||0} 勝 ${me.l||0} 敗(勝率 ${rate})<br><small style="opacity:.7">只計算連線與 3v3 對戰</small></div></div>
