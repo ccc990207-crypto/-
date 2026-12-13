@@ -357,7 +357,7 @@ const lobErr=m=>{G={menu:true,lobby:{st:'choose',err:m}};render()};
 function netErr(e){if(G.on&&G.over&&!G.spec)G.rmGone=true;const m='連線錯誤:'+(e.code||e.message);if(G.log){lg('⚠'+m);G.wait=false;render()}else lobErr(m)}
 function lobbyHTML(){
   const L=G.lobby,b=(t,f,g)=>`<button ${g?'class=g ':''}style='width:220px' onclick='${f}'>${t}</button>`;
-  if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1);
+  if(L.st==='wait')return `<h1>房間 ${L.code}</h1><p style='text-align:center'>把房號告訴對手,讓他輸入加入。<br>等待對手加入…</p>`+invBox(L.code,'1v1')+b('取消',`G={menu:true};render()`,1);
   if(L.st==='p3c')return p3cHTML(b);
   if(L.st==='busy')return `<h1>連線中…</h1>`;
   return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間給對手房號,或輸入房號加入、觀戰。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`watchRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
@@ -830,7 +830,7 @@ function systemPage(){
    +row('🎒','倉庫','查看你的物品與稱號',"G.pm='inv';render()")
    +row('🔑','代碼','輸入兌換碼領取獎勵',"G.pm='code';SYS.msg='';render()")
    +row('📢','公告',reg?'飲夢職業比賽:已報名 ✔':'飲夢職業比賽開放報名',"G.pm='ann';render()",!reg)
-   +row('👥','好友',me?'我的 ID:'+me.uid+((me.fin||[]).length?' · '+(me.fin||[]).length+' 個邀請':''):'用 ID 加好友',"G.pm='fr';FR.msg='';FR.del=null;render();friendRefresh()",me&&(me.fin||[]).length)
+   +row('👥','好友',me?'我的 ID:'+me.uid+((me.fin||[]).length?' · '+(me.fin||[]).length+' 個邀請':'')+(chatUnread(me)?' · '+chatUnread(me)+' 則新訊息':''):'用 ID 加好友,聊天、邀請進房間',"G.pm='fr';FR.msg='';FR.del=null;render();friendRefresh()",me&&((me.fin||[]).length||chatUnread(me)))
    +row('👤','帳號','改名、切換帳號、戰績',"G.pm='acc';ACC.err='';render()"));
 }
 function sizePage(){
@@ -865,7 +865,7 @@ function codeGo(){
   const el=document.getElementById('cdi'),c=String(el?el.value:'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   SYS.bad=true;
   if(!c)SYS.msg='請輸入代碼';
-  else if(hash32(c)===AUTHOR_HASH){const r=ACC.setAuthor();SYS.bad=!r.ok;SYS.msg=r.ok?'✔ 作者驗證成功,你的 ID 是 '+AUTHOR_ID:r.e}
+  else if(Object.keys(SPECIALS).some(k=>SPECIALS[k].h===hash32(c))){const sid=Object.keys(SPECIALS).find(k=>SPECIALS[k].h===hash32(c)),r=ACC.setSpecial(sid);SYS.bad=!r.ok;SYS.msg=r.ok?'✔ 驗證成功!你的專屬 ID 是 '+sid+'('+SPECIALS[sid].tag+')':r.e}
   else if(!CODES[c])SYS.msg='代碼無效';
   else{let st='';ACC.upd(m=>{m.codes=m.codes||[];if(m.codes.includes(c)){st='dup';return}grant(m,CODES[c].r);m.codes.push(c);st='ok'});
     if(st==='ok'){SYS.bad=false;SYS.msg='✔ 兌換成功:'+rwText(CODES[c].r)}else SYS.msg=st==='dup'?'這個代碼你已經兌換過了':'兌換失敗'}
@@ -914,16 +914,16 @@ async function tournDeliver(){
 async function tournSync(e){try{if(typeof claude==='undefined'||!claude.use)return;const db=await claude.use('db');if(db)await db.doc('tournament/'+e.id).set(Object.assign({},e,{t:Date.now()}))}catch(x){}}
 /* ===== 帳號系統(本機帳號:取名、改名、切換、戰績)===== */
 const cn=x=>String(x==null?'':x).replace(/[<>&"'`\\]/g,'').slice(0,12);
-const AUTHOR_ID='114514',AUTHOR_HASH='17snfvt';
+const AUTHOR_ID='114514',SPECIALS={'114514':{tk:'AUTHOR',tag:'👑作者',h:'17snfvt'},'1919810':{tk:'DAPANG',tag:'🐼達胖專屬',h:'efqxev'}};
 const hash32=x=>{let h=2166136261;for(const ch of String(x)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 const rndN=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(e){return _rnd()}};
-const newUid=others=>{for(let i=0;i<300;i++){const u=String(100000+Math.floor(rndN()*900000));if(u!==AUTHOR_ID&&!others.some(a=>a.uid===u))return u}for(let n=100000;n<1000000;n++){const u=String(n);if(u!==AUTHOR_ID&&!others.some(a=>a.uid===u))return u}return '999999'};
+const newUid=others=>{for(let i=0;i<300;i++){const u=String(100000+Math.floor(rndN()*900000));if(!SPECIALS[u]&&!others.some(a=>a.uid===u))return u}for(let n=100000;n<1000000;n++){const u=String(n);if(!SPECIALS[u]&&!others.some(a=>a.uid===u))return u}return '999999'};
 const newTok=()=>Math.floor(rndN()*4294967296).toString(36)+Math.floor(rndN()*4294967296).toString(36)+Date.now().toString(36);
 const b64e=t=>{const b=new TextEncoder().encode(t);let r='';b.forEach(c=>{r+=String.fromCharCode(c)});return btoa(r)};
 const b64d=t=>{const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b)};
 const ACC=(()=>{
   let mem=null,savedAt=0,rest=0;
-  const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,bad=!/^\d{6}$/.test(a.uid||'')||(a.uid===AUTHOR_ID&&a.tk!=='AUTHOR');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}});return ch};
+  const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,sp=SPECIALS[a.uid],bad=sp?a.tk!==sp.tk:!/^\d{6}$/.test(a.uid||'');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}});return ch};
   const rd=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.list)?v:null}catch(e){return null}};
   const wr=(k,t)=>{try{localStorage.setItem(k,t);return true}catch(e){return false}};
   const load=()=>{
@@ -977,8 +977,8 @@ const ACC=(()=>{
     if(!d.cur||!d.list.some(a=>a.id===d.cur))d.cur=j.list.some(a=>a&&a.id===j.cur)?j.cur:d.list[0].id;
     fix(d);save(d);A.hook();return{n}};
   A.hook=()=>{setTimeout(()=>{try{friendBoot()}catch(e){}},0)};
-  A.regen=()=>{const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m||m.uid===AUTHOR_ID)return;m.uid=newUid(d.list.filter(x=>x!==m));save(d)};
-  A.setAuthor=()=>{const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m)return{e:'請先建立帳號'};if(m.uid===AUTHOR_ID)return{ok:1};if(d.list.some(a=>a.uid===AUTHOR_ID))return{e:'這個瀏覽器已經有另一個帳號是作者了'};m.uid=AUTHOR_ID;m.tk='AUTHOR';save(d);A.hook();return{ok:1}};
+  A.regen=()=>{const d=load(),m=d.list.find(a=>a.id===d.cur);if(!m||SPECIALS[m.uid])return;m.uid=newUid(d.list.filter(x=>x!==m));save(d)};
+  A.setSpecial=id=>{const sp=SPECIALS[id],d=load(),m=d.list.find(a=>a.id===d.cur);if(!sp)return{e:'無效的特殊 ID'};if(!m)return{e:'請先建立帳號'};if(m.uid===id)return{ok:1};if(d.list.some(a=>a.uid===id))return{e:'這個瀏覽器已經有另一個帳號使用 ID '+id+' 了'};m.uid=id;m.tk=sp.tk;save(d);A.hook();return{ok:1}};
   return A})();
 function accDo(fn){ACC.err=fn()||'';ACC.del=null;if(!ACC.err)ACC.ok=1;render()}
 function accPage(){
@@ -991,7 +991,7 @@ function accPage(){
   const head=first?'<h1>建立帳號</h1><p style="text-align:center">歡迎!先幫自己取一個名字吧。<br>這個名字會顯示在 3v3 房間和聊天室,之後隨時可以改名。</p>':pgHead('帳號','G.pm=null;render()');
   return head+`<div style="margin:${first?'0':'56px'} 0 20px;display:flex;flex-direction:column;gap:12px;align-items:center;width:100%">`
    +(first?`<div style="${box}">${inp('an','你的名字(最多 12 字)')}<button onclick="accDo(()=>ACC.create(an.value))">建立帳號</button>${msg}</div>`
-   :`<div style="${box}"><div style="font-size:12px;opacity:.7">目前帳號</div><div style="font-size:26px;font-weight:800">👤 ${me.name}</div><div style="font-size:14px">我的 ID:<b style="letter-spacing:1px">${me.uid}</b>${me.uid===AUTHOR_ID?' <span style="color:#ffd24d">👑作者</span>':''}</div><div style="font-size:13px;opacity:.85">對戰紀錄:${me.w||0} 勝 ${me.l||0} 敗(勝率 ${rate})<br><small style="opacity:.7">只計算連線與 3v3 對戰</small></div></div>
+   :`<div style="${box}"><div style="font-size:12px;opacity:.7">目前帳號</div><div style="font-size:26px;font-weight:800">👤 ${me.name}</div><div style="font-size:14px">我的 ID:<b style="letter-spacing:1px">${me.uid}</b>${SPECIALS[me.uid]?' <span style="color:#ffd24d">'+SPECIALS[me.uid].tag+'</span>':''}</div><div style="font-size:13px;opacity:.85">對戰紀錄:${me.w||0} 勝 ${me.l||0} 敗(勝率 ${rate})<br><small style="opacity:.7">只計算連線與 3v3 對戰</small></div></div>
    <div style="${box}"><b>改名</b>${inp('an2','新名字',me.name)}<button onclick="accDo(()=>ACC.rename(an2.value))">確認改名</button>${msg}</div>
    <div style="${box}"><b>新增另一個帳號</b>${inp('an3','新帳號名字')}<button class="g" onclick="accDo(()=>ACC.create(an3.value))">新增並切換</button></div>`
    +(others.length?`<div style="${box}"><b>切換帳號</b>${others.map(a=>`<div style="display:flex;gap:6px;align-items:center;justify-content:space-between"><span style="font-size:15px">👤 ${a.name} <small style="opacity:.7">${a.w||0}勝${a.l||0}敗</small></span><span><button style="min-width:0;padding:5px 12px;font-size:13px" onclick="ACC.use('${a.id}');ACC.err='';ACC.del=null;render()">切換</button> <button class="g" style="min-width:0;padding:5px 12px;font-size:13px" onclick="${ACC.del===a.id?`ACC.remove('${a.id}');ACC.del=null`:`ACC.del='${a.id}'`};render()">${ACC.del===a.id?'確定刪除?':'刪除'}</button></span></div>`).join('')}</div>`:'')
@@ -1009,9 +1009,9 @@ function bkCopy(){Promise.resolve().then(()=>navigator.clipboard.writeText(BK.ou
 function bkImport(){const el=document.getElementById('bki'),r=ACC.importCode(el?el.value:'');BK.bad=!!r.e;BK.msg=r.e||'✔ 已匯入 '+r.n+' 個帳號';BK.out='';render()}
 function accRecord(){if(G.ai||G.spec||G.over==null)return;if(G.over==='勝利!')ACC.rec(1);else if(G.over==='敗北…')ACC.rec(0)}
 /* ===== 好友系統(用 6 位數 ID 加好友)===== */
-const FR={doc:null,id:null,tk:null,name:null,unsub:null,iv:null,busy:false,again:false,ref:false,add:'',msg:'',bad:false,del:null,on:{}};
-const okId=x=>/^\d{6}$/.test(String(x));
-const fmsg=(m,bad)=>{FR.msg=m;FR.bad=!!bad;if(G.pm==='fr')render()};
+const FR={doc:null,id:null,tk:null,name:null,unsub:null,iv:null,busy:false,again:false,ref:false,add:'',msg:'',bad:false,del:null,on:{},dis:{},invs:{},inv:{},msgq:[],cur:null,draft:''};
+const okId=x=>{x=String(x);return /^\d{6,7}$/.test(x)&&(x.length===6||!!SPECIALS[x])};
+const fmsg=(m,bad)=>{FR.msg=m;FR.bad=!!bad;frRender()};
 const fclose=d=>setTimeout(()=>{try{d&&d.close&&d.close()}catch(e){}},1500);
 function friendStop(){
   try{FR.unsub&&FR.unsub()}catch(e){}
@@ -1038,7 +1038,7 @@ async function friendBoot(){
           const d=sn.data()||{};
           if(d.tok&&d.tok!==m.tk){
             try{doc.close&&doc.close()}catch(e){}
-            if(m.uid===AUTHOR_ID)return;
+            if(SPECIALS[m.uid])return;
             ACC.regen();continue}
           if(NET.p2p){try{doc.close&&doc.close()}catch(e){}return}
           await doc.update(prof)}
@@ -1049,7 +1049,7 @@ async function friendBoot(){
       FR.doc=doc;FR.id=m.uid;FR.tk=m.tk;FR.name=m.name;
       FR.unsub=doc.onSnapshot(sn=>{try{friendInbox(sn.data())}catch(e){}},()=>{});
       FR.iv=setInterval(()=>{try{doc.update({t:Date.now()}).catch(()=>{})}catch(e){}},60000);
-      if(G.pm==='fr')render();
+      frRender();
       setTimeout(()=>friendRefresh(true),800);setTimeout(()=>{try{tournDeliver()}catch(e){}},2000);
       return}
   }catch(e){}
@@ -1067,8 +1067,16 @@ function friendInbox(d){
   let ch=false;const clr={};
   Object.keys(d).forEach(k=>{
     const v=d[k];if(!v||typeof v!=='object')return;
+    if(k.startsWith('c_')){
+      const cid=k.split('_')[1],fr0=(me.friends||[]).find(f=>f.id===cid),x=chatClean(v.x);
+      if(okId(cid)&&String(v.id)===cid&&cid!==me.uid&&fr0&&x){
+        const open=G.pm==='fc'&&FR.cur===cid;
+        ACC.upd(m=>{m.chat=m.chat||{};const a=m.chat[cid]=m.chat[cid]||[];a.push({f:0,x,at:Date.now()});if(a.length>100)a.splice(0,a.length-100);if(!open){m.cun=m.cun||{};m.cun[cid]=(m.cun[cid]||0)+1}});
+        if(!open)FR.msgq.push({id:cid,name:fr0.name,x,at:Date.now()});
+        ch=true}
+      clr[k]=null;return}
     const id=k.slice(2),nm=cn(v.name)||id;
-    if(!okId(id)||id===me.uid||String(v.id)!==id){if(/^[rudxat]_/.test(k))clr[k]=null;return}
+    if(!okId(id)||id===me.uid||String(v.id)!==id){if(/^[rudxati]_/.test(k))clr[k]=null;return}
     if(k.startsWith('r_')){
       let act='';
       ACC.upd(m=>{
@@ -1082,9 +1090,13 @@ function friendInbox(d){
       ACC.upd(m=>{m.friends=(m.friends||[]).filter(f=>f.id!==id)});clr[k]=null;ch=true}
     else if(k.startsWith('a_')){applyAck(id,true,v.name);clr[k]=null;ch=true}
     else if(k.startsWith('d_')){applyAck(id,false,v.name);clr[k]=null;ch=true}
-    else if(k.startsWith('t_')){if(me.uid===AUTHOR_ID)tmailStore(v);clr[k]=null;ch=true}});
+    else if(k.startsWith('t_')){if(me.uid===AUTHOR_ID)tmailStore(v);clr[k]=null;ch=true}
+    else if(k.startsWith('i_')){
+      const code=String(v.code||''),age=Date.now()-(+v.t||0);
+      if((me.friends||[]).some(f=>f.id===id)&&/^\d{4}$/.test(code)&&age<300000&&age>-60000){FR.invs[id]={name:nm,code,mode:v.mode==='p3'?'p3':'1v1',at:Date.now()};ch=true}
+      clr[k]=null}});
   if(Object.keys(clr).length){try{FR.doc.update(clr).catch(()=>{})}catch(e){}}
-  if(ch&&G.pm==='fr')render()}
+  if(ch)frRender()}
 async function friendSend(id,patch){
   try{
     if(!okId(id)||!await netInit()||NET.canW===false)return false;
@@ -1095,7 +1107,7 @@ async function friendSend(id,patch){
 async function friendAdd(raw){
   const me=ACC.me(),id=String(raw||'').replace(/\D/g,'');
   if(!me)return fmsg('請先建立帳號',1);
-  if(id.length!==6)return fmsg('ID 是 6 位數字',1);
+  if(!okId(id))return fmsg('ID 是 6 位數字',1);
   if(id===me.uid)return fmsg('不能加自己為好友',1);
   if((me.friends||[]).some(f=>f.id===id))return fmsg('你們已經是好友了',1);
   if((me.fout||[]).some(f=>f.id===id))return fmsg('已經送出邀請了,等對方同意',1);
@@ -1113,7 +1125,7 @@ async function friendAdd(raw){
     if(cur&&cur.id===me.id)ACC.upd(m=>{m.fout=m.fout||[];if(!m.fout.some(f=>f.id===id))m.fout.push({id,name:nm,at:Date.now()})});
     FR.add='';fmsg('✔ 已送出邀請給 '+nm+',等對方同意')}
   catch(e){fmsg('送出失敗:'+(e.code||e.message),1)}
-  finally{FR.addBusy=false;if(G.pm==='fr')render()}}
+  finally{FR.addBusy=false;frRender()}}
 function friendAccept(id){
   const me=ACC.me();if(!me||!okId(id))return;let nm=id,had=false;
   ACC.upd(m=>{const e=(m.fin||[]).find(f=>f.id===id);if(e){had=true;nm=e.name}m.fin=(m.fin||[]).filter(f=>f.id!==id);m.friends=m.friends||[];if(!m.friends.some(f=>f.id===id))m.friends.push({id,name:nm,at:Date.now()})});
@@ -1135,7 +1147,7 @@ function friendRemove(id){
   friendSend(id,{['u_'+me.uid]:{id:me.uid,name:me.name,t:Date.now()}});
   fmsg('已移除好友')}
 async function friendRefresh(silent){
-  const me=ACC.me();if(!me||FR.ref)return;FR.ref=true;if(!silent&&G.pm==='fr')render();
+  const me=ACC.me();if(!me||FR.ref)return;FR.ref=true;if(!silent)frRender();
   const same=()=>{const c=ACC.me();return !!c&&c.id===me.id};
   try{
     if(!await netInit())return;
@@ -1156,24 +1168,98 @@ async function friendRefresh(silent){
         fclose(doc)}
       catch(e){FR.on[id]=false;fclose(doc)}}))}
   catch(e){}
-  finally{FR.ref=false;if(G.pm==='fr')render()}}
+  finally{FR.ref=false;frRender()}}
 function friendPage(){
   const me=ACC.me();if(!me)return subHead('好友')+sysWrap('請先建立帳號');
   const fr=me.friends||[],fin=me.fin||[],fout=me.fout||[];
-  const tag=id=>id===AUTHOR_ID?' <span style="color:#ffd24d">👑作者</span>':'';
+  const tag=id=>SPECIALS[id]?' <span style="color:#ffd24d">'+SPECIALS[id].tag+'</span>':'';
   const sb='min-width:0;padding:5px 12px;font-size:13px';
   const dot=id=>FR.on[id]===true?'🟢':FR.on[id]===false?'⚪':'▫️';
   const msg=FR.msg?`<div style="font-size:13px;text-align:center;color:${FR.bad?'#ff9a8a':'#8fe39a'}">${eh(FR.msg)}</div>`:'';
   const row=(a,b)=>`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="font-size:15px;min-width:0">${a}</span><span style="white-space:nowrap">${b}</span></div>`;
   const nmid=f=>`${eh(cn(f.name)||f.id)}${tag(f.id)}<br><small style="opacity:.7">ID ${eh(f.id)}</small>`;
   return subHead('好友')+sysWrap(
-   `<div style="${CARD};text-align:center"><div style="font-size:12px;opacity:.7">我的 ID(給朋友,讓他加你)</div><div style="font-size:32px;font-weight:800;letter-spacing:3px;margin:4px 0">${eh(me.uid)}</div>${me.uid===AUTHOR_ID?'<div style="color:#ffd24d;font-size:13px">👑 作者專屬 ID</div>':''}<button class="g" style="${sb}" onclick="try{navigator.clipboard.writeText('${me.uid}');fmsg('已複製 ID')}catch(e){fmsg('這個瀏覽器無法複製,請手動記下 ID',1)}">複製 ID</button><div style="font-size:12px;opacity:.75;margin-top:6px">${FR.doc?'🟢 你在線上,朋友可以用 ID 找到你':'⚪ 尚未連上伺服器,朋友暫時找不到你'}</div></div>`
-  +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>用 ID 加好友</b><input id="fid" inputmode="numeric" maxlength="6" placeholder="輸入對方的 6 位數 ID" value="${eh(FR.add)}" oninput="FR.add=this.value" onkeydown="if(event.key==='Enter')friendAdd(this.value)" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;letter-spacing:2px"><button ${FR.addBusy?'disabled':''} onclick="friendAdd(document.getElementById('fid').value)">送出好友邀請</button>${msg}<small style="opacity:.65;line-height:1.5">對方要開著遊戲(在線上)才收得到邀請;對方同意後就會成為好友。</small></div>`
+   `<div style="${CARD};text-align:center"><div style="font-size:12px;opacity:.7">我的 ID(給朋友,讓他加你)</div><div style="font-size:32px;font-weight:800;letter-spacing:3px;margin:4px 0">${eh(me.uid)}</div>${SPECIALS[me.uid]?'<div style="color:#ffd24d;font-size:13px">'+SPECIALS[me.uid].tag+' · 特殊 ID</div>':''}<button class="g" style="${sb}" onclick="try{navigator.clipboard.writeText('${me.uid}');fmsg('已複製 ID')}catch(e){fmsg('這個瀏覽器無法複製,請手動記下 ID',1)}">複製 ID</button><div style="font-size:12px;opacity:.75;margin-top:6px">${FR.doc?'🟢 你在線上,朋友可以用 ID 找到你':'⚪ 尚未連上伺服器,朋友暫時找不到你'}</div></div>`
+  +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>用 ID 加好友</b><input id="fid" inputmode="numeric" maxlength="7" placeholder="輸入對方的 ID" value="${eh(FR.add)}" oninput="FR.add=this.value" onkeydown="if(event.key==='Enter')friendAdd(this.value)" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;letter-spacing:2px"><button ${FR.addBusy?'disabled':''} onclick="friendAdd(document.getElementById('fid').value)">送出好友邀請</button>${msg}<small style="opacity:.65;line-height:1.5">對方要開著遊戲(在線上)才收得到邀請;對方同意後就會成為好友。</small></div>`
   +(fin.length?`<div style="${CARD}"><b>收到的邀請(${fin.length})</b>${fin.map(f=>row(nmid(f),`<button style="${sb}" onclick="friendAccept('${f.id}')">同意</button> <button class="g" style="${sb}" onclick="friendDecline('${f.id}')">拒絕</button>`)).join('')}</div>`:'')
   +(fout.length?`<div style="${CARD}"><b>等待對方同意(${fout.length})</b>${fout.map(f=>row(nmid(f),`<button class="g" style="${sb}" onclick="friendCancel('${f.id}')">取消</button>`)).join('')}</div>`:'')
-  +`<div style="${CARD}"><div style="display:flex;justify-content:space-between;align-items:center"><b>我的好友(${fr.length})</b><button class="g" ${FR.ref?'disabled':''} style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`+(fr.length?fr.map(f=>row(dot(f.id)+' '+nmid(f),`<button class="g" style="${sb}" onclick="${FR.del===f.id?`friendRemove('${f.id}')`:`FR.del='${f.id}';render()`}">${FR.del===f.id?'確定移除?':'移除'}</button>`)).join(''):`<div style="opacity:.75;font-size:13px;margin-top:8px;text-align:center">還沒有好友,輸入朋友的 ID 加看看!</div>`)+`<div style="font-size:11px;opacity:.6;margin-top:8px">🟢 在線上 ⚪ 離線或查不到</div></div>`)}
+  +`<div style="${CARD}"><div style="display:flex;justify-content:space-between;align-items:center"><b>我的好友(${fr.length})</b><button class="g" ${FR.ref?'disabled':''} style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`+(fr.length?fr.map(f=>row(dot(f.id)+' '+nmid(f),`<button style="${sb}" onclick="friendChat('${f.id}')">💬${(me.cun&&me.cun[f.id])?`<b style="background:#e0332a;border-radius:9px;padding:0 6px;margin-left:4px">${me.cun[f.id]}</b>`:''}</button> <button class="g" style="${sb}" onclick="${FR.del===f.id?`friendRemove('${f.id}')`:`FR.del='${f.id}';render()`}">${FR.del===f.id?'確定移除?':'移除'}</button>`)).join(''):`<div style="opacity:.75;font-size:13px;margin-top:8px;text-align:center">還沒有好友,輸入朋友的 ID 加看看!</div>`)+`<div style="font-size:11px;opacity:.6;margin-top:8px">🟢 在線上 ⚪ 離線或查不到</div></div>`)}
+/* ===== 好友:聊天、邀請進房間、通知 ===== */
+const chatClean=t=>String(t==null?'':t).replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,200);
+const chatUnread=m=>m?Object.keys(m.cun||{}).reduce((a,k)=>a+(m.cun[k]||0),0):0;
+function frRender(){
+  if(G.pm==='fc'){chatRender();return}
+  if(G.pm==='fr'||(G.menu&&G.lobby&&(G.lobby.st==='wait'||G.lobby.st==='p3')))render()}
+function chatRender(again){
+  const a=document.activeElement,had=again===true||!!(a&&a.id==='fch');
+  render();
+  setTimeout(()=>{const ov=document.getElementById('ov');if(ov)ov.scrollTop=ov.scrollHeight;const i=document.getElementById('fch');if(i&&had){try{i.focus();i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}},0)}
+function friendChat(id){
+  if(!okId(id))return;
+  FR.cur=id;FR.draft='';ACC.upd(m=>{if(m.cun)delete m.cun[id]});
+  if(!G.menu&&!G.dr)return;
+  G.pm='fc';chatRender()}
+function chatPage(){
+  const me=ACC.me(),id=FR.cur,f=me&&(me.friends||[]).find(x=>x.id===id);
+  if(!f){FR.cur=null;G.pm='fr';return friendPage()}
+  const msgs=(me.chat&&me.chat[id])||[];
+  const bub=m=>`<div style="display:flex;flex-direction:column;align-items:${m.f?'flex-end':'flex-start'}"><div style="max-width:78%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.5;word-break:break-all;background:${m.f?'#2f7d4f':'rgba(0,0,0,.35)'}">${eh(m.x)}</div><small style="opacity:.55;font-size:10px;margin-top:2px">${fmtT(m.at)}${m.f&&m.s===2?' · <span style="color:#ff9a8a">⚠ 未送達(對方可能不在線)</span>':''}</small></div>`;
+  return pgHead('💬 '+eh(cn(f.name)||f.id)+(SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''),"FR.cur=null;G.pm='fr';render()")
+   +`<div style="margin:56px 0 78px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;text-align:left">`
+   +(msgs.length?msgs.map(bub).join(''):`<div style="${CARD};text-align:center;opacity:.8;font-size:13px">還沒有訊息,打個招呼吧!<br><small>對方需要在線上才收得到訊息。</small></div>`)
+   +`</div><div style="position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;padding:10px 12px;background:var(--felt)"><input id="fch" maxlength="200" placeholder="輸入訊息…" value="${eh(FR.draft)}" oninput="FR.draft=this.value" onkeydown="if(event.key==='Enter')friendChatSend()" style="flex:1;min-width:0;font-size:16px;padding:10px;border-radius:10px;border:0"><button style="min-width:70px" onclick="friendChatSend()">送出</button></div>`}
+function friendChatSend(){
+  const me=ACC.me(),id=FR.cur;if(!me||!id)return;
+  const x=chatClean(FR.draft);if(!x)return;
+  const at=Date.now();FR.draft='';
+  ACC.upd(m=>{m.chat=m.chat||{};const a=m.chat[id]=m.chat[id]||[];a.push({f:1,x,at,s:0});if(a.length>100)a.splice(0,a.length-100)});
+  chatRender(true);
+  friendSend(id,{['c_'+me.uid+'_'+at.toString(36)+Math.floor(rndN()*1e6).toString(36)]:{id:me.uid,x,at}}).then(ok=>{
+    const c=ACC.me();
+    if(c&&c.id===me.id)ACC.upd(m=>{const e=((m.chat||{})[id]||[]).find(z=>z.f===1&&z.at===at&&z.x===x);if(e)e.s=ok?1:2});
+    if(G.pm==='fc')chatRender()})}
+function invBox(code,mode){
+  const me=ACC.me();if(!me)return '';
+  const fr=me.friends||[],sb='min-width:0;padding:5px 12px;font-size:13px';
+  const row=f=>{const s=FR.inv[code+':'+f.id],on=FR.on[f.id];
+    return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="font-size:14px;min-width:0">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span><button class="${s==='ok'?'g':''}" style="${sb}" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
+  return `<div style="background:rgba(0,0,0,.25);border-radius:12px;padding:10px;width:100%;max-width:340px;box-sizing:border-box;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center"><b>👥 邀請好友加入房間</b><button class="g" style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`
+   +(fr.length?`<div style="max-height:170px;overflow-y:auto">${fr.map(row).join('')}</div><small style="opacity:.65;display:block;margin-top:6px">好友在線上才收得到邀請,對方按「加入」就會進到這個房間。</small>`:`<div style="font-size:13px;opacity:.75;margin-top:8px">還沒有好友。到「系統 → 好友」用 ID 加好友後,就能直接邀請他們。</div>`)+`</div>`}
+async function friendInvite(id,code,mode){
+  const me=ACC.me();if(!me||!okId(id)||!/^\d{4}$/.test(String(code)))return;
+  const k=code+':'+id;FR.inv[k]='busy';frRender();
+  const ok=await friendSend(id,{['i_'+me.uid]:{id:me.uid,name:me.name,code:String(code),mode:mode==='p3'?'p3':'1v1',t:Date.now()}});
+  FR.inv[k]=ok?'ok':'fail';frRender()}
+function inviteAccept(id){
+  const v=FR.invs[id];delete FR.invs[id];ntfTick();if(!v)return;
+  if(NET.doc||G.lobby||G.pm){G={menu:true};render()}
+  joinRoom(v.code)}
+function inviteDecline(id){delete FR.invs[id];ntfTick()}
+/* 通知:在主畫面彈出好友邀請、房間邀請、新訊息 */
+const NT={sig:''};
+function ntfItems(){
+  const me=ACC.me();if(!me||!G.menu)return [];
+  const out=[],nm=f=>eh(cn(f.name)||f.id),bt=(t,f,g)=>[t,f,g];
+  if(!(G.lobby&&G.lobby.st==='busy')){
+    Object.keys(FR.invs).forEach(id=>{const v=FR.invs[id];if(Date.now()-v.at>300000){delete FR.invs[id];return}
+      out.push({k:'i'+id+v.at,h:`🎮 <b>${eh(cn(v.name))}</b> 邀請你加入${v.mode==='p3'?'3v3':'連線對戰'}房間 <b>${eh(v.code)}</b>`,b:[bt('加入',`inviteAccept('${id}')`),bt('拒絕',`inviteDecline('${id}')`,1)]})});
+    (me.fin||[]).forEach(f=>{if(!okId(f.id)||FR.dis[f.id]||G.pm==='fr')return;
+      out.push({k:'r'+f.id,h:`👥 <b>${nm(f)}</b>(ID ${eh(f.id)}) 想加你為好友`,b:[bt('同意',`friendAccept('${f.id}')`),bt('拒絕',`friendDecline('${f.id}')`,1),bt('稍後',`FR.dis['${f.id}']=1;ntfTick()`,1)]})});
+    FR.msgq=FR.msgq.filter(m=>Date.now()-m.at<6000);
+    FR.msgq.forEach(m=>{if(G.pm==='fc'&&FR.cur===m.id)return;
+      out.push({k:'m'+m.id+m.at,h:`💬 <b>${eh(cn(m.name))}</b>:${eh(String(m.x).slice(0,40))}`,b:[bt('查看',`friendChat('${m.id}')`)]})})}
+  return out.slice(0,3)}
+function ntfTick(){
+  let items=[];try{items=ntfItems()}catch(e){}
+  const sig=items.map(x=>x.k).join('|');
+  if(sig===NT.sig)return;NT.sig=sig;
+  let el=document.getElementById('ntf');
+  if(!el){el=document.createElement('div');el.id='ntf';el.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);width:min(94vw,420px);z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none';if(document.body)document.body.appendChild(el);else return}
+  el.innerHTML=items.map(x=>`<div style="pointer-events:auto;background:#1d3a2c;color:#fff;border:2px solid #ffd24d;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:14px;display:flex;flex-direction:column;gap:8px"><div style="line-height:1.5">${x.h}</div><div style="display:flex;gap:8px;justify-content:flex-end">${x.b.map(b=>`<button class="${b[2]?'g':''}" style="min-width:0;padding:6px 14px;font-size:13px" onclick="${b[1]}">${b[0]}</button>`).join('')}</div></div>`).join('')}
+setInterval(()=>{try{ntfTick()}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.8',d:'2026/12/14',t:'好友聊天、邀請進房間、通知、達胖 ID',items:[['通知','有人加你好友時,主畫面會直接彈出通知,可以同意、拒絕或稍後;收到房間邀請和新訊息也會彈出。'],['邀請好友','連線對戰和 3v3 的房間畫面多了「邀請好友加入房間」,好友在線上就能一鍵邀請;好友按「加入」就會進到房間(房號也還是可以手動輸入)。'],['聊天','「系統 → 好友」每位好友旁有 💬,可以跟好友一對一聊天,有未讀會顯示紅點。對方要在線上才收得到,沒送到會標示。'],['特殊 ID','新增特殊 ID 1919810(達胖專屬),和作者 114514 一樣在名字旁顯示專屬標籤。']]},
 {v:'v2.7',d:'2026/12/13',t:'自動存檔與報名信',items:[['自動存檔','帳號資料(名字、ID、物品、稱號、好友、戰績、報名)每次變動都會自動存檔,並保留 2 份備份;主存檔損毀時會自動從備份還原。「系統 → 帳號」可看到最近一次存檔時間。'],['匯出匯入','「系統 → 帳號 → 💾 自動存檔與備份」可以匯出存檔代碼、貼上代碼匯入,換裝置或清除網站資料前先匯出就不會丟失。'],['報名信','報名、更新或取消飲夢職業比賽時,資料會自動寄到 ID 114514(作者)的信箱;作者不在線時會自動重試,上線後送達。報名頁會顯示是否已送達。']]},
 {v:'v2.6',d:'2026/12/13',t:'好友系統與 ID',items:[['ID','每個帳號都有自己的 6 位數 ID,每個帳號都不一樣;作者的 ID 是 114514(其他人不會抽到)。ID 顯示在「系統 → 帳號」和「系統 → 好友」。'],['加好友','「系統 → 好友」輸入朋友的 ID 就能送出邀請,對方同意後成為好友;也能拒絕、取消邀請、移除好友,並看到好友是否在線上。'],['限制','沒有伺服器時是點對點連線,對方要開著遊戲才收得到邀請;好友名單存在這個帳號(這個瀏覽器)裡。']]},
 {v:'v2.5',d:'2026/12/13',t:'系統選單',items:[['系統','主選單的 ⚙️ 改成「系統」,可上下滑動,裡面有:螢幕大小、信箱、倉庫、代碼、公告、帳號。'],['信箱','可以領取附件(銀夢幣、稱號等),領取後放進倉庫;有未領取的會顯示紅點。'],['倉庫','查看物品,稱號可以裝備,會顯示在名字前面。'],['代碼','輸入兌換碼領取獎勵,每個帳號每個代碼只能兌換一次。'],['公告','可報名飲夢職業比賽,也能隨時修改或取消。']]},
@@ -1340,6 +1426,7 @@ function pmHTML(){
   if(G.pm==='rules')return `<h1>規則</h1><p>• 傷害 = 傷害 × 100 ÷ (100 + 防禦);迫真傷無視防禦。<br>• 氣:開場 2、每回合 +1、上限 5,普攻和受傷不加氣。<br>• 每回合由先手方先行動,再換對方;連線模式隨機決定先手(正面=玩家1=建立房間的人)。<br>• 暈眩/昏睡/畏縮:目標跳過行動;沉默:只能普攻。<br>• 選角:每隊 3 位,上限 10 點,同隊不重複;猴子 1、銀夢民 2、明星 3、王 4、帝 5 點。<br>• 奮起狀態:第 8~12、20~24…回合,全員撅力、缸、套、持久力 ×2(目前持久力也 ×2),技能的傷害、治療、持續傷害 ×2,池沼 ×5 變 ×10;結束後持久力減半(至少 1),再過 7 回合又會進入奮起狀態。</p>`+back;
   if(G.pm==='acc')return accPage();
   if(G.pm==='fr')return friendPage();
+  if(G.pm==='fc')return chatPage();
   if(G.pm==='set')return systemPage();
   if(G.pm==='size')return sizePage();
   if(G.pm==='mail')return mailPage();
@@ -1388,7 +1475,7 @@ function render(){
   const ov=$('ov'),app=$('app');ov.className='';
   if(G.menu&&G.lobby&&G.lobby.st==='p3')return p3Render();
   if(G.menu&&!G.pm&&!G.lobby&&!ACC.me())G.pm='acc';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">👤 ${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?'【'+ITEMS[ACC.me().title].n+'】':''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">👤 ${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?'【'+ITEMS[ACC.me().title].n+'】':''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
@@ -1396,7 +1483,7 @@ function render(){
     :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
     :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small>${(G.pre||[]).map(s=>'<br><b>'+s+'</b>').join('')}</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump();if(G.p3)p3Tick()">開始戰鬥</button>`;return}
   if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
-  if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
+  if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
   if(G.dr){const d=G.dr,pk=d.pk,bn=d.bans||[];
     if(d.phase==='ban'&&d.bdone){ov.style.display='flex';ov.innerHTML=`<h1>等待對手…</h1><p style="text-align:center">房間 ${G.code}<br>已送出你的 BAN 位,等待對手完成。</p>`;return}
     if(d.phase==='reveal'){const nm=a=>a.length?a.map(i=>CH[i].n).join('、'):'(沒有 BAN)';ov.style.display='flex';ov.innerHTML=`<h1>BAN 結果</h1><p style="text-align:center">你 BAN:${nm(NET.bans[G.me]||[])}<br>對手 BAN:${nm(NET.bans[1-G.me]||[])}<br><br>被 BAN 的角色雙方都不能選。</p><button onclick="G.dr.phase='pick';render()">開始選角</button>`;return}
@@ -1509,7 +1596,7 @@ function p3LobbyHTML(){
   const col=(t,c,a)=>`<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;color:${c}">${t}</div>${[0,1,2].map(x=>seat(a+x)).join('')}</div>`;
   const full=sl.every(x=>x.k!=='e')&&me>=0;
   const inc=me<0?'':sw.filter(r=>r.t===me).map(r=>`<div style="background:#3b82a6;border-radius:10px;padding:8px 10px;font-size:13px;width:100%;max-width:440px;display:flex;gap:6px;align-items:center;justify-content:space-between"><span>🔄 ${esc(cn(sl[r.f].nm)||'玩家')}(${r.f<3?'藍':'紅'}隊)想和你交換位置</span><span><button style="${sb}" onclick="p3SwAns(${r.f},1)">接受</button> <button class="g" style="${sb}" onclick="p3SwAns(${r.f},0)">拒絕</button></span></div>`).join('');
-  return `<h1 style="margin-top:34px">3v3 對戰</h1><p style="text-align:center">把房號 <b style="color:#ffd24d;font-size:18px">${P.code}</b> 告訴朋友。<br>點空位入座;人數不夠由房主加入電腦。<br><small>每位玩家操作 1 位英雄,每隊全員一起討論 BAN 2 位。<br>點別人的座位可請求交換位置(含對方隊伍)。<br>出手超過 60 秒或離線時,由電腦代打。</small></p>${inc}<div style="display:flex;gap:10px;width:100%;max-width:440px">${col('🔵 藍隊','#8ec9ff',0)}${col('🔴 紅隊','#ff9a8a',3)}</div>`+(host?`<button ${full?'':'disabled'} onclick="p3Start()">開始遊戲${full?'':'(座位未滿)'}</button>`:`<p style="text-align:center">${me<0?'請先點一個空位入座':'等待房主開始…'}</p>`)+`<button class="g" onclick="G={menu:true};render()">離開房間</button>`;
+  return `<h1 style="margin-top:34px">3v3 對戰</h1><p style="text-align:center">把房號 <b style="color:#ffd24d;font-size:18px">${P.code}</b> 告訴朋友。<br>點空位入座;人數不夠由房主加入電腦。<br><small>每位玩家操作 1 位英雄,每隊全員一起討論 BAN 2 位。<br>點別人的座位可請求交換位置(含對方隊伍)。<br>出手超過 60 秒或離線時,由電腦代打。</small></p>${inc}${invBox(P.code,'p3')}<div style="display:flex;gap:10px;width:100%;max-width:440px">${col('🔵 藍隊','#8ec9ff',0)}${col('🔴 紅隊','#ff9a8a',3)}</div>`+(host?`<button ${full?'':'disabled'} onclick="p3Start()">開始遊戲${full?'':'(座位未滿)'}</button>`:`<p style="text-align:center">${me<0?'請先點一個空位入座':'等待房主開始…'}</p>`)+`<button class="g" onclick="G={menu:true};render()">離開房間</button>`;
 }
 function p3Render(){
   const ov=$('ov'),app=$('app'),P=NET.p3,d=P&&P.d;ov.className='';app.className='';
