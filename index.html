@@ -164,6 +164,36 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 .sp-choke .nk{position:absolute;left:50%;top:38%;width:34px;height:34px;margin:-17px;border:5px solid #e0332a;border-radius:50%;box-shadow:0 0 14px #e0332a,inset 0 0 10px #e0332a;opacity:0;animation:nkk 1.5s both;animation-delay:calc(var(--dl) + .5s - var(--ag))}
 @keyframes nkk{0%{opacity:0;transform:scale(1.8)}15%{opacity:1;transform:scale(1)}30%{transform:scale(.75)}45%{transform:scale(1)}60%{transform:scale(.65)}75%{transform:scale(.9)}90%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
 .sp-choke b{left:80%;top:16%;animation-name:bs;animation-delay:calc(var(--dl) + .55s - var(--ag))}
+/* 葛城蓮:悶絕制裁 */
+.sp-strang{background:radial-gradient(circle,transparent 25%,rgba(12,0,24,.6) 100%)!important}
+.sp-strang::after{content:'';position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 0 rgba(0,0,0,0);animation:vgc 1.5s both;animation-delay:calc(var(--dl) + .3s - var(--ag))}
+@keyframes vgc{0%{box-shadow:inset 0 0 0 0 rgba(0,0,0,0)}65%{box-shadow:inset 0 0 26px 24px rgba(0,0,0,.88)}100%{box-shadow:inset 0 0 4px 1px rgba(0,0,0,0)}}
+.sp-strang .rp{position:absolute;left:50%;top:38%;width:96px;height:96px;margin:-48px;overflow:visible;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));animation:rpk 1.5s both;animation-delay:calc(var(--dl) + .15s - var(--ag))}
+@keyframes rpk{0%{opacity:0;transform:scale(2.6) rotate(-90deg)}18%{opacity:1;transform:scale(1.5) rotate(0)}34%{transform:scale(1.1)}42%{transform:scale(1.28)}58%{transform:scale(.8)}66%{transform:scale(.96)}82%{opacity:1;transform:scale(.56)}100%{opacity:0;transform:scale(.5)}}
+.sp-strang b{left:90%;top:36%;font-size:44px;animation-name:stg;animation-delay:calc(var(--dl) + .05s - var(--ag));animation-duration:1.5s}
+@keyframes stg{0%{opacity:0;transform:translateX(120px) rotate(30deg) scale(1.2)}20%{opacity:1;transform:translateX(-36px) rotate(-8deg) scale(1.55)}34%{transform:translateX(-28px) rotate(2deg) scale(1.4)}46%{transform:translateX(-38px) rotate(-6deg) scale(1.55)}60%{transform:translateX(-30px) rotate(3deg) scale(1.4)}85%{opacity:1;transform:translateX(-34px) scale(1.5)}100%{opacity:0;transform:translateX(30px) scale(1.2)}}
+.sp-strang .dz{position:absolute;left:50%;top:22%;width:0;height:0;font-style:normal;font-size:22px;opacity:0;animation:dzk 1.4s linear both;animation-delay:calc(var(--dl) + .75s + var(--o) - var(--ag))}
+@keyframes dzk{0%{opacity:0;transform:rotate(0) translateX(30px) rotate(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:rotate(720deg) translateX(30px) rotate(-720deg)}}
+/* 葛城蓮:撅合斬(奮起)全螢幕黑屏 + 武士刀 */
+.kt{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;--T:2.4s}
+.kt-h,.kt-gp,.kt-sl,.kt-kt,.kt-tx,.kt-fl{animation-duration:var(--T);animation-fill-mode:both;animation-delay:var(--d);animation-timing-function:linear}
+.kt-ln{position:absolute;left:50%;top:46%;width:0;height:0;transform:rotate(24deg)}
+.kt-h{position:absolute;left:-200vmax;width:400vmax;height:300vmax;background:#000}
+.kt-h1{top:-300vmax;animation-name:kth1}.kt-h2{top:0;animation-name:kth2}
+@keyframes kth1{0%{opacity:0;transform:none}8%{opacity:1}27%{opacity:1;transform:none}48%{opacity:1;transform:translateY(-110px)}100%{opacity:0;transform:translateY(-260px)}}
+@keyframes kth2{0%{opacity:0;transform:none}8%{opacity:1}27%{opacity:1;transform:none}48%{opacity:1;transform:translateY(110px)}100%{opacity:0;transform:translateY(260px)}}
+.kt-gp{position:absolute;left:-200vmax;width:400vmax;top:-60px;height:120px;background:linear-gradient(180deg,transparent,#ff3b1a 30%,#ffd27a 50%,#ff3b1a 70%,transparent);opacity:0;animation-name:ktgp}
+@keyframes ktgp{0%,26%{opacity:0;transform:scaleY(.05)}30%{opacity:1;transform:scaleY(.5)}48%{opacity:.9;transform:scaleY(1.5)}100%{opacity:0;transform:scaleY(2.2)}}
+.kt-sl{position:absolute;left:-100vmax;width:200vmax;top:-3px;height:6px;background:linear-gradient(90deg,transparent 0,#ff5a1f 15%,#fff 70%,#fff 100%);box-shadow:0 0 14px 4px #ff3b1a,0 0 40px 12px #ff7a1a;animation-name:ktsl}
+@keyframes ktsl{0%,14%{clip-path:inset(-60px 100% -60px 0);opacity:1;animation-timing-function:cubic-bezier(.35,0,.7,1)}27%{clip-path:inset(-60px 0 -60px 0);opacity:1}50%{opacity:1;clip-path:inset(-60px 0 -60px 0)}70%,100%{opacity:0;clip-path:inset(-60px 0 -60px 0)}}
+.kt-kt{position:absolute;left:-100vmax;margin-left:-410px;top:-20px;width:410px;height:40px;opacity:0;animation-name:ktkt;filter:drop-shadow(0 0 7px #ff3b1a) drop-shadow(0 0 18px #ff7a1a)}
+@keyframes ktkt{0%,13.9%{opacity:0;transform:translateX(0)}14%{opacity:1;transform:translateX(0);animation-timing-function:cubic-bezier(.35,0,.7,1)}27%{opacity:1;transform:translateX(200vmax)}27.1%,100%{opacity:0;transform:translateX(200vmax)}}
+.kt-em{position:absolute;top:0;left:calc(var(--px)*1vmin);width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 3px #ff4a1a;opacity:0;animation:ktem 1.3s ease-out both;animation-delay:calc(var(--d) + .5s + var(--k)*.025s)}
+@keyframes ktem{0%{opacity:0;transform:translate(0,0) scale(1.2)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
+.kt-fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,150,60,.85),rgba(255,40,20,.45) 45%,transparent 75%);opacity:0;animation-name:ktfl}
+@keyframes ktfl{0%,26%{opacity:0}30%{opacity:.9}50%,100%{opacity:0}}
+.kt-tx{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:56px;font-weight:900;letter-spacing:14px;color:#fff;-webkit-text-stroke:1px #000;text-shadow:0 0 12px #ff3b1a,0 0 28px #ff7a1a,0 4px 0 #000;opacity:0;animation-name:kttx}
+@keyframes kttx{0%,24%{opacity:0;transform:scale(2.2)}31%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.1)}}
 .log{max-height:21vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.log.lo{max-height:46vh}
 .lh{display:flex;justify-content:space-between;font-size:11px;opacity:.85;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(255,255,255,.12);position:sticky;top:-6px;background:#1a3a33}
 #ov.pg{justify-content:flex-start;-webkit-overflow-scrolling:touch}
@@ -304,7 +334,11 @@ fm:[
 {id:'itto',n:'一刀撅',a:'戳',c:2,nx:5,t:1,d:'150戳傷;目標持久力在50%以下時,追加50戳傷'},
 {id:'strang',n:'悶絕制裁',a:'干',c:3,nx:9,t:1,d:'指定敵人被鎖喉3回合無法行動,期間每回合受70迫真傷;葛城蓮這段時間無敵、不可選中,但也不能行動'},
 {id:'pot',n:'花盆護盾',a:'大喜·喜',c:3,nx:9,t:0,d:'自身獲得100護盾(5回合);護盾被打爆則進入狂暴:傷害×1.5、技能抗性+30%(3回合)'},
-{id:'uncle',n:'叔叔我啊………(池沼)',a:'戳·干',c:5,nx:8,o:8,t:1,d:'200戳傷,60%無慈悲2回合;之後目標畏怖停止行動2回合'}]}
+{id:'uncle',n:'叔叔我啊………(池沼)',a:'戳·干',c:5,nx:8,o:8,t:1,d:'200戳傷,60%無慈悲2回合;之後目標畏怖停止行動2回合'}]},
+{id:'rap',n:'〈雷普王〉喧',e:'🐺',tr:'銀夢王',ro:'功',pt:4,hp:1100,atk:0,pd:70,md:60,ps:'【雷普王】每次跳過一回合都會疊加50撅力(無上限);普攻攻擊後所有撅力重新歸0<br>【三毛王之一】永久提升我方角色20%的普攻傷害',sk:[
+{id:'rap1',n:'雷噗嘰啪',a:'大喜',c:4,nx:5,t:0,d:'自身撅力+150;使用後再過5回合可再使用'},
+{id:'rap2',n:'雷普剛烈',a:'喜',c:0,nx:1,t:0,rq:'rap',d:'消耗自身200撅力,回復自身200持久力;撅力夠才能使用,滿血不可使用'},
+{id:'rap3',n:'那你受著(池沼)',a:'大喜',c:5,nx:10,o:10,t:0,d:'自身下一次攻擊傷害×5(×傷可相加疊加:×5+×5=×10),攻擊一次後結束;第10回合才能使用,使用後再過10回合可再使用'}]}
 ];
 const PS_PANDA=CH.find(c=>c.id==='panda').ps;
 const mk=(s,c,f)=>{const F=c.fm?c.fm[f||0]:c,A=c.fm?c.fm[1-(f||0)]:null,h=c.id==='x'?1350:F.hp;
@@ -479,17 +513,17 @@ const alive=a=>a.filter(u=>u.hp>0),real=a=>alive(a).filter(u=>!u.sm),sd=u=>u.sid
 const aiPh=()=>G.ai&&G.p===1,hs=()=>G.ai?0:G.spec?(G.view||0):(G.me||0),waitPh=()=>(G.ai&&G.p===1)||(G.on&&(G.spec||G.p!==G.me||G.wait||(G.p3&&p3Done())));
 const KM={'雪':'snow','戳':'pierce','干':'curse','喜':'heal','大喜':'buff','缸':'guard','套':'ward','迫真':'true'},EM={snow:'❄️',pierce:'💥',curse:'🌀',heal:'💚',buff:'🌟',guard:'🛡️',ward:'🔮',true:'🔥',slash:''},UC={snow:'#7fd0ff',pierce:'#ffb066',curse:'#c79bff',heal:'#6ee08a',buff:'#ffd24d',guard:'#9aa7b5',ward:'#6fd3c0',true:'#ff6a55'};let CURA=null;
 let CURS=null;
-const SKFX={tiao:['bounce','⚽'],nie:['choke','💢'],ban:['rise','🍌🍫🍌'],bi:['rain','💊💊💊'],cos:['spin','🎭'],ult:['burst','🎁💰🎁'],
+const SKFX={rap1:['burst','🐺💪'],rap2:['rise','💚🐺💚'],rap3:['burst','🐺💥'],tiao:['bounce','⚽'],nie:['choke','💢'],ban:['rise','🍌🍫🍌'],bi:['rain','💊💊💊'],cos:['spin','🎭'],ult:['burst','🎁💰🎁'],
 homo:['multi','👊'],quan:['fly','💢👊'],bao1:['fly','🥊'],bao2:['multi','🥊'],sho:['chop','🖐️'],hiza:['fly','🦵'],
 sui:['rain','😴💤😴'],cha:['rise','🍵☕🍵'],tau:['burst','👺'],resc:['rise','💖👼💖'],shoot:['fly','🔫💥'],trio:['burst','👮👮👮'],
 pil:['burst','🏠'],dom:['burst','🏠🛡️'],snow1:['rain','❄️🔒❄️'],snow2:['fly','❄️❄️❄️'],extr:['fly','❄️💨'],
 pass:['fly','🏃💨'],bike:['fly','🚲'],wrong:['rain','❄️💢❄️'],fist:['multi','👊'],peek:['burst','👀'],wood:['burst','🪵🛡️'],
 gasp:['spin','😵'],shld:['burst','✋🛡️'],mask:['fly','🏍️💥'],fant:['rise','💭🌸💭'],cam:['flash','📷'],aird:['fly','💨💨💨'],
-shot:['fly','⚽'],crash:['fly','🚐💥'],turn:['fly','⚽🔥'],ringo1:['rain','🍎🍎🍎'],ringo2:['burst','💛💥'],ringo3:['grab','👍👍'],ringo4:['burst','🐏'],ringoult:['burst','🍎👑🍎'],battou:['chop','🗡️'],itto:['fly','🗡️'],strang:['choke','💢'],pot:['burst','🪴🛡️'],uncle:['burst','👴💢😨']};
+shot:['fly','⚽'],crash:['fly','🚐💥'],turn:['fly','⚽🔥'],ringo1:['rain','🍎🍎🍎'],ringo2:['burst','💛💥'],ringo3:['grab','👍👍'],ringo4:['burst','🐏'],ringoult:['burst','🍎👑🍎'],battou:['chop','🗡️'],itto:['fly','🗡️'],strang:['strang','💪'],pot:['burst','🪴🛡️'],uncle:['burst','👴💢😨']};
 const EMS=s=>s.match(/\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu)||[s];
-const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a',ringo:'#ff4d4d',kat:'#e04a4a',panda:'#e8e8e8'};
+const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a',ringo:'#ff4d4d',kat:'#e04a4a',rap:'#a56bff',panda:'#e8e8e8'};
 const CHB={x:['slash',''],shim:['multi','👊'],bao:['fly','🥊'],karate:['chop','🖐️'],tea:['burst','☕'],imp:['fly','🖋️'],cop:['fly','🔫'],own:['burst','🏠'],stk:['fly','❄️'],ten:['fly','🚲'],kim:['multi','🪵'],park:['burst','🎒'],pho:['flash','📷'],nak:['fly','⚽'],ringo:['fly','🍎'],kat:['chop','🗡️']};
-const PT=[[44,0],[31,31],[0,44],[-31,31],[-44,0],[-31,-31],[0,-44],[31,-31],[58,-14],[-58,-14],[14,58],[-14,-58]],IM={bounce:.9,grab:.7,fly:.6,rain:.8,rise:.3,burst:.3,spin:.3,chop:.5,flash:.1,multi:.2,slash:.2,choke:.55},CW={slash:'斬!',pierce:'碰!',snow:'凍!',curse:'咒!',heal:'癒!',buff:'強!',guard:'守!',ward:'結界!',true:'迫真!'};
+const PT=[[44,0],[31,31],[0,44],[-31,31],[-44,0],[-31,-31],[0,-44],[31,-31],[58,-14],[-58,-14],[14,58],[-14,-58]],IM={strang:.6,bounce:.9,grab:.7,fly:.6,rain:.8,rise:.3,burst:.3,spin:.3,chop:.5,flash:.1,multi:.2,slash:.2,choke:.55},CW={slash:'斬!',pierce:'碰!',snow:'凍!',curse:'咒!',heal:'癒!',buff:'強!',guard:'守!',ward:'結界!',true:'迫真!'};
 const vfx=(u,kind,tpl,em,c)=>{const dl=tpl?G.fx.filter(x=>x.u===u&&x.cls==='vx'&&Date.now()-x.t<500).length*.28:0;G.fx.push({u,text:'',cls:'vx',kind,tpl,em,c,dl,t:Date.now()})};
 const skv=(t,a)=>{const c=CCOL[a.ch.id],sp=CURS&&SKFX[CURS],bk=CURA?(KM[CURA]||'slash'):'slash';if(sp)vfx(t,KM[CURA]||'pierce',sp[0],sp[1],c);else{const b=!CURS&&CHB[a.ch.id];if(b)vfx(t,bk,b[0],b[1],c);else vfx(t,bk,undefined,undefined,c)}};
 const fx=(u,text,cls)=>G.fx.push({u,text,cls,t:Date.now()});
@@ -506,12 +540,12 @@ function onDeath(t){
 }
 const ES=(u,k)=>{const s=u.sk[k];return s.b&&bst(G.R)?Object.assign({},s,s.b):s};
 const costOf=(u,s)=>(s.id==='sai4'&&u.mk2&&u.mk2.r===G.R&&u.mk2.t.hp>0)?0:(s.b&&bst(G.R)&&s.b.c!==undefined?s.b.c:s.c);
-const canUse=(u,k)=>{const s=u.sk[k];return u.sil<=0&&!u.lk.some(l=>l.i===k)&&u.en>=costOf(u,s)&&G.R>=u.rd[k]&&!(s.id==='crash'&&u.nolic)&&!(s.rq==='sg'&&u.sg<200)&&!(u.flaw>0&&s.atk)};
+const canUse=(u,k)=>{const s=u.sk[k];return u.sil<=0&&!u.lk.some(l=>l.i===k)&&u.en>=costOf(u,s)&&G.R>=u.rd[k]&&!(s.id==='crash'&&u.nolic)&&!(s.rq==='sg'&&u.sg<200)&&!(s.rq==='rap'&&(u.bonus<200||u.hp>=u.mhp))&&!(u.flaw>0&&s.atk)};
 function switchForm(u){
   const a=u.alt,c={n:u.n,e:u.e,ro:u.ro,hp:u.hp,mhp:u.mhp,atk:u.atk,pd:u.pd,md:u.md,sk:u.sk,rd:u.rd};
   if(!u.pnd){u.n=a.n;u.e=a.e}u.ro=a.ro;u.hp=a.hp;u.mhp=a.mhp;u.atk=a.atk;u.pd=a.pd;u.md=a.md;u.sk=a.sk;u.rd=a.rd;u.alt=c;u.sh+=50;fx(u,'🔄'+u.n,'bf');lg(lab(u)+' 切換為 '+u.n)}
 function postBuild(){
-  G.S.forEach(s=>{if(s.some(u=>u.ch.id==='ringo')){s.forEach(u=>{u.nb=.2});lg('三毛王之一:我方普攻傷害永久+20%')}});
+  G.S.forEach(s=>{if(s.some(u=>u.ch.id==='ringo'||u.ch.id==='rap')){s.forEach(u=>{u.nb=.2});lg('三毛王之一:我方普攻傷害永久+20%')}});
   const bad=id=>id==='kim'||id==='nak';
   G.S.forEach((s,i)=>s.forEach(u=>{if((u.ch.id==='tado'||u.ch.id==='miura')&&G.S[1-i].some(e=>bad(e.ch.id))){u.mhp=Math.round(u.mhp*1.15);u.hp=Math.round(u.hp*1.15);u.pb=.2;lg(lab(u)+' 前輩:對上後輩,持久力+15%、傷害+20%')}}));
 }
@@ -563,7 +597,10 @@ function fxExec(id,u,t,al,en,k){
     }else if(id==='ban')alive(al).forEach(a=>heal(a,(a===u?150:50)*B()));
     else if(id==='bi')silT(t,2);
     else if(id==='cos')en.forEach(f=>{f.en=Math.max(0,f.en-2);fx(f,'氣−2','st')});
-    else if(id==='ult')alive(al).forEach(a=>{a.amp=5;fx(a,'⚡×5','bf')});
+    else if(id==='ult')alive(al).forEach(a=>{a.amp=(a.amp>1?a.amp:0)+5;fx(a,'⚡×'+a.amp,'bf')});
+    else if(id==='rap1'){u.bonus+=150;fx(u,'撅力+150','bf');lg(lab(u)+' 撅力 +150(目前 '+u.bonus+')')}
+    else if(id==='rap2'){u.bonus-=200;fx(u,'撅力−200','st');heal(u,200*B())}
+    else if(id==='rap3'){u.amp=(u.amp>1?u.amp:0)+5;fx(u,'⚡×'+u.amp,'bf');lg(lab(u)+' 下一次攻擊傷害 ×'+u.amp+(u.amp>5?'(疊加)':''))}
     else if(id==='homo')hit(u,t,atkOf(u)*2,'pd',true);
     else if(id==='quan'){hit(u,t,atkOf(u)*2,'pd',true);t.deb.push({k:'pd',v:15,left:3});fx(t,'缸15↓','st')}
     else if(id==='bao1'){hit(u,t,50+u.bonus,'pd',true);if(Math.random()<.3){t.adj.pd-=10;fx(t,'缸− 10','st');lg(t.n+' 物防 −10')}}
@@ -654,10 +691,11 @@ function fxExec(id,u,t,al,en,k){
 }
 function perform(u,k,t){
   const al=G.S[u.side],en=G.S[1-u.side];fx(u,'','act');G.hv=false;CURA=null;CURS=null;
-  if(k<0){lg(lab(u)+' 普攻');hit(u,t,atkOf(u),'pd',false);
+  if(k<0){lg(lab(u)+' 普攻');hit(u,t,atkOf(u),'pd',false);if(u.ch.id==='rap'&&u.bonus>0){u.bonus=0;fx(u,'撅力歸0','st')}
     if(u.ch.id==='imp'&&Math.random()<.1&&!alive(al).some(x=>x.sm&&x.own===u)){G.S[u.side]=G.S[u.side].filter(x=>!(x.sm&&x.own===u));const m=mk(u.side,{id:'sm',n:'猴子',e:'🐵',hp:50,atk:0,pd:20,md:20,sk:[]});m.sm=true;m.own=u;m.acted=true;G.S[u.side].push(m);fx(m,'🐵召喚!','bf');lg(lab(u)+' 召喚了猴子!')}}
   else{
     const s=ES(u,k),id=s.id;u.en-=costOf(u,s);u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);CURA=s.a.split('·')[0];CURS=id;if(s.o)G.cut={t:Date.now(),text:s.n.replace('(池沼)',''),who:lab(u),c:KM[CURA]||'buff',e:(SKFX[id]||[])[1],ce:u.e,id:u.ch.id};if(s.o)G.shake={t:Date.now(),big:true};
+    if(id==='battou'&&bst(G.R)){G.kt={t:Date.now()};G.shake={t:Date.now(),big:true}}
     fxExec(id,u,t,al,en,k);
   }
   if(k>=0&&!G.hv){const sa=ES(u,k).a,at=sa.split('·').find(x=>/喜|缸|套/.test(x))||sa.split('·')[0],gr=(ES(u,k).t===2&&t)?[t]:/喜|缸|套/.test(sa)?alive(al):(t&&ES(u,k).t?[t]:alive(en));gr.forEach(x=>{const sp=CURS&&SKFX[CURS];sp?vfx(x,KM[at]||'buff',sp[0],sp[1],CCOL[u.ch.id]):vfx(x,KM[at]||'buff',undefined,undefined,CCOL[u.ch.id])})}
@@ -715,13 +753,13 @@ async function aiPhase(){
     while(G.pm&&G.gid===my)await sleep(300);
     if(G.gid!==my)return;
     const en=alive(G.S[0]),al=alive(G.S[1]),sk=u.sk;
-        const ok=k=>canUse(u,k)&&!(['ban','cha','resc','ramen','tok2','wo2','beer'].includes(sk[k].id)&&!al.some(a=>a.hp<a.mhp*.85))&&!(['cos','tau'].includes(sk[k].id)&&en.every(f=>f.en===0));
+        const ok=k=>canUse(u,k)&&!(['ban','cha','resc','ramen','tok2','wo2','beer','rap2'].includes(sk[k].id)&&!al.some(a=>a.hp<a.mhp*.85))&&!(['cos','tau'].includes(sk[k].id)&&en.every(f=>f.en===0));
     const tgs=en.filter(f=>f.air<=0),us=sk.map((_,k)=>k).filter(ok),low=(tgs.length?tgs:en).slice().sort((a,b)=>a.hp-b.hp);
     let k=-1;const ui=sk.findIndex(s=>s.id==='ult');
     if(ui>=0&&us.includes(ui))k=ui;else if(us.length&&Math.random()<.8)k=us[Math.random()*us.length|0];
     const id=k>=0?sk[k].id:'';
     const tg=id==='bi'?(en.find(f=>f.sil<=0)||low[0]):id==='sui'?(en.find(f=>f.stun<=0)||low[0]):low[0];
-    if((k<0&&u.flaw>0)||(!tgs.length&&(k<0||sk[k].t===1))){u.acted=true;continue}perform(u,k,(k>=0&&sk[k].t===2)?al.slice().sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0]:(u.taunt&&u.taunt.hp>0&&u.taunt.air<=0?u.taunt:tg));if(u.xa>0&&u.hp>0){u.xa--;u.acted=false;lg(lab(u)+' 額外行動')}check();render();
+    if((k<0&&u.flaw>0)||(!tgs.length&&(k<0||sk[k].t===1))){u.acted=true;if(u.ch.id==='rap'){u.bonus+=50;fx(u,'撅力+50','bf')}continue}perform(u,k,(k>=0&&sk[k].t===2)?al.slice().sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0]:(u.taunt&&u.taunt.hp>0&&u.taunt.air<=0?u.taunt:tg));if(u.xa>0&&u.hp>0){u.xa--;u.acted=false;lg(lab(u)+' 額外行動')}check();render();
   }
   if(G.over||!alive(G.S[1]).some(x=>!x.acted))break}
   if(!G.over){await sleep(500);if(G.gid===my)endTurn()}
@@ -730,7 +768,7 @@ function pickMe(i){if(G.over||waitPh()||G.hide)return;if(G.mode&&G.mode.ally){co
 function pickAct(k){const u=G.S[G.p][G.sel];if(k>=0&&!ES(u,k).t)return run(k,null);if(k>=0&&ES(u,k).t===2){G.mode={k,ally:true};return render()}G.mode={k};render()}
 function pickFoe(j){if(!G.mode||G.mode.ally||G.over||waitPh())return;const t=G.S[1-G.p][j],me=G.S[G.p][G.sel];if(t.hp<=0)return;if(t.air>0){lg('空氣狀態,選不到');return render()}if(me.taunt&&me.taunt.hp>0&&t!==me.taunt){lg('被嘲諷!只能攻擊'+me.taunt.n);return render()}run(G.mode.k,t)}
 function skip(){if(waitPh()||G.sel===null)return;{const su=G.S[G.p][G.sel];if(su.taunt&&su.taunt.hp>0&&su.taunt.ch.id==='sin'){lg('被嘲諷!不能跳過,必須先攻擊'+su.taunt.n);return render()}}if(G.on)return sendMv({t:'s',i:G.sel});doSkip(G.sel)}
-function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
+function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');if(u.ch.id==='rap'){u.bonus+=50;fx(u,'撅力+50','bf');lg(lab(u)+' 雷普王:撅力 +50(目前 '+u.bonus+')')}if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
 function run(k,t){if(G.on)return sendMv({t:'a',i:G.sel,k,j:t?(t.side===G.p?100+G.S[G.p].indexOf(t):G.S[1-G.p].indexOf(t)):-1});doAct(G.sel,k,t)}
 function doAct(si,k,t){
   const u0=G.S[G.p][si];perform(u0,k,t);if(u0.xa>0&&u0.hp>0){u0.xa--;u0.acted=false;lg(lab(u0)+' 額外行動')}if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}check();
@@ -754,6 +792,7 @@ const info=c=>{
 };
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.3',d:'2026/12/13',t:'新角色〈雷普王〉喧',items:[['新角色','銀夢王・4點。持久力1100、撅力0、缸70、套60。跳過回合疊50撅力,普攻後歸0;技能:雷噗嘰啪、雷普剛烈、那你受著(池沼);三毛王之一:我方普攻傷害永久+20%。']]},
 {v:'v2.2',d:'2026/12/11',t:'3v3 BAN 位討論與交換座位',items:[
  ['BAN 位','改成全隊一起討論:任何隊友點角色,全隊畫面同步(最多 2 位),並有隊伍聊天室。全隊真人都按「同意」才鎖定,有人改選就要重新同意。'],
  ['交換位置','大廳點其他真人玩家座位的「交換位置」,對方按接受後互換座位,可跟對方隊伍交換。真人也可以點電腦座位的「坐這裡」換掉電腦。']]},
@@ -857,7 +896,7 @@ const statusList=u=>{
   if(u.pit>0)P('💩','糞坑',0,'每回合 40% 無法行動',u.pit+' 回合');
   if(u.ctl>0)P('⛓','被控制',0,'被迫攻擊自己的隊友',u.ctl+' 回合');
   u.tb.forEach(b=>P(b.v>0?'⬆':'↘',b.v>0?'傷害提升':'傷害降低',b.v>0?1:0,(b.v>0?'+':'')+Math.round(b.v*100)+'%'+(b.once?'(一次性:打出一次攻擊後結束)':''),b.left>50?'永久':b.left+' 回合'));
-  if(u.amp>1)P('⚡','池沼增幅',1,'下一次攻擊 ×'+u.amp,'一次');
+  if(u.amp>1)P('⚡','池沼增幅',1,'下一次攻擊 ×'+u.amp+(u.amp>5?'(疊加)':''),'一次');
   if(u.sh>0)P('🛡','護盾',1,'可吸收 '+u.sh+' 傷害'+(u.shx?'(被攻擊一次就消失)':'')+(u.rf?'(護盾在時反傷 50)':''),u.shl>0?u.shl+' 回合':'直到被打破');
   if(u.dt&&u.dt.hp>0)P('🧻','髒人特殊護盾',1,'剩 '+u.dt.hp+',連迫真傷都能擋',u.dt.left+' 回合');
   if(u.inv>0)P('🛡無敵','無敵',1,'不受任何傷害',u.inv+' 回合');
@@ -930,13 +969,16 @@ const cutHTML=()=>{const c=G.cut;if(!c)return '';const a=Date.now()-c.t;if(a>195
 const HP='<path d="M30 14H60Q72 14 72 26"/><path d="M32 26H64Q76 26 76 38"/><path d="M32 38H62Q74 38 74 50"/><path d="M32 50H54Q64 50 64 58"/><path d="M14 12Q30 -6 52 4"/>';
 const HAND=f=>`<svg class="ch ${f?'ch2':'ch1'}" viewBox="0 0 90 70"><g ${f?'transform="translate(90,0) scale(-1,1)"':''}><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#5b3318" stroke-width="15">${HP}</g><g stroke="#f4cfa4" stroke-width="10.5">${HP}</g></g><rect x="4" y="10" width="30" height="50" rx="10" fill="#f4cfa4" stroke="#5b3318" stroke-width="3"/></g></svg>`;
 const HANDS=HAND(0)+HAND(1)+'<i class="nk"></i>';
+const ROPE='<svg class="rp" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="none" stroke="#3a2210" stroke-width="12"/><circle cx="40" cy="40" r="28" fill="none" stroke="#b98a4e" stroke-width="9"/><circle cx="40" cy="40" r="28" fill="none" stroke="#5b3a18" stroke-width="9" stroke-dasharray="3 6"/><path d="M62 58Q76 70 70 78M58 62Q66 78 60 80" fill="none" stroke="#b98a4e" stroke-width="5" stroke-linecap="round"/></svg>';
+const KATANA='<svg class="kt-kt" viewBox="0 0 410 40"><defs><linearGradient id="ktg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d4e0"/><stop offset="1" stop-color="#7d8da1"/></linearGradient></defs><path d="M96 12L378 12Q394 10 406 3Q398 22 380 26L96 27Z" fill="url(#ktg)"/><path d="M100 22L378 22" stroke="#fff" stroke-width="1.5" opacity=".85" stroke-dasharray="6 3"/><ellipse cx="88" cy="19.5" rx="6" ry="15" fill="#2b2118" stroke="#d9a441" stroke-width="2"/><rect x="6" y="13" width="78" height="13" rx="3" fill="#1e1a2b"/><path d="M14 13L26 26M28 13L40 26M42 13L54 26M56 13L68 26M70 13L82 26M26 13L14 26M40 13L28 26M54 13L42 26M68 13L56 26M82 13L70 26" stroke="#c33" stroke-width="1.6" fill="none"/><rect x="0" y="11" width="9" height="17" rx="3" fill="#d9a441"/></svg>';
+const ktHTML=()=>{const c=G.kt;if(!c)return '';const a=Date.now()-c.t;if(a>2600)return '';let em='';for(let k=0;k<16;k++){const px=-32+k*4.2,ang=(k*137)%360*Math.PI/180,r=40+(k*53)%90;em+=`<i class="kt-em" style="--px:${px.toFixed(1)};--k:${k};--x:${Math.round(Math.cos(ang)*r)}px;--y:${Math.round(Math.sin(ang)*r-30)}px"></i>`}return `<div class="kt" style="--d:-${a}ms"><div class="kt-fl"></div><div class="kt-ln"><div class="kt-gp"></div><div class="kt-h kt-h1"></div><div class="kt-h kt-h2"></div><div class="kt-sl"></div>${KATANA}${em}</div><div class="kt-tx">撅合斬</div></div>`};
 const vxs=u=>G.fx.filter(f=>f.u===u&&f.cls==='vx').map(f=>{
   const ag=Date.now()-f.t,tpl=f.tpl||(f.kind==='slash'?'slash':'burst'),em=f.em||EM[f.kind]||'',c=f.c||UC[f.kind]||'#fff',es=EMS(em);
   const ex=(/heal|buff|guard|ward/.test(f.kind)?'<u class="bm"></u>':'')+((f.kind==='pierce'||tpl==='fly')&&tpl!=='choke'?'<u class="stk"></u><u class="stk s2"></u>':'')+(f.kind==='curse'?'<u class="vg"></u>':'');
-  const b=tpl==='slash'?'<u class="sl"></u><u class="sl s2"></u>':tpl==='choke'?HANDS+es.map((e,i)=>`<b style="--i:${i}">${e}</b>`).join(''):es.map((e,i)=>`<b style="--i:${i}">${e}</b>`).join('');
+  const b=tpl==='slash'?'<u class="sl"></u><u class="sl s2"></u>':tpl==='choke'?HANDS+es.map((e,i)=>`<b style="--i:${i}">${e}</b>`).join(''):tpl==='strang'?ROPE+es.map((e,i)=>`<b style="--i:${i}">${e}</b>`).join('')+'<i class="dz" style="--o:0s">💫</i><i class="dz" style="--o:.18s;top:26%">💫</i>':es.map((e,i)=>`<b style="--i:${i}">${e}</b>`).join('');
   const gh=tpl==='fly'&&es[0]?[1,2].map(g=>`<b class="gh" style="--i:0;--g:${g}">${es[0]}</b>`).join(''):'';
   const pts=PT.map((p,i)=>`<i class="pt" style="--x:${p[0]}px;--y:${p[1]}px"></i>`).join('');
-  return `<div class="vx sp sp-${tpl} v-${f.kind==='slash'?'x':f.kind}" style="--ag:${ag}ms;--dl:${f.dl||0}s;--im:${IM[tpl]||.3}s;--c:${c}">${gh}${ex}${b}<i class="rg"></i>${pts}<em class="cx">${tpl==='choke'?'掐!!':(CW[f.kind]||'')}</em></div>`}).join('');
+  return `<div class="vx sp sp-${tpl} v-${f.kind==='slash'?'x':f.kind}" style="--ag:${ag}ms;--dl:${f.dl||0}s;--im:${IM[tpl]||.3}s;--c:${c}">${gh}${ex}${b}<i class="rg"></i>${pts}<em class="cx">${tpl==='choke'?'掐!!':tpl==='strang'?'悶絕!!':(CW[f.kind]||'')}</em></div>`}).join('');
 const fl=u=>G.fx.filter(f=>f.u===u&&f.text).map((f,i)=>`<div class="fl ${f.cls}" style="top:${14+i*15}px;animation-delay:-${Date.now()-f.t}ms">${f.text}</div>`).join('');
 function card(u,cls,fn){
   const fxs=G.fx.filter(x=>x.u===u),age=fxs.length?Math.min(...fxs.map(x=>Date.now()-x.t)):0,tt=100*u.hp/u.mhp,ff=u.shown===undefined?tt:u.shown;u.shown=tt;
@@ -984,7 +1026,7 @@ function render(){
   app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):G.p3?(G.p===G.me?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):G.p3?(G.p===G.me?'我方回合':'對方回合'):aiT?'對手回合':'你的回合'}</span>${G.code?`<span class="tp" style="background:rgba(255,255,255,.18);color:#fff;font-size:11px;margin-right:6px">房號 ${G.code}</span>`:''}<button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
   ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="rl">${G.spec?(V===0?'紅方':'藍方'):'對手'}</div><div class="row er">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
   <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+G.S[V][G.myIdx].e+G.S[V][G.myIdx].n:''}</div><div class="row mr">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||i===G.myIdx)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
-  <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${flashHTML()}${koHTML()}${yjHTML(V)}`;
+  <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${ktHTML()}${flashHTML()}${koHTML()}${yjHTML(V)}`;
   const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';if(!sh&&G.S[1-V]&&G.S[1-V].some(x=>x.yj>0&&x.hp>0)){app.className='yj';app.style.animationDelay='-'+(Date.now()%300)+'ms'}
 }
 applyUi();
@@ -1186,7 +1228,7 @@ function p3Tick(){
     return;
   }
 }
-const AIH=['ban','cha','resc','ramen','tok2','wo2','beer'];
+const AIH=['ban','cha','resc','ramen','tok2','wo2','beer','rap2'];
 function aiPick(u,lv){
   const sd=u.side,E=G.S[1-sd],A=G.S[sd],en=alive(E),al=alive(A),sk=u.sk,rn=()=>_rnd();
   const tn=u.taunt&&u.taunt.hp>0&&u.taunt.air<=0?u.taunt:null;
