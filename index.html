@@ -944,7 +944,7 @@ function perform(u,k,t){
 function flipCoin(){const my=G.gid;G.coin={r:'w'};render();setTimeout(()=>{if(G.gid!==my||!G.coin)return;const h=Math.random()<.5;G.coin={r:h?'h':'t'};G.f=h?0:1;render()},1000)}
 function beginPhase(p){
   G.p=p;G.sel=null;G.mode=null;
-  if(G.p3)G.S[p].forEach(u=>{if(u.fam||u.soul)u.acted=true});
+  if(G.p3)G.S[p].forEach(u=>{if(u.soul)u.acted=true});
   alive(G.S[p]).forEach(u=>{if(u.hold&&!u.acted){u.acted=true;fx(u,'🫱鎖喉中','bf');lg(lab(u)+' 正在鎖喉,無法行動')}if(u.stun>0){u.stun--;u.acted=true;fx(u,'💫無法行動','st');lg(lab(u)+' 無法行動')}if(u.fs>0){u.fs--;u.acted=true;fx(u,'🌸幻想中','bf')}});
   alive(G.S[p]).forEach(u=>{if(u.acted)return;if(u.pit>0&&Math.random()<.4){u.acted=true;fx(u,'💩無法行動','st');lg(lab(u)+' 困在糞坑,無法行動')}else if(u.ctl>0){const al=alive(G.S[p]).filter(x=>x!==u);if(al.length){const v=al[Math.random()*al.length|0];lg(lab(u)+' 被控制,攻擊同伴!');perform(u,-1,v)}u.acted=true}});
   alive(G.S[p]).filter(u=>u.sm&&!u.acted).forEach(u=>{const es=alive(G.S[1-p]).filter(f=>f.air<=0);if(!es.length)return;const t=u.taunt&&u.taunt.hp>0?u.taunt:es[Math.random()*es.length|0];lg(lab(u)+' 協助攻擊');hit(u,t,atkOf(u.own),'pd',false);u.acted=true});
@@ -1008,14 +1008,14 @@ async function aiPhase(){
   if(G.over||!alive(G.S[1]).some(x=>!x.acted))break}
   if(!G.over){await sleep(500);if(G.gid===my)endTurn()}
 }
-function pickMe(i){if(G.over||waitPh()||G.hide)return;if(G.mode&&G.mode.ally){const a=G.S[G.p][i];if(a.hp>0)run(G.mode.k,a);return}const u=G.S[G.p][i];if(u.hp<=0||u.acted)return;if(G.p3&&i!==G.myIdx)return;G.sel=i;G.mode=null;render()}
+function pickMe(i){if(G.over||waitPh()||G.hide)return;if(G.mode&&G.mode.ally){const a=G.S[G.p][i];if(a.hp>0)run(G.mode.k,a);return}const u=G.S[G.p][i];if(u.hp<=0||u.acted)return;if(G.p3&&p3Seat(G.p,i)!==G.seat)return;G.sel=i;G.mode=null;render()}
 function pickAct(k){const u=G.S[G.p][G.sel];if(k>=0&&ES(u,k).id==='soul'){G.mode={k,soul:true};return render()}if(k>=0&&!ES(u,k).t)return run(k,null);if(k>=0&&ES(u,k).t===2){G.mode={k,ally:true};return render()}G.mode={k};render()}
 function pickFoe(j){if(nkAbsPick(j))return;if(!G.mode||G.mode.ally||G.over||waitPh())return;const t=G.S[1-G.p][j],me=G.S[G.p][G.sel];if(t.hp<=0)return;if(t.air>0){lg('空氣狀態,選不到');return render()}if(me.taunt&&me.taunt.hp>0&&t!==me.taunt){lg('被嘲諷!只能攻擊'+me.taunt.n);return render()}run(G.mode.k,t)}
 function skip(){if(waitPh()||G.sel===null)return;{const su=G.S[G.p][G.sel];if(su.taunt&&su.taunt.hp>0&&su.taunt.ch.id==='sin'){lg('被嘲諷!不能跳過,必須先攻擊'+su.taunt.n);return render()}}if(G.on)return sendMv({t:'s',i:G.sel});doSkip(G.sel)}
-function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');if(u.ch.id==='rap'){u.bonus+=50;fx(u,'撅力+50','bf');lg(lab(u)+' 雷普王:撅力 +50(目前 '+u.bonus+')')}if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
+function doSkip(si){const u=G.S[G.p][si];u.acted=true;lg(lab(u)+' 跳過行動');if(u.ch.id==='rap'){u.bonus+=50;fx(u,'撅力+50','bf');lg(lab(u)+' 雷普王:撅力 +50(目前 '+u.bonus+')')}if(!G.p3||(G.p===G.me&&p3Seat(G.p,si)===G.seat)){G.sel=null;G.mode=null}if(alive(G.S[G.p]).every(x=>x.acted))return endTurn();render()}
 function run(k,t){if(G.on)return sendMv({t:'a',i:G.sel,k,j:t?(t.side===G.p?100+G.S[G.p].indexOf(t):G.S[1-G.p].indexOf(t)):-1});doAct(G.sel,k,t)}
 function doAct(si,k,t){
-  const u0=G.S[G.p][si];if(k>=0&&u0.sk[k]&&u0.sk[k].rq==='rap'&&(u0.bonus<200||u0.hp>=u0.mhp))return;if(k>=0&&u0.sk[k]&&u0.sk[k].rq==='dead'&&!nkDead())return;perform(u0,k,t);if(u0.xa>0&&u0.hp>0){u0.xa--;u0.acted=false;lg(lab(u0)+' 額外行動')}if(!G.p3||(G.p===G.me&&si===G.myIdx)){G.sel=null;G.mode=null}check();
+  const u0=G.S[G.p][si];if(k>=0&&u0.sk[k]&&u0.sk[k].rq==='rap'&&(u0.bonus<200||u0.hp>=u0.mhp))return;if(k>=0&&u0.sk[k]&&u0.sk[k].rq==='dead'&&!nkDead())return;perform(u0,k,t);if(u0.xa>0&&u0.hp>0){u0.xa--;u0.acted=false;lg(lab(u0)+' 額外行動')}if(!G.p3||(G.p===G.me&&p3Seat(G.p,si)===G.seat)){G.sel=null;G.mode=null}check();
   if(G.over)return render();
   if(G.cp){render();return}
   if(alive(G.S[G.p]).every(u=>u.acted))return endTurn();
@@ -2248,10 +2248,11 @@ function render(){
         u.sk.map((s0,k)=>{const s=ES(u,k),cost=costOf(u,s),cool=G.R<u.rd[k],lk=u.lk.some(l=>l.i===k)||(s.id==='crash'&&u.nolic),nsg=s.rq==='sg'&&u.sg<200,nrp=s.rq==='rap'&&(u.bonus<200||u.hp>=u.mhp),nd=s.rq==='dead'&&!nkDead(),fl=u.flaw>0&&s.atk,bad=u.sil>0||u.en<cost||cool||lk||nsg||nrp||nd||fl;return `<button ${bad?'disabled':''} style="--ac:${AC[s.a.split('·')[0]]||'#d9a441'}" onclick="pickAct(${k})"><i class="cg">${cost}</i><b>${s.n}</b><small>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${cool?`<span class="rs">第${u.rd[k]}回合可用</span>`:(u.sil>0||lk)?'<span class="rs">被封</span>':nsg?'<span class="rs">能量不足</span>':nrp?'<span class="rs">'+(u.hp>=u.mhp?'滿血不可用':'撅力不足')+'</span>':nd?'<span class="rs">無人倒下</span>':fl?'<span class="rs">破綻中</span>':u.en<cost?'<span class="rs">氣不足</span>':''}</small><small>${s.d}</small></button>`}).join('')+
     `<button class="ghost" onclick="skip()">跳過本回合</button><button class="ghost" onclick="G.sel=null;G.mode=null;render()">取消</button></div>`;
   }
+  if(G.p3&&!G.over&&!G.spec&&!aiT&&!u&&p3FamPend())panel+='<div class="btns"><button class="ghost" onclick="famSkipAll()">⏭ 家人全部跳過</button></div>';
   if(u&&G.mode&&G.mode.soul&&!G.over)panel=nkSoulPanel(u);
   app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):G.p3?(G.p===G.me?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):G.p3?(G.p===G.me?'我方回合':'對方回合'):aiT?'對手回合':'你的回合'}</span>${G.code?`<span class="tp" style="background:rgba(255,255,255,.18);color:#fff;font-size:11px;margin-right:6px">房號 ${G.code}</span>`:''}<button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
   ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="rl">${G.spec?(V===0?'紅方':'藍方'):'對手'}</div><div class="row er${G.S[1-V].length>4?' many':''}">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(G.mode&&G.mode.abs&&u&&f.hp<=0&&!f.sm&&!f.taken?'tgt ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
-  <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+ei(G.S[V][G.myIdx].e)+G.S[V][G.myIdx].n:''}</div><div class="row mr${G.S[V].length>4?' many':''}">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||i===G.myIdx)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
+  <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+ei(G.S[V][G.myIdx].e)+G.S[V][G.myIdx].n+(G.S[V][G.myIdx].ch.id==='nake'?' 與家人':''):''}</div><div class="row mr${G.S[V].length>4?' many':''}">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||p3Seat(V,i)===G.seat)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
   <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${kaHTML()}${kqHTML()}${nkOverlays(V)}${flashHTML()}${koHTML()}${yjHTML(V)}${surBanner()}`;
   const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';if(!sh&&G.S[1-V]&&G.S[1-V].some(x=>x.yj>0&&x.hp>0)){app.className='yj';app.style.animationDelay='-'+(Date.now()%300)+'ms'}
   nkWarp(app);
@@ -2273,6 +2274,23 @@ const FAM=[
 Object.assign(CCOL,{nake:'#c9d6ff',xhei:'#9cc0ff',xbai:'#ffe94d',shasha:'#ff7a1a',nage:'#8a3cff'});
 Object.assign(SKFX,{blanket:['rise','🛏️💤🛏️'],reset:['spin','⚡'],nuke:['burst','☢️'],hole:['spin','🌀'],soul:['burst','👻']});
 const nkFam=u=>!!u&&(!!u.fam||(!!u.ch&&u.ch.id==='nake'));
+/* 3v3:每位玩家只操作自己的英雄;納克的家人(小黑/小白/鯊鯊/納歌)由納克的玩家一起操作 */
+function p3Seat(sd,i){
+  const S=G.S&&G.S[sd],u=S&&S[i];if(!u)return -1;
+  if(i<3)return sd*3+i;
+  if(u.fam){const n=S.findIndex(x=>x.ch&&x.ch.id==='nake');return n>=0&&n<3?sd*3+n:-1}
+  return -1}
+const p3FamPend=()=>!!(G.p3&&G.S&&G.S[G.me]&&G.S[G.me].some((x,n)=>x.fam&&x.hp>0&&!x.acted&&p3Seat(G.me,n)===G.seat));
+function famSkipAll(){
+  if(!G.p3||G.over||G.famIv)return;
+  const my=G.gid;G.famIv=1;
+  const iv=setInterval(()=>{
+    const stop=()=>{clearInterval(iv);if(G.gid===my)G.famIv=0};
+    if(!G.p3||G.gid!==my||G.over||G.p!==G.me){clearInterval(iv);return}
+    if(G.wait||G.cp)return;
+    const i=G.S[G.me].findIndex((x,n)=>x.fam&&x.hp>0&&!x.acted&&p3Seat(G.me,n)===G.seat);
+    if(i<0){stop();return}
+    sendMv({t:'s',i})},300)}
 const nkDead=()=>G.S.flat().some(x=>x.hp<=0&&!x.sm&&!x.taken);
 function nkSpawn(){
   G.S.forEach((s,i)=>{
@@ -2461,7 +2479,7 @@ function nkCut(c,a){
 }
 function nkJsHTML(V){
   const j=G.js;if(!j)return '';const a=Date.now()-j.t;if(a>1500)return '';
-  const mine=G.p3?(j.side===G.me&&j.idx===G.myIdx):(j.side===V);
+  const mine=G.p3?(j.side===G.me&&p3Seat(j.side,j.idx)===G.seat):(j.side===V);
   if(!mine)return '';
   return `<div class="nzc nzjs" style="--d:-${a}ms;--T:1500ms"><div class="nzx nzbk" style="--du:.2s;--s:0s"></div><div class="nzx nzjs-eye" style="--s:0s;--du:1.4s">👁️</div><div class="nzx nzjs-t" style="--s:.1s;--du:1.3s">！！！</div><div class="nzx nzjs-t2" style="--s:.15s;--du:1.3s">納歌的氣場</div></div>`;
 }
@@ -2496,8 +2514,8 @@ const p3U=o=>{try{return Promise.resolve(NET.doc.update(o)).catch(netErr)}catch(
 const p3W=o=>setTimeout(()=>{if(NET.doc&&NET.p3)p3U(o)},0);
 const p3Name=i=>{const s=NET.p3.d.slots[i];return s.k==='h'?(cn(s.nm)||'玩家'):s.k==='a'?'電腦':'空位'};
 const capOf=sd=>{const sl=NET.p3.d.slots;for(let i=sd*3;i<sd*3+3;i++)if(sl[i].k==='h')return i;return -1};
-const p3Done=()=>{const m=G.S&&G.S[G.me]&&G.S[G.me][G.myIdx];return !m||m.hp<=0||m.acted};
-function p3WaitTxt(){const m=G.S[G.me][G.myIdx];if(G.p!==G.me)return '<div>對方行動中…</div>';if(!m||m.hp<=0)return '<div>你的角色已倒下,等待戰鬥結束…</div>';return '<div>你已行動,等待隊友…</div>'}
+const p3Done=()=>{const S=G.S&&G.S[G.me];if(!S)return true;return !S.some((u,i)=>u.hp>0&&!u.acted&&p3Seat(G.me,i)===G.seat)};
+function p3WaitTxt(){const mine=G.S[G.me].filter((u,i)=>p3Seat(G.me,i)===G.seat);if(G.p!==G.me)return '<div>對方行動中…</div>';if(!mine.some(u=>u.hp>0))return '<div>你的角色已倒下,等待戰鬥結束…</div>';return '<div>你已行動,等待隊友…</div>'}
 function p3cHTML(b){const L=G.lobby;return `<h1>3v3 對戰</h1><p style='text-align:center'>${L.err||'6 位玩家各操作 1 位英雄,每隊先 BAN 2 位。<br>人數不夠可由房主加入電腦(可選強度)。'}</p>`+b('建立房間','createP3()')+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間','joinRoom(rc.value)')+b('返回','G={menu:true};render()',1)}
 const rid=()=>Math.floor(_rnd()*1e9).toString(36);
 const newP3=(cid,host,code,gen)=>({cid,host,code,gen:gen||0,hw:{},gone:{},hm:[],hq:{},trs:{},ps:{},n:0,myq:[],bn:[],sel:null,d:null});
@@ -2646,7 +2664,7 @@ function p3Host(d,sl){
   }else if(d.ph==='play'){
     for(let seat=0;seat<6;seat++){if(seat===P.seat||sl[seat].k!=='h')continue;
       const arr=d['q'+seat]||[],st=P.hq[seat]||0;
-      if(arr.length>st){P.hq[seat]=arr.length;for(let q=st;q<arr.length;q++){const m=arr[q];if(m&&m.i===seat%3&&m.s===(seat<3?0:1))p3Push(m)}}}
+      if(arr.length>st){P.hq[seat]=arr.length;for(let q=st;q<arr.length;q++){const m=arr[q];if(m&&m.s===(seat<3?0:1)&&p3Seat(m.s,m.i)===seat)p3Push(m)}}}
   }
 }
 function startP3(d){
@@ -2671,7 +2689,7 @@ function p3Valid(m){
     if(m.k<0&&u.flaw>0)return false;
     if((m.k<0||ES(u,m.k).t)&&(!t||t.hp<=0))return false;
   }
-  if(NET.p3&&NET.p3.ps)delete NET.p3.ps[G.p*3+m.i];
+  if(NET.p3&&NET.p3.ps)delete NET.p3.ps[p3Seat(G.p,m.i)];
   return true;
 }
 function p3Tick(){
@@ -2679,9 +2697,10 @@ function p3Tick(){
   if(G.kq&&Date.now()-G.kq.t<KQ_MS+100)return;
   const ms=NET.moves||[];if(G.applied<ms.length||P.hm.length>ms.length||P.busy)return;
   const sd=G.p,now=Date.now(),my=G.gid;
-  for(let i=0;i<3;i++){
-    const u=G.S[sd][i];if(!u)continue;const seat=sd*3+i,s=P.d.slots[seat];
-    if(!(u.hp>0&&!u.sm&&!u.acted)){delete P.ps[seat];continue}
+  for(let q=0;q<3;q++){
+    const seat=sd*3+q,s=P.d.slots[seat];
+    const i=G.S[sd].findIndex((x,n)=>x&&p3Seat(sd,n)===seat&&x.hp>0&&!x.sm&&!x.acted);
+    if(i<0){delete P.ps[seat];continue}
     if(P.ps[seat]==null)P.ps[seat]=now;
     const ai=s.k==='a',away=s.k==='h'&&(P.gone[s.cid]?now-P.ps[seat]>1500:now-P.ps[seat]>60000);
     if(!ai&&!away)continue;
