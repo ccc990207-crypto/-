@@ -869,8 +869,7 @@ function titlePick(k){ACC.upd(m=>{m.title=k||null});TP.open=false;render()}
 function invEquip(k){ACC.upd(m=>{m.title=m.title===k?null:k});render()}
 function codePage(){
   const me=ACC.me();if(!me)return subHead('代碼')+sysWrap('請先建立帳號');
-  const used=me.codes||[];
-  return subHead('代碼')+sysWrap(`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>輸入兌換碼</b><input id="cdi" maxlength="24" placeholder="請輸入代碼" autocapitalize="characters" style="font-size:16px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;text-transform:uppercase" onkeydown="if(event.key==='Enter')codeGo()"><button onclick="codeGo()">兌換</button>${SYS.msg?`<div style="font-size:13px;text-align:center;color:${SYS.bad?'#ff9a8a':'#8fe39a'}">${SYS.msg}</div>`:''}</div>`+(used.length?`<div style="${CARD}"><b>已兌換</b>${used.map(c=>`<div style="font-size:13px;margin-top:6px">✔ ${c} <small style="opacity:.7">${CODES[c]?CODES[c].d+':'+rwText(CODES[c].r):''}</small></div>`).join('')}</div>`:''));
+  return subHead('代碼')+sysWrap(`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>輸入兌換碼</b><input id="cdi" maxlength="24" placeholder="請輸入代碼" autocapitalize="characters" style="font-size:16px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;text-transform:uppercase" onkeydown="if(event.key==='Enter')codeGo()"><button onclick="codeGo()">兌換</button>${SYS.msg?`<div style="font-size:13px;text-align:center;color:${SYS.bad?'#ff9a8a':'#8fe39a'}">${SYS.msg}</div>`:''}</div>`);
 }
 function codeGo(){
   const el=document.getElementById('cdi'),c=String(el?el.value:'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
