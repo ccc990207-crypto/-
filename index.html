@@ -205,6 +205,26 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 @keyframes kzb{0%{opacity:0}4%{opacity:1}84%{opacity:1}100%{opacity:0}}
 .kzs{position:absolute;left:-35%;width:170%;top:var(--o);height:3px;margin-top:-1.5px;transform:rotate(var(--r));background:linear-gradient(90deg,transparent,#fff 15%,#fff 85%,transparent);box-shadow:0 0 5px 2px #fff,0 0 12px 4px #ff2a1a,0 0 24px 8px #ff6a2a;opacity:0;animation:kzs .45s ease-out both;animation-delay:calc(var(--s) - var(--ka))}
 @keyframes kzs{0%{opacity:0;clip-path:inset(-24px 100% -24px 0)}18%{opacity:1;clip-path:inset(-24px 0 -24px 0)}65%{opacity:1;clip-path:inset(-24px 0 -24px 0)}100%{opacity:0;clip-path:inset(-24px 0 -24px 0)}}
+/* 葛城蓮:撅合斬(奮起)全螢幕黑屏 + 武士刀 */
+.ka{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;--T:2.4s}
+.kt-h,.kt-gp,.kt-sl,.kt-kt,.kt-tx,.kt-fl{animation-duration:var(--T);animation-fill-mode:both;animation-delay:var(--d);animation-timing-function:linear}
+.kt-ln{position:absolute;left:50%;top:46%;width:0;height:0;transform:rotate(24deg)}
+.kt-h{position:absolute;left:-200vmax;width:400vmax;height:300vmax;background:#000}
+.kt-h1{top:-300vmax;animation-name:kth1}.kt-h2{top:0;animation-name:kth2}
+@keyframes kth1{0%{opacity:0;transform:none}8%{opacity:1}27%{opacity:1;transform:none}48%{opacity:1;transform:translateY(-110px)}100%{opacity:0;transform:translateY(-260px)}}
+@keyframes kth2{0%{opacity:0;transform:none}8%{opacity:1}27%{opacity:1;transform:none}48%{opacity:1;transform:translateY(110px)}100%{opacity:0;transform:translateY(260px)}}
+.kt-gp{position:absolute;left:-200vmax;width:400vmax;top:-60px;height:120px;background:linear-gradient(180deg,transparent,#ff3b1a 30%,#ffd27a 50%,#ff3b1a 70%,transparent);opacity:0;animation-name:ktgp}
+@keyframes ktgp{0%,26%{opacity:0;transform:scaleY(.05)}30%{opacity:1;transform:scaleY(.5)}48%{opacity:.9;transform:scaleY(1.5)}100%{opacity:0;transform:scaleY(2.2)}}
+.kt-sl{position:absolute;left:-100vmax;width:200vmax;top:-3px;height:6px;background:linear-gradient(90deg,transparent 0,#ff5a1f 15%,#fff 70%,#fff 100%);box-shadow:0 0 14px 4px #ff3b1a,0 0 40px 12px #ff7a1a;animation-name:ktsl}
+@keyframes ktsl{0%,14%{clip-path:inset(-60px 100% -60px 0);opacity:1;animation-timing-function:cubic-bezier(.35,0,.7,1)}27%{clip-path:inset(-60px 0 -60px 0);opacity:1}50%{opacity:1;clip-path:inset(-60px 0 -60px 0)}70%,100%{opacity:0;clip-path:inset(-60px 0 -60px 0)}}
+.kt-kt{position:absolute;left:-100vmax;margin-left:-410px;top:-20px;width:410px;height:40px;opacity:0;animation-name:ktkt;filter:drop-shadow(0 0 7px #ff3b1a) drop-shadow(0 0 18px #ff7a1a)}
+@keyframes ktkt{0%,13.9%{opacity:0;transform:translateX(0)}14%{opacity:1;transform:translateX(0);animation-timing-function:cubic-bezier(.35,0,.7,1)}27%{opacity:1;transform:translateX(200vmax)}27.1%,100%{opacity:0;transform:translateX(200vmax)}}
+.kt-em{position:absolute;top:0;left:calc(var(--px)*1vmin);width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 3px #ff4a1a;opacity:0;animation:ktem 1.3s ease-out both;animation-delay:calc(var(--d) + .5s + var(--k)*.025s)}
+@keyframes ktem{0%{opacity:0;transform:translate(0,0) scale(1.2)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
+.kt-fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,150,60,.85),rgba(255,40,20,.45) 45%,transparent 75%);opacity:0;animation-name:ktfl}
+@keyframes ktfl{0%,26%{opacity:0}30%{opacity:.9}50%,100%{opacity:0}}
+.kt-tx{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:56px;font-weight:900;letter-spacing:14px;color:#fff;-webkit-text-stroke:1px #000;text-shadow:0 0 12px #ff3b1a,0 0 28px #ff7a1a,0 4px 0 #000;opacity:0;animation-name:kttx}
+@keyframes kttx{0%,24%{opacity:0;transform:scale(2.2)}31%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.1)}}
 .log{max-height:21vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.log.lo{max-height:46vh}
 .lh{display:flex;justify-content:space-between;font-size:11px;opacity:.85;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(255,255,255,.12);position:sticky;top:-6px;background:#1a3a33}
 #ov.pg{justify-content:flex-start;-webkit-overflow-scrolling:touch}
@@ -237,7 +257,7 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 .ari.tor .bf{background:#fff;opacity:0;animation:torbf 2.9s forwards;animation-delay:var(--d)}
 @keyframes torbf{0%,57%{opacity:0}58%{opacity:1}62%{opacity:.8}74%{opacity:.2}86%{opacity:0}100%{opacity:0}}
 html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.ult,.cin,.ari,.sf,.ko,.kt,.yjc{contain:layout paint style}
+.ult,.cin,.ari,.sf,.ko,.kt,.ka,.yjc{contain:layout paint style}
 .ari .sh,.ari img,.tor .ray,.tor .cam,.tor .cams,.ari .bf,.ari .crk,.ari .blt{will-change:transform,opacity}
 /* ===== 納克一家 v3.2 ===== */
 .row.many{gap:3px;padding:6px 4px}
@@ -789,7 +809,7 @@ function hit(a,t,base,k,sk,o){
   if(a.ch.id==='aoy'&&a.dt&&a.dt.hp>0&&!o.nf&&t.hp>0&&a.hp>0)hit(a,t,60,'pd',true,{nf:1});
   return d;
 }
-function check(){check0();if(G.over&&!G.overAt){G.overAt=Date.now()+ktLeft();G.sel=null;G.mode=null;accRecord();finishFx()}}
+function check(){check0();if(G.over&&!G.overAt){G.overAt=Date.now()+kqLeft();G.sel=null;G.mode=null;accRecord();finishFx()}}
 function check0(){
   G.S.flat().forEach(u=>{if(u.hold&&u.hold.t.hp<=0){u.hold=null;u.inv=0;u.air=0;lg(lab(u)+' 鎖喉結束')}});
   nkAutoReset();
@@ -910,10 +930,11 @@ function perform(u,k,t){
   if(k<0){lg(lab(u)+' 普攻');hit(u,t,atkOf(u),'pd',false);if(u.ch.id==='rap'&&u.bonus>0){u.bonus=0;fx(u,'撅力歸0','st')}
     if(u.ch.id==='imp'&&Math.random()<.1&&!alive(al).some(x=>x.sm&&x.own===u)){G.S[u.side]=G.S[u.side].filter(x=>!(x.sm&&x.own===u));const m=mk(u.side,{id:'sm',n:'猴子',e:'🐵',hp:50,atk:0,pd:20,md:20,sk:[]});m.sm=true;m.own=u;m.acted=true;G.S[u.side].push(m);fx(m,'🐵召喚!','bf');lg(lab(u)+' 召喚了猴子!')}}
   else{
-    const s=ES(u,k),id=s.id;u.en-=costOf(u,s);u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);CURA=s.a.split('·')[0];CURS=id;if(s.o)G.cut={t:Date.now(),text:s.n.replace('(池沼)',''),who:lab(u),c:KM[CURA]||'buff',e:(SKFX[id]||[])[1],ce:u.e,id:u.ch.id,sid:id,md:(id==='soul'&&t&&t.hp<=0)?'abs':'rev'};{const dn=(id==='arisu1'||id==='toriz1')?3000:NKC[id];if(dn){const my=G.gid;setTimeout(()=>{if(G&&G.gid===my)render()},dn+60)}}if(s.o)G.shake={t:Date.now(),big:true};
-    let kt0=null;if(id==='battou'&&bst(G.R)){const tg=alive(en).slice();kt0=G.kt={t:Date.now(),tg,pre:new Map(tg.map(f=>[f,f.hp])),n0:G.fx.length};ktTimers(kt0)}
+    const s=ES(u,k),id=s.id;u.en-=costOf(u,s);u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);CURA=s.a.split('·')[0];CURS=id;if(s.o&&id!=='uncle')G.cut={t:Date.now(),text:s.n.replace('(池沼)',''),who:lab(u),c:KM[CURA]||'buff',e:(SKFX[id]||[])[1],ce:u.e,id:u.ch.id,sid:id,md:(id==='soul'&&t&&t.hp<=0)?'abs':'rev'};{const dn=(id==='arisu1'||id==='toriz1')?3000:NKC[id];if(dn){const my=G.gid;setTimeout(()=>{if(G&&G.gid===my)render()},dn+60)}}if(s.o&&id!=='uncle')G.shake={t:Date.now(),big:true};
+    if(id==='battou'&&bst(G.R)){G.ka={t:Date.now()};G.shake={t:Date.now(),big:true}}
+    let kq0=null;if(id==='uncle'&&t){const tg=[t];kq0=G.kq={t:Date.now(),tg,pre:new Map(tg.map(f=>[f,f.hp])),n0:G.fx.length};kqTimers(kq0)}
     fxExec(id,u,t,al,en,k);
-    if(kt0)G.fx.slice(kt0.n0).forEach(x=>{x.t+=KT_HIT});
+    if(kq0)G.fx.slice(kq0.n0).forEach(x=>{x.t+=KQ_HIT});
   }
   if(k>=0&&!G.hv){const sa=ES(u,k).a,at=sa.split('·').find(x=>/喜|缸|套/.test(x))||sa.split('·')[0],gr=(ES(u,k).t===2&&t)?[t]:/喜|缸|套/.test(sa)?alive(al):(t&&ES(u,k).t?[t]:alive(en));gr.forEach(x=>{const sp=CURS&&SKFX[CURS];sp?vfx(x,KM[at]||'buff',sp[0],sp[1],CCOL[u.ch.id]):vfx(x,KM[at]||'buff',undefined,undefined,CCOL[u.ch.id])})}
   CURA=null;CURS=null;
@@ -971,7 +992,7 @@ async function aiPhase(){
   for(let pass=0;pass<3;pass++){for(const u of alive(G.S[1])){
     if(G.over)break;if(u.acted)continue;await sleep(950);
     while((G.pm||G.cp)&&G.gid===my)await sleep(300);
-    while(G.kt&&Date.now()-G.kt.t<KT_MS+100&&G.gid===my)await sleep(200);
+    while(G.kq&&Date.now()-G.kq.t<KQ_MS+100&&G.gid===my)await sleep(200);
     if(G.gid!==my)return;
     const en=alive(G.S[0]),al=alive(G.S[1]),sk=u.sk;
         const ok=k=>canUse(u,k)&&!(['ban','cha','resc','ramen','tok2','wo2','beer','rap2'].includes(sk[k].id)&&!al.some(a=>a.hp<a.mhp*.85))&&!(['cos','tau'].includes(sk[k].id)&&en.every(f=>f.en===0));
@@ -1922,6 +1943,7 @@ window.addEventListener('beforeunload',()=>{try{callEnd(true)}catch(e){}});
 setInterval(()=>{try{ntfTick()}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v3.2',d:'2026/12/14',t:'池沼演出調整',items:[['叔叔我啊………(池沼)','葛城蓮的池沼改用黑屏獨白演出:全螢幕黑屏,先說「叔叔我啊……」,再說「『最喜歡武士刀了』」;說完畫面轉白,被指定的敵方角色卡片變黑,被連砍數刀,砍完才顯示傷害與血量變化。演出期間無法操作。'],['撅合斬','奮起狀態的撅合斬還原為原本的演出:黑屏從上下合攏,武士刀橫斬全螢幕。']]},
 {v:'v3.1',d:'2026/12/14',t:'撅合斬演出改版',items:[['撅合斬','奮起狀態的拔刀撅:全螢幕黑屏,先說「叔叔我啊……」,再說「『最喜歡武士刀了』」;說完後畫面轉白,敵方角色卡片變成黑色,被連砍數刀,砍完才顯示傷害與血量變化。演出期間無法操作。'],['修正','修正先前演出的樣式名稱和 K.O. 字樣重複的問題。']]},
 {v:'v3.0',d:'2026/12/14',t:'通話擴音與穩定性',items:[['背景講話','切到後台時麥克風會繼續送聲音;如果手機或瀏覽器把麥克風中斷了,程式會自動重新取得麥克風並接回通話,回到遊戲時也會再檢查一次。'],['隱藏通話列','通話中按通話列的「一」可以把它縮成一條細扁條(只顯示時間),可以用手指拖到不擋路的位置,點一下就展開;隱藏時通話照常進行。切到別的 App 或分頁時通話會繼續,通知列也會出現「掛斷 / 麥克風」控制(瀏覽器支援時)。'],['擴音','通話中左上角多了 🔊 按鈕,可以開關擴音;預設開啟。如果有接耳機或藍牙,聲音會維持在耳機,要強制擴音再按一次 🔊。部分瀏覽器(例如 iPhone 的 Safari)不允許網頁切換音訊輸出,這時請用手機音量鍵調整。'],['打牌不中斷','通話中進入對戰、3v3、切換畫面都不會斷線;通話期間螢幕會保持亮著(瀏覽器支援時),避免鎖屏後斷線;網路短暫中斷會自動重連,不會直接掛斷。'],['群主','發起通話的人仍然是群主,可以邀請最多 6 人、踢人;打牌時也能隨時點 👥 管理。']]},
 {v:'v2.9',d:'2026/12/14',t:'好友語音通話',items:[['語音通話','「系統 → 好友」的好友列表和聊天室都有 📞 按鈕,點了就會呼叫對方,對方在線上會收到來電通知,可以接聽或拒絕。通話中左上角會顯示通話時間,可以靜音或結束,打牌時也能繼續通話。'],['群組通話','發起通話的人就是群主。通話中點 👥 可以看成員、邀請更多好友(最多 6 人)、把人踢出通話;群主結束時全部人都會結束,成員可以自己離開。'],['注意','雙方都要在線上並允許麥克風權限;通話使用 PeerJS 點對點連線,人越多越吃網路,少數網路環境可能連不上。']]},
@@ -2090,7 +2112,7 @@ function endBySur(l){
   const side=hs();
   G.over=G.spec?(l===0?'紅方獲勝!':'藍方獲勝!'):(l===side?'敗北…':'勝利!');
   G.pm=null;lg((l?'🔴':'🔵')+'方投降');
-  if(!G.overAt){G.overAt=Date.now()+ktLeft();G.sel=null;G.mode=null;accRecord();finishFx()}
+  if(!G.overAt){G.overAt=Date.now()+kqLeft();G.sel=null;G.mode=null;accRecord();finishFx()}
   render();
 }
 async function doSurrender(){
@@ -2162,16 +2184,18 @@ const HP='<path d="M30 14H60Q72 14 72 26"/><path d="M32 26H64Q76 26 76 38"/><pat
 const HAND=f=>`<svg class="ch ${f?'ch2':'ch1'}" viewBox="0 0 90 70"><g ${f?'transform="translate(90,0) scale(-1,1)"':''}><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#5b3318" stroke-width="15">${HP}</g><g stroke="#f4cfa4" stroke-width="10.5">${HP}</g></g><rect x="4" y="10" width="30" height="50" rx="10" fill="#f4cfa4" stroke="#5b3318" stroke-width="3"/></g></svg>`;
 const HANDS=HAND(0)+HAND(1)+'<i class="nk"></i>';
 const ROPE='<svg class="rp" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="none" stroke="#3a2210" stroke-width="12"/><circle cx="40" cy="40" r="28" fill="none" stroke="#b98a4e" stroke-width="9"/><circle cx="40" cy="40" r="28" fill="none" stroke="#5b3a18" stroke-width="9" stroke-dasharray="3 6"/><path d="M62 58Q76 70 70 78M58 62Q66 78 60 80" fill="none" stroke="#b98a4e" stroke-width="5" stroke-linecap="round"/></svg>';
-const ktLeft=()=>G.kt&&G.kt.t&&Date.now()-G.kt.t<KT_MS?KT_MS-(Date.now()-G.kt.t)+100:0;
-const KT_W=4500,KT_HIT=5300,KT_MS=7000;
-const ktChars=(t,b,st)=>Array.from(t).map((c,i)=>`<i class="kx-c" style="--b:${b}ms;--s:${st}ms;--i:${i}">${c}</i>`).join('');
-const ktHTML=()=>{const c=G.kt;if(!c)return '';const a=Date.now()-c.t;if(a>KT_MS)return '';
-  return `<div class="kx" style="--ka:${a}ms"><div class="kx-bk"></div><div class="kx-l kx-l1">${ktChars('叔叔我啊……',500,240)}</div><div class="kx-l kx-l2">${ktChars('『最喜歡武士刀了』',3000,120)}</div><div class="kx-wh"></div></div>`};
-const kzHTML=u=>{const c=G.kt;if(!c||!c.tg||!c.tg.includes(u))return '';const a=Date.now()-c.t;if(a>KT_MS)return '';
+const kqLeft=()=>G.kq&&G.kq.t&&Date.now()-G.kq.t<KQ_MS?KQ_MS-(Date.now()-G.kq.t)+100:0;
+const KQ_W=4500,KQ_HIT=5300,KQ_MS=7000;
+const KATANA='<svg class="kt-kt" viewBox="0 0 410 40"><defs><linearGradient id="ktg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d4e0"/><stop offset="1" stop-color="#7d8da1"/></linearGradient></defs><path d="M96 12L378 12Q394 10 406 3Q398 22 380 26L96 27Z" fill="url(#ktg)"/><path d="M100 22L378 22" stroke="#fff" stroke-width="1.5" opacity=".85" stroke-dasharray="6 3"/><ellipse cx="88" cy="19.5" rx="6" ry="15" fill="#2b2118" stroke="#d9a441" stroke-width="2"/><rect x="6" y="13" width="78" height="13" rx="3" fill="#1e1a2b"/><path d="M14 13L26 26M28 13L40 26M42 13L54 26M56 13L68 26M70 13L82 26M26 13L14 26M40 13L28 26M54 13L42 26M68 13L56 26M82 13L70 26" stroke="#c33" stroke-width="1.6" fill="none"/><rect x="0" y="11" width="9" height="17" rx="3" fill="#d9a441"/></svg>';
+const kaHTML=()=>{const c=G.ka;if(!c)return '';const a=Date.now()-c.t;if(a>2600)return '';let em='';for(let k=0;k<16;k++){const px=-32+k*4.2,ang=(k*137)%360*Math.PI/180,r=40+(k*53)%90;em+=`<i class="kt-em" style="--px:${px.toFixed(1)};--k:${k};--x:${Math.round(Math.cos(ang)*r)}px;--y:${Math.round(Math.sin(ang)*r-30)}px"></i>`}return `<div class="ka" style="--d:-${a}ms"><div class="kt-fl"></div><div class="kt-ln"><div class="kt-gp"></div><div class="kt-h kt-h1"></div><div class="kt-h kt-h2"></div><div class="kt-sl"></div>${KATANA}${em}</div><div class="kt-tx">撅合斬</div></div>`};
+const kqChars=(t,b,st)=>Array.from(t).map((c,i)=>`<i class="kx-c" style="--b:${b}ms;--s:${st}ms;--i:${i}">${c}</i>`).join('');
+const kqHTML=()=>{const c=G.kq;if(!c)return '';const a=Date.now()-c.t;if(a>KQ_MS)return '';
+  return `<div class="kx" style="--ka:${a}ms"><div class="kx-bk"></div><div class="kx-l kx-l1">${kqChars('叔叔我啊……',500,240)}</div><div class="kx-l kx-l2">${kqChars('『最喜歡武士刀了』',3000,120)}</div><div class="kx-wh"></div></div>`};
+const kqzHTML=u=>{const c=G.kq;if(!c||!c.tg||!c.tg.includes(u))return '';const a=Date.now()-c.t;if(a>KQ_MS)return '';
   const ang=[-24,18,-8,32,-38,6],off=[30,62,46,24,70,50],k=c.tg.indexOf(u);let h='';
-  for(let i=0;i<6;i++){const j=(i+k)%6;h+=`<u class="kzs" style="--r:${ang[j]}deg;--o:${off[(j+i)%6]}%;--s:${KT_HIT+i*150}ms"></u>`}
+  for(let i=0;i<6;i++){const j=(i+k)%6;h+=`<u class="kzs" style="--r:${ang[j]}deg;--o:${off[(j+i)%6]}%;--s:${KQ_HIT+i*150}ms"></u>`}
   return `<div class="kz" style="--ka:${a}ms"><div class="kzb"></div>${h}</div>`};
-function ktTimers(c){const my=G.gid,r=()=>{if(G&&G.gid===my)render()};setTimeout(()=>{if(G&&G.kt===c)G.shake={t:Date.now(),big:true};r()},KT_HIT);[KT_HIT+400,KT_HIT+900,KT_MS+80].forEach(ms=>setTimeout(r,ms))}
+function kqTimers(c){const my=G.gid,r=()=>{if(G&&G.gid===my)render()};setTimeout(()=>{if(G&&G.kq===c)G.shake={t:Date.now(),big:true};r()},KQ_HIT);[KQ_HIT+400,KQ_HIT+900,KQ_MS+80].forEach(ms=>setTimeout(r,ms))}
 const vxs=u=>G.fx.filter(f=>f.u===u&&f.cls==='vx').map(f=>{
   const ag=Date.now()-f.t,tpl=f.tpl||(f.kind==='slash'?'slash':'burst'),em=f.em||EM[f.kind]||'',c=f.c||UC[f.kind]||'#fff',es=EMS(em);
   const ex=(/heal|buff|guard|ward/.test(f.kind)?'<u class="bm"></u>':'')+((f.kind==='pierce'||tpl==='fly')&&tpl!=='choke'?'<u class="stk"></u><u class="stk s2"></u>':'')+(f.kind==='curse'?'<u class="vg"></u>':'');
@@ -2181,11 +2205,11 @@ const vxs=u=>G.fx.filter(f=>f.u===u&&f.cls==='vx').map(f=>{
   return `<div class="vx sp sp-${tpl} v-${f.kind==='slash'?'x':f.kind}" style="--ag:${ag}ms;--dl:${f.dl||0}s;--im:${IM[tpl]||.3}s;--c:${c}">${gh}${ex}${b}<i class="rg"></i>${pts}<em class="cx">${tpl==='choke'?'掐!!':tpl==='strang'?'悶絕!!':(CW[f.kind]||'')}</em></div>`}).join('');
 const fl=u=>G.fx.filter(f=>f.u===u&&f.text).map((f,i)=>`<div class="fl ${f.cls}" style="top:${14+i*15}px;animation-delay:${-(Date.now()-f.t)}ms">${f.text}</div>`).join('');
 function card(u,cls,fn){
-  const fxs=G.fx.filter(x=>x.u===u),age=fxs.length?Math.min(...fxs.map(x=>Date.now()-x.t)):0,kp=(G.kt&&G.kt.pre&&G.kt.pre.has(u)&&Date.now()-G.kt.t<KT_HIT)?G.kt.pre.get(u):null,tt=100*(kp!=null?kp:u.hp)/u.mhp,ff=kp!=null?tt:(u.shown===undefined?tt:u.shown);if(kp==null)u.shown=tt;
+  const fxs=G.fx.filter(x=>x.u===u),age=fxs.length?Math.min(...fxs.map(x=>Date.now()-x.t)):0,kp=(G.kq&&G.kq.pre&&G.kq.pre.has(u)&&Date.now()-G.kq.t<KQ_HIT)?G.kq.pre.get(u):null,tt=100*(kp!=null?kp:u.hp)/u.mhp,ff=kp!=null?tt:(u.shown===undefined?tt:u.shown);if(kp==null)u.shown=tt;
   cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'')+(u.big>0?' big':'')+nkCls(u);
   const tg=(u.sg?'❄'+u.sg:'')+(u.inv>0?'🛡無敵':'')+(u.gen>0?'🧠':'')+(u.dr.length?'🛡↓':'')+(u.miss>0?'🌑':'')+(u.msm>0?'Ⓜ':'')+(u.nm>0?'🩸':'')+(u.dfm>0?'🔻':'')+(u.thumb>0?'👍':'')+(u.pit>0?'💩':'')+(u.ctl>0?'⛓':'')+(u.flaw>0?'🌀':'')+(u.aura?'👑':'')+(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×5':'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.some(b=>b.v>0)?'⬆':'')+(u.tb.some(b=>b.v<0)?'↘':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.big>0?'🐏':'')+(u.yj>0?'🍎👑':'')+(u.crush?'🥜💥':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'');
   const gm='<span class="ge">'+'●'.repeat(u.en)+'</span><span class="gd">'+'○'.repeat(5-u.en)+'</span>';
-  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:${-age}ms" onclick="${fn}">${fl(u)}${vxs(u)}${kzHTML(u)}${nkBlk(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(u.e,1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${fN(kp!=null?kp:u.hp)}<small>/${fN(u.mhp)}</small>${u.sh?`<span class="shd">🛡${fN(u.sh)}</span>`:''}</div><div class="st"><span>撅${fN(atkOf(u))}</span><span>缸${fN(defOf(u,'pd'))}</span><span>套${fN(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
+  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:${-age}ms" onclick="${fn}">${fl(u)}${vxs(u)}${kqzHTML(u)}${nkBlk(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(u.e,1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${fN(kp!=null?kp:u.hp)}<small>/${fN(u.mhp)}</small>${u.sh?`<span class="shd">🛡${fN(u.sh)}</span>`:''}</div><div class="st"><span>撅${fN(atkOf(u))}</span><span>缸${fN(defOf(u,'pd'))}</span><span>套${fN(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
 }
 function render(){
   if(G.ff)return;
@@ -2228,7 +2252,7 @@ function render(){
   app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):G.p3?(G.p===G.me?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):G.p3?(G.p===G.me?'我方回合':'對方回合'):aiT?'對手回合':'你的回合'}</span>${G.code?`<span class="tp" style="background:rgba(255,255,255,.18);color:#fff;font-size:11px;margin-right:6px">房號 ${G.code}</span>`:''}<button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
   ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="rl">${G.spec?(V===0?'紅方':'藍方'):'對手'}</div><div class="row er${G.S[1-V].length>4?' many':''}">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(G.mode&&G.mode.abs&&u&&f.hp<=0&&!f.sm&&!f.taken?'tgt ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
   <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+ei(G.S[V][G.myIdx].e)+G.S[V][G.myIdx].n:''}</div><div class="row mr${G.S[V].length>4?' many':''}">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||i===G.myIdx)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
-  <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${ktHTML()}${nkOverlays(V)}${flashHTML()}${koHTML()}${yjHTML(V)}${surBanner()}`;
+  <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${kaHTML()}${kqHTML()}${nkOverlays(V)}${flashHTML()}${koHTML()}${yjHTML(V)}${surBanner()}`;
   const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';if(!sh&&G.S[1-V]&&G.S[1-V].some(x=>x.yj>0&&x.hp>0)){app.className='yj';app.style.animationDelay='-'+(Date.now()%300)+'ms'}
   nkWarp(app);
 }
@@ -2652,7 +2676,7 @@ function p3Valid(m){
 }
 function p3Tick(){
   const P=NET.p3;if(!P||!P.host||!G.p3||!G.started||G.over||!P.d||P.d.ph!=='play')return;
-  if(G.kt&&Date.now()-G.kt.t<KT_MS+100)return;
+  if(G.kq&&Date.now()-G.kq.t<KQ_MS+100)return;
   const ms=NET.moves||[];if(G.applied<ms.length||P.hm.length>ms.length||P.busy)return;
   const sd=G.p,now=Date.now(),my=G.gid;
   for(let i=0;i<3;i++){
