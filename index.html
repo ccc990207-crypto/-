@@ -342,6 +342,8 @@ fm:[
 {id:'toriz',n:'〔雪生會〕尾鳥錠',e:'📸',tr:'作者',ro:'功',pt:5,sec:1,hp:10000,atk:100,pd:0,md:0,ps:'【雪生會】每一下技能跟普攻都會造成 100%×10 的傷害。',sk:[
 {id:'toriz1',n:'拍照100,一發10000(池沼)',a:'戳',c:1,nx:1,o:1,t:0,d:'對敵方全體造成10000的傷害'}]}
 ];
+const IMGE={'📸':'data:image/jpeg;base64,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'};
+const ei=(e,k)=>IMGE[e]?`<img src="${IMGE[e]}" alt="" style="width:${k||1.15}em;height:${k||1.15}em;border-radius:50%;object-fit:cover;vertical-align:middle;display:inline-block">`:e;
 const PS_PANDA=CH.find(c=>c.id==='panda').ps;
 const mk=(s,c,f)=>{const F=c.fm?c.fm[f||0]:c,A=c.fm?c.fm[1-(f||0)]:null,h=c.id==='x'?1350:F.hp;
   const o={side:s,ch:c,n:F.n,e:F.e,ro:F.ro||c.ro,hp:h,mhp:h,atk:F.atk,pd:F.pd,md:F.md,sk:F.sk,en:2,adj:{pd:0,md:0},deb:[],bonus:0,stun:0,sil:0,dot:[],amp:1,sh:c.id==='park'?50:0,lk:[],air:0,fs:0,xa:0,mk:null,hc:0,shl:0,rf:0,nolic:false,cam:null,gain:0,pend:false,stk:0,tb:[],taunt:null,sm:false,own:null,acted:false,used:false,rd:F.sk.map(x=>x.o||1),
@@ -356,10 +358,19 @@ function exitNet(){try{NET.unsub&&NET.unsub()}catch(e){}if(NET.p3){if(NET.p3.iv)
 const TIER=[{n:'猴子',pt:1,sk:2},{n:'銀夢民',pt:2,sk:3},{n:'銀夢明星',pt:3,sk:4},{n:'銀夢王',pt:4,sk:5},{n:'銀夢帝',pt:5,sk:6}];
 function start(ai){unseed();G={menu:false,gid:++gid,pm:null,ai,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:0,pk:[],cover:false,tm:[]}};render()}
 const lobErr=m=>{G={menu:true,lobby:{st:'choose',err:m}};render()};
-function netErr(e){if(G.on&&G.over&&!G.spec)G.rmGone=true;const m='連線錯誤:'+(e.code||e.message);if(G.log){lg('⚠'+m);G.wait=false;render()}else lobErr(m)}
+function netErr(e){if(G.on&&G.over&&!G.spec)G.rmGone=true;const m='連線錯誤:'+(e.code||e.message);if(G.log){lg('⚠'+m);G.wait=false;render()}else if(G.lobby&&G.lobby.st==='gwait'&&e&&e.code==='host-left'){exitNet();lobErr('房主已離開房間')}else lobErr(m)}
+function r1HTML(){
+  const L=G.lobby,host=L.st==='wait',d=L.d||{},hn=d.hn||(host?{nm:cn(ACC.name())||'房主',av:myAv()}:{nm:'房主'}),gn=d.gn||null;
+  const seat=(s,lab,col,me)=>`<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;color:${col}">${lab}</div><div style="background:rgba(0,0,0,.25);border:2px solid ${me?'var(--gold)':'rgba(255,255,255,.08)'};border-radius:12px;padding:14px 6px;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:14px;min-height:124px;justify-content:center">${avBox(s&&s.av,56)}${s?`<b style="overflow-wrap:anywhere;text-align:center">${eh(cn(s.nm)||'玩家')}${me?'(你)':''}</b>`:'<small style="opacity:.6">空位 · 等待對手…</small>'}</div></div>`;
+  const tip=host?`把房號 <b style="color:#ffd24d;font-size:18px">${L.code}</b> 告訴對手,讓他輸入加入。<br>也可以從右邊邀請好友。<br><small>對手入座後,由房主按「開始遊戲」。</small>`:`你已加入房間 <b style="color:#ffd24d;font-size:18px">${L.code}</b>。<br><small>等房主按下「開始遊戲」。</small>`;
+  return roomBadge(L.code)+`<h1 style="margin-top:34px">連線對戰</h1><p style="text-align:center">${tip}</p><div style="display:flex;gap:10px;width:100%;max-width:440px">${seat(hn,'🔵 藍方(房主)','#8ec9ff',host)}${seat(gn,'🔴 紅方','#ff9a8a',!host)}</div>`
+   +(host?`<button ${gn?'':'disabled'} onclick="r1Start()">開始遊戲${gn?'':'(等待對手)'}</button>`:`<p style="text-align:center">等待房主開始…</p>`)
+   +`<button class="g" onclick="lobLeave()">離開房間</button>`+(host?invSide(L.code,'1v1'):'')}
+function r1Start(){const L=G.lobby;if(!L||L.st!=='wait'||!NET.doc||!NET.host)return;const d=L.d;if(!d||!d.gn||d.joined)return;NET.doc.update({joined:true}).catch(netErr)}
+function lobLeave(){try{if(NET.doc&&!NET.host&&G.lobby&&G.lobby.st==='gwait'&&NET.canW!==false)NET.doc.update({gn:null}).catch(()=>{})}catch(e){}G={menu:true};render()}
 function lobbyHTML(){
   const L=G.lobby,b=(t,f,g)=>`<button ${g?'class=g ':''}style='width:220px' onclick='${f}'>${t}</button>`;
-  if(L.st==='wait')return roomBadge(L.code)+`<h1>房間</h1><p style='text-align:center'>把房號 <b style="color:#ffd24d;font-size:20px">${L.code}</b> 告訴對手,讓他輸入加入。<br>也可以從右邊邀請好友。<br>等待對手加入…</p>`+b('取消',`G={menu:true};render()`,1)+invSide(L.code,'1v1');
+  if(L.st==='wait'||L.st==='gwait')return r1HTML();
   if(L.st==='p3c')return p3cHTML(b);
   if(L.st==='busy')return `<h1>連線中…</h1>`;
   return `<h1>連線對戰</h1><p style='text-align:center'>${L.err||'建立房間給對手房號,或輸入房號加入、觀戰。'}</p>`+b('建立房間',`createRoom()`)+`<input id='rc' inputmode='numeric' maxlength='4' placeholder='輸入 4 位房號' style='font-size:18px;padding:10px;width:220px;text-align:center;border-radius:10px;border:0'>`+b('加入房間',`joinRoom(rc.value)`)+b('觀戰房間',`watchRoom(rc.value)`,1)+b('返回',`G={menu:true};render()`,1);
@@ -413,12 +424,13 @@ async function createRoom(){
   G={menu:true,lobby:{st:'busy'}};render();
   if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
   if(NET.canW===false)return lobErr('你沒有寫入權限,無法建立房間');
+  await avWarm();
   try{
     let code,doc;
     for(let i=0;i<6;i++){code=String(1000+(_rnd()*9000|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
-    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now()});
+    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),hn:{nm:cn(ACC.name())||'房主',av:myAv()},gn:null});
     NET.doc=doc;NET.host=true;NET.unsub=doc.onSnapshot(onDoc,netErr);
-    G={menu:true,lobby:{st:'wait',code}};render();
+    G={menu:true,lobby:{st:'wait',code,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv()},gn:null}}};render();
   }catch(e){lobErr('建立失敗:'+(e.code||e.message))}
 }
 async function watchRoom(c){
@@ -440,11 +452,17 @@ async function joinRoom(c){
   G={menu:true,lobby:{st:'busy'}};render();
   if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
   if(NET.canW===false)return lobErr('你沒有寫入權限,無法加入房間');
+  await avWarm();
   try{
-    const doc=NET.db.doc('games/'+c),s=await doc.get();
-    if(!s.exists)return lobErr('找不到房間 '+c);
-    const d=s.data();if(d.mode==='p3')return joinP3(doc,d,c);if(d.joined)return lobErr('這個房間已經有人加入了');
-    await doc.update({joined:true});NET.doc=doc;NET.host=false;NET.unsub=doc.onSnapshot(onDoc,netErr);startOn(1,c,d.seed);
+    const doc=NET.db.doc('games/'+c),s=await doc.get(),cl=()=>{try{doc.close&&doc.close()}catch(e){}};
+    if(!s.exists){cl();return lobErr('找不到房間 '+c)}
+    const d=s.data();if(d.mode==='p3')return joinP3(doc,d,c);
+    if(d.joined){cl();return lobErr('這個房間已經開始遊戲了')}
+    if(d.gn){cl();return lobErr('這個房間已經有人加入了')}
+    const cid=rid(),gn={cid,nm:cn(ACC.name())||'玩家',av:myAv()};
+    await doc.update({gn});
+    NET.doc=doc;NET.host=false;NET.gcid=cid;NET.gseen=false;NET.unsub=doc.onSnapshot(onDoc,netErr);
+    G={menu:true,lobby:{st:'gwait',code:c,d:Object.assign({},d,{gn})}};render();
   }catch(e){lobErr('加入失敗:'+(e.code||e.message))}
 }
 function startOn(side,code,seed,gen){unseed();NET.me=side;G={gen:gen||0,menu:false,gid:++gid,pm:null,ai:false,on:true,me:side,code,seed,R:1,p:0,sel:null,mode:null,over:null,hide:false,log:['戰鬥開始!'],fx:[],f:0,coin:null,S:[[],[]],dr:{p:side,pk:[],tm:[],done:false,phase:'ban',bn:[],bdone:false,bans:[]},applied:0,started:false,wait:false};NET.moves=[];NET.bans=[];render()}
@@ -452,8 +470,15 @@ function startSpec(c,seed,gen){unseed();G={gen:gen||0,menu:false,gid:++gid,pm:nu
 async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.dr)G.dr.bdone=false;render();netErr(e)}}
 async function reqRematch(){if(!G.on||G.spec||G.rmMe)return;G.rmMe=true;render();try{await NET.doc.update({['rm'+G.me]:true})}catch(e){G.rmMe=false;netErr(e)}}
 function onDoc(snap){
-  if(!snap.exists)return;const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);
-  if(G.lobby&&G.lobby.st==='wait'&&d.joined)return startOn(0,G.lobby.code,d.seed);
+  if(!snap.exists){if(G.lobby&&G.lobby.st==='gwait'){exitNet();lobErr('房主已關閉房間')}return}
+  const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);
+  if(G.lobby&&G.lobby.st==='wait'){if(d.joined&&d.gn)return startOn(0,G.lobby.code,d.seed);G.lobby.d=d;render();return}
+  if(G.lobby&&G.lobby.st==='gwait'){
+    const gm=!!d.gn&&d.gn.cid===NET.gcid;if(gm)NET.gseen=true;
+    if(d.joined&&gm)return startOn(1,G.lobby.code,d.seed);
+    if(NET.gseen&&!gm){exitNet();return lobErr('你已不在這個房間裡')}
+    if(!gm&&d.gn){exitNet();return lobErr('這個房間已經有人加入了')}
+    G.lobby.d=d;render();return}
   NET.nspec=d.nspec||0;
   if(!G.on)return;
   if((d.gen||0)>(G.gen||0)){return G.spec?startSpec(G.code,d.seed,d.gen):startOn(G.me,G.code,d.seed,d.gen)}
@@ -793,7 +818,7 @@ const info=c=>{
     const sk=f.sk.map(s=>`<div style='background:rgba(0,0,0,.2);border-radius:8px;padding:6px 8px;margin:4px 0'><b>${s.n}</b><div style='margin:2px 0'>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${chip(s.c+'氣','#f1e6cc')}${chip('用後隔'+s.nx+'回合再用','#d9a441')}${s.o?chip('第'+s.o+'回合開放','#ff9a9a'):''}</div><div style='opacity:.9'>${s.d}</div></div>`).join('')||`<div style='opacity:.7;margin:4px 0'>${c.id==='panda'?'(開局複製對手角色的技能)':'(捨棄所有技能,只能普攻)'}</div>`;
     return (c.fm?`<div style='font-weight:700;margin-top:8px'>${f.e} ${f.n}(${f.ro})</div>`:'')+`<div style='display:flex;gap:6px;margin-bottom:6px'>${st}</div>`+(c.fm?'':`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`)+`<div style='font-weight:700;margin-top:6px'>技能</div>${sk}`;
   }).join('');
-  return `<div style='display:flex;align-items:center;gap:10px;margin-bottom:6px'><div style='width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--gold)'>${c.e}</div><div><b style='font-size:16px'>${c.n}</b><div>${chip(c.tr,'#f1e6cc')}${chip(c.fm?'受/具':c.ro,RC[c.ro])}${chip(c.pt+'點','#d9a441')}</div></div></div>`+(c.fm?`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`:'')+body;
+  return `<div style='display:flex;align-items:center;gap:10px;margin-bottom:6px'><div style='width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--gold);overflow:hidden'>${ei(c.e,1.6)}</div><div><b style='font-size:16px'>${c.n}</b><div>${chip(c.tr,'#f1e6cc')}${chip(c.fm?'受/具':c.ro,RC[c.ro])}${chip(c.pt+'點','#d9a441')}</div></div></div>`+(c.fm?`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`:'')+body;
 };
 /* ===== 系統:螢幕大小 / 信箱 / 倉庫 / 代碼 / 公告(含飲夢職業比賽報名)===== */
 const eh=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1000,7 +1025,14 @@ function accDo(fn){ACC.err=fn()||'';ACC.del=null;if(!ACC.err)ACC.ok=1;render()}
 /* ===== 頭像 ===== */
 const AVRE=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
 function avOK(m){return !!(m&&m.av&&AVRE.test(m.av))}
-function avImg(m,sz){return avOK(m)?`<img src="${m.av}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block">`:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:${Math.round(sz*.5)}px;box-sizing:border-box">👤</div>`}
+const thumbOK=x=>typeof x==='string'&&x.length<30000&&AVRE.test(x)?x:null;
+const slotAv=x=>typeof x==='string'&&x.length<12000?thumbOK(x):null;
+function avBox(s,sz,mx){const a=(typeof s==='string'&&s.length<(mx||30000)&&AVRE.test(s))?s:null;return a?`<img src="${a}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;flex:none;box-sizing:border-box">`:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:${Math.round(sz*.5)}px;box-sizing:border-box;flex:none">👤</div>`}
+function avImg(m,sz){return avBox(m&&m.av,sz,1e9)}
+const AVT=new Map();
+function avThumbMake(src){return new Promise(res=>{try{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=96;c.getContext('2d').drawImage(im,0,0,96,96);res(c.toDataURL('image/jpeg',.75))}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src}catch(e){res(null)}})}
+async function avWarm(){try{const m=ACC.me();if(!avOK(m)||AVT.has(m.av))return;const t=await Promise.race([avThumbMake(m.av),new Promise(r=>setTimeout(()=>r(null),3000))]);if(t&&AVRE.test(t))AVT.set(m.av,t)}catch(e){}}
+function myAv(){const m=ACC.me();if(!avOK(m))return null;return AVT.get(m.av)||(m.av.length<12000?m.av:null)}
 function avInline(m){return avOK(m)?`<img src="${m.av}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px">`:'👤 '}
 function avOpen(){const e=document.getElementById('avf');if(e)e.click()}
 function avDel(){ACC.upd(m=>{delete m.av});ACC.err='';ACC.ok=1;friendSync();render()}
@@ -1011,11 +1043,13 @@ function avPick(inp){
   const url=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{
     try{
-      const n=Math.min(im.naturalWidth,im.naturalHeight),S=160,c=document.createElement('canvas');
-      c.width=c.height=S;
-      c.getContext('2d').drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,S,S);
-      const d=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);
-      ACC.upd(m=>{m.av=d});ACC.err='';ACC.ok=1;friendSync();render();
+      const n=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');
+      let S=160,q=.82,d='';
+      for(let i=0;i<6;i++){c.width=c.height=S;c.getContext('2d').drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,S,S);d=c.toDataURL('image/jpeg',q);if(d.length<=24000)break;q=Math.max(.35,q-.12);if(i===2)S=128}
+      URL.revokeObjectURL(url);
+      if(!AVRE.test(d)||d.length>=30000){ACC.err='這張圖片太複雜,換一張試試';render();return}
+      ACC.upd(m=>{m.av=d});ACC.err='';ACC.ok=1;render();
+      avWarm().then(()=>{friendSync()});
     }catch(e){ACC.err='頭像處理失敗,換一張試試';render()}
   };
   im.onerror=()=>{URL.revokeObjectURL(url);ACC.err='這個檔案讀不出來(HEIC 等格式可能不支援)';render()};
@@ -1059,7 +1093,7 @@ function friendStop(){
   if(FR.iv)clearInterval(FR.iv);
   try{FR.doc&&FR.doc.close&&FR.doc.close()}catch(e){}
   FR.doc=null;FR.id=null;FR.tk=null;FR.name=null;FR.unsub=null;FR.iv=null}
-function friendProf(m){return {title:(m.title&&ITEMS[m.title]&&ITEMS[m.title].title)?m.title:null,av:(avOK(m)&&m.av.length<30000)?m.av:null}}
+function friendProf(m){return {title:(m.title&&ITEMS[m.title]&&ITEMS[m.title].title)?m.title:null,av:avOK(m)?(AVT.get(m.av)||(m.av.length<30000?m.av:null)):null}}
 function friendSync(){
   const m=ACC.me();if(!m||!FR.doc||FR.id!==m.uid)return;
   const o=Object.assign({name:m.name},friendProf(m)),sig=JSON.stringify(o);
@@ -1076,6 +1110,7 @@ async function friendBoot(){
   FR.busy=true;
   try{
     friendStop();
+    await avWarm();
     if(!await netInit()||NET.canW===false)return;
     for(let i=0;i<6;i++){
       const m=ACC.me();if(!m)return;
@@ -1103,12 +1138,12 @@ async function friendBoot(){
   }catch(e){}
   finally{FR.busy=false;if(FR.again){FR.again=false;friendBoot()}}
 }
-function applyAck(id,ok,nm){
+function applyAck(id,ok,nm,av){
   if(!okId(id))return;
   ACC.upd(m=>{
     const had=(m.fout||[]).some(f=>f.id===id);
     m.fout=(m.fout||[]).filter(f=>f.id!==id);
-    if(ok&&had){m.fin=(m.fin||[]).filter(f=>f.id!==id);m.friends=m.friends||[];if(!m.friends.some(f=>f.id===id))m.friends.push({id,name:cn(nm)||id,at:Date.now()})}})}
+    if(ok&&had){m.fin=(m.fin||[]).filter(f=>f.id!==id);m.friends=m.friends||[];if(!m.friends.some(f=>f.id===id))m.friends.push({id,name:cn(nm)||id,at:Date.now(),av:thumbOK(av)})}})}
 function friendInbox(d){
   if(!d||!FR.doc)return;
   const me=ACC.me();if(!me||me.uid!==FR.id)return;
@@ -1130,13 +1165,13 @@ function friendInbox(d){
       ACC.upd(m=>{
         m.friends=m.friends||[];m.fin=m.fin||[];m.fout=m.fout||[];
         if(m.friends.some(f=>f.id===id))act='already';
-        else if(m.fout.some(f=>f.id===id)){m.fout=m.fout.filter(f=>f.id!==id);m.friends.push({id,name:nm,at:Date.now()});act='mutual'}
-        else if(!m.fin.some(f=>f.id===id)){m.fin.push({id,name:nm,at:Date.now()});act='new'}});
-      if(act==='already'||act==='mutual')clr['k_'+id]={id:me.uid,name:me.name,t:Date.now()};
+        else if(m.fout.some(f=>f.id===id)){m.fout=m.fout.filter(f=>f.id!==id);m.friends.push({id,name:nm,at:Date.now(),av:thumbOK(v.av)});act='mutual'}
+        else if(!m.fin.some(f=>f.id===id)){m.fin.push({id,name:nm,at:Date.now(),av:thumbOK(v.av)});act='new'}});
+      if(act==='already'||act==='mutual')clr['k_'+id]={id:me.uid,name:me.name,t:Date.now(),av:friendProf(me).av};
       clr[k]=null;ch=true}
     else if(k.startsWith('u_')){
       ACC.upd(m=>{m.friends=(m.friends||[]).filter(f=>f.id!==id)});clr[k]=null;ch=true}
-    else if(k.startsWith('a_')){applyAck(id,true,v.name);clr[k]=null;ch=true}
+    else if(k.startsWith('a_')){applyAck(id,true,v.name,v.av);clr[k]=null;ch=true}
     else if(k.startsWith('d_')){applyAck(id,false,v.name);clr[k]=null;ch=true}
     else if(k.startsWith('t_')){if(me.uid===AUTHOR_ID)tmailStore(v);clr[k]=null;ch=true}
     else if(k.startsWith('i_')){
@@ -1167,7 +1202,7 @@ async function friendAdd(raw){
     const doc=NET.db.doc('users/'+id),sn=await doc.get();
     if(!sn.exists){fclose(doc);return fmsg('找不到這個 ID。對方需要開著遊戲(在線上)才找得到。',1)}
     const d=sn.data()||{},nm=cn(d.name)||id;
-    await doc.update({['r_'+me.uid]:{id:me.uid,name:me.name,t:Date.now()}});
+    await doc.update({['r_'+me.uid]:{id:me.uid,name:me.name,t:Date.now(),av:friendProf(me).av}});
     fclose(doc);
     const cur=ACC.me();
     if(cur&&cur.id===me.id)ACC.upd(m=>{m.fout=m.fout||[];if(!m.fout.some(f=>f.id===id))m.fout.push({id,name:nm,at:Date.now()})});
@@ -1175,9 +1210,9 @@ async function friendAdd(raw){
   catch(e){fmsg('送出失敗:'+(e.code||e.message),1)}
   finally{FR.addBusy=false;frRender()}}
 function friendAccept(id){
-  const me=ACC.me();if(!me||!okId(id))return;let nm=id,had=false;
-  ACC.upd(m=>{const e=(m.fin||[]).find(f=>f.id===id);if(e){had=true;nm=e.name}m.fin=(m.fin||[]).filter(f=>f.id!==id);m.friends=m.friends||[];if(!m.friends.some(f=>f.id===id))m.friends.push({id,name:nm,at:Date.now()})});
-  const note={id:me.uid,name:me.name,t:Date.now()};
+  const me=ACC.me();if(!me||!okId(id))return;let nm=id,had=false,fav=null;
+  ACC.upd(m=>{const e=(m.fin||[]).find(f=>f.id===id);if(e){had=true;nm=e.name;fav=thumbOK(e.av)}m.fin=(m.fin||[]).filter(f=>f.id!==id);m.friends=m.friends||[];if(!m.friends.some(f=>f.id===id))m.friends.push({id,name:nm,at:Date.now(),av:fav})});
+  const note={id:me.uid,name:me.name,t:Date.now(),av:friendProf(me).av};
   try{FR.doc&&FR.doc.update({['k_'+id]:note}).catch(()=>{})}catch(e){}
   friendSend(id,{['a_'+me.uid]:note});
   fmsg(had?'✔ 已加 '+nm+' 為好友':'✔ 已是好友')}
@@ -1208,7 +1243,7 @@ async function friendRefresh(silent){
         if(d&&same()){
           const ack=d['k_'+me.uid],dec=d['x_'+me.uid];
           if(ack||dec){
-            applyAck(id,!!ack&&!dec,d.name);
+            applyAck(id,!!ack&&!dec,d.name,d.av);
             const o={};if(ack)o['k_'+me.uid]=null;if(dec)o['x_'+me.uid]=null;
             try{doc.update(o).catch(()=>{})}catch(e){}}
           const nm=cn(d.name);
@@ -1231,15 +1266,15 @@ function friendPage(){
   return subHead('好友')+sysWrap(
    `<div style="${CARD};text-align:center"><div style="font-size:12px;opacity:.7">我的 ID(給朋友,讓他加你)</div><div style="font-size:32px;font-weight:800;letter-spacing:3px;margin:4px 0">${eh(me.uid)}</div>${SPECIALS[me.uid]?'<div style="color:#ffd24d;font-size:13px">'+SPECIALS[me.uid].tag+' · 特殊 ID</div>':''}<button class="g" style="${sb}" onclick="try{navigator.clipboard.writeText('${me.uid}');fmsg('已複製 ID')}catch(e){fmsg('這個瀏覽器無法複製,請手動記下 ID',1)}">複製 ID</button><div style="font-size:12px;opacity:.75;margin-top:6px">${FR.doc?'🟢 你在線上,朋友可以用 ID 找到你':'⚪ 尚未連上伺服器,朋友暫時找不到你'}</div></div>`
   +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>用 ID 加好友</b><input id="fid" inputmode="numeric" maxlength="7" placeholder="輸入對方的 ID" value="${eh(FR.add)}" oninput="FR.add=this.value" onkeydown="if(event.key==='Enter')friendAdd(this.value)" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;letter-spacing:2px"><button ${FR.addBusy?'disabled':''} onclick="friendAdd(document.getElementById('fid').value)">送出好友邀請</button>${msg}<small style="opacity:.65;line-height:1.5">對方要開著遊戲(在線上)才收得到邀請;對方同意後就會成為好友。</small></div>`
-  +(fin.length?`<div style="${CARD}"><b>收到的邀請(${fin.length})</b>${fin.map(f=>row(nmid(f),`<button style="${sb}" onclick="friendAccept('${f.id}')">同意</button> <button class="g" style="${sb}" onclick="friendDecline('${f.id}')">拒絕</button>`)).join('')}</div>`:'')
-  +(fout.length?`<div style="${CARD}"><b>等待對方同意(${fout.length})</b>${fout.map(f=>row(nmid(f),`<button class="g" style="${sb}" onclick="friendCancel('${f.id}')">取消</button>`)).join('')}</div>`:'')
+  +(fin.length?`<div style="${CARD}"><b>收到的邀請(${fin.length})</b>${fin.map(f=>row(fnm(f),`<button style="${sb}" onclick="friendAccept('${f.id}')">同意</button> <button class="g" style="${sb}" onclick="friendDecline('${f.id}')">拒絕</button>`)).join('')}</div>`:'')
+  +(fout.length?`<div style="${CARD}"><b>等待對方同意(${fout.length})</b>${fout.map(f=>row(fnm(f),`<button class="g" style="${sb}" onclick="friendCancel('${f.id}')">取消</button>`)).join('')}</div>`:'')
   +`<div style="${CARD}"><div style="display:flex;justify-content:space-between;align-items:center"><b>我的好友(${fr.length})</b><button class="g" ${FR.ref?'disabled':''} style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`+(fr.length?fr.map(f=>row(dot(f.id)+' '+fnm(f),`<button style="${sb}" onclick="friendChat('${f.id}')">💬${(me.cun&&me.cun[f.id])?`<b style="background:#e0332a;border-radius:9px;padding:0 6px;margin-left:4px">${me.cun[f.id]}</b>`:''}</button> <button class="g" style="${sb}" onclick="${FR.del===f.id?`friendRemove('${f.id}')`:`FR.del='${f.id}';render()`}">${FR.del===f.id?'確定移除?':'移除'}</button>`)).join(''):`<div style="opacity:.75;font-size:13px;margin-top:8px;text-align:center">還沒有好友,輸入朋友的 ID 加看看!</div>`)+`<div style="font-size:11px;opacity:.6;margin-top:8px">🟢 在線上 ⚪ 離線或查不到</div></div>`)}
 /* ===== 好友:聊天、邀請進房間、通知 ===== */
 const chatClean=t=>String(t==null?'':t).replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,200);
 const chatUnread=m=>m?Object.keys(m.cun||{}).reduce((a,k)=>a+(m.cun[k]||0),0):0;
 function frRender(){
   if(G.pm==='fc'){chatRender();return}
-  if(G.pm==='fr'||(G.menu&&G.lobby&&(G.lobby.st==='wait'||G.lobby.st==='p3')))render()}
+  if(G.pm==='fr'||(G.menu&&G.lobby&&(G.lobby.st==='wait'||G.lobby.st==='gwait'||G.lobby.st==='p3')))render()}
 function chatRender(again){
   const a=document.activeElement,had=again===true||!!(a&&a.id==='fch');
   render();
@@ -1287,7 +1322,7 @@ function invSide(code,mode){
   else{
     const fr=me.friends||[];
     const row=f=>{const s=FR.inv[code+':'+f.id],on=FR.on[f.id];
-      return `<div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:8px"><span style="font-size:13px;min-width:0;overflow-wrap:anywhere">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span><button class="${s==='ok'?'g':''}" style="${sb};flex:none" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
+      return `<div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:8px"><span style="display:flex;align-items:center;gap:6px;min-width:0">${avBox(f.av,26)}<span style="font-size:13px;min-width:0;overflow-wrap:anywhere">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span></span><button class="${s==='ok'?'g':''}" style="${sb};flex:none" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
     body=fr.length?fr.map(row).join(''):'<div style="font-size:13px;opacity:.75;line-height:1.6">還沒有好友。到「系統 → 好友」用 ID 加好友後,就能直接邀請他們。</div>';
   }
   return `<div id="invd" style="position:fixed;top:58px;right:0;bottom:12px;width:220px;max-width:78vw;z-index:10;display:flex;flex-direction:column;background:rgba(10,26,23,.95);border:1px solid rgba(255,255,255,.12);border-right:0;border-radius:14px 0 0 14px;box-shadow:-4px 0 14px rgba(0,0,0,.45);padding:10px;text-align:left;transition:transform .25s;transform:translateX(${op?'0':'100%'})"><button id="invt" onclick="invToggle()" style="position:absolute;left:-38px;top:14px;width:38px;min-width:0;height:64px;padding:0;border-radius:12px 0 0 12px;font-size:18px;background:var(--gold);color:#2a2118;box-shadow:-2px 2px 6px rgba(0,0,0,.4)">${op?'▶':'👥'}</button><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:14px">👥 邀請好友</b><button class="g" style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div><div id="invl" onscroll="INVS.st=this.scrollTop" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:4px">${body}</div><small style="opacity:.6;margin-top:6px;font-size:11px;line-height:1.5">好友在線才收得到邀請,對方按「加入」就會進到這個房間。</small></div>`}
@@ -1295,7 +1330,7 @@ function invBox(code,mode){
   const me=ACC.me();if(!me)return '';
   const fr=me.friends||[],sb='min-width:0;padding:5px 12px;font-size:13px';
   const row=f=>{const s=FR.inv[code+':'+f.id],on=FR.on[f.id];
-    return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="font-size:14px;min-width:0">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span><button class="${s==='ok'?'g':''}" style="${sb}" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
+    return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="display:flex;align-items:center;gap:8px;min-width:0">${avBox(f.av,30)}<span style="font-size:14px;min-width:0">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span></span><button class="${s==='ok'?'g':''}" style="${sb}" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
   return `<div style="background:rgba(0,0,0,.25);border-radius:12px;padding:10px;width:100%;max-width:340px;box-sizing:border-box;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center"><b>👥 邀請好友加入房間</b><button class="g" style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`
    +(fr.length?`<div style="max-height:170px;overflow-y:auto">${fr.map(row).join('')}</div><small style="opacity:.65;display:block;margin-top:6px">好友在線上才收得到邀請,對方按「加入」就會進到這個房間。</small>`:`<div style="font-size:13px;opacity:.75;margin-top:8px">還沒有好友。到「系統 → 好友」用 ID 加好友後,就能直接邀請他們。</div>`)+`</div>`}
 async function friendInvite(id,code,mode){
@@ -1484,7 +1519,7 @@ function effectsPage(){
 }
 function unitPage(){
   const u=G.stu,L=statusList(u);
-  return pgHead(u.e+' '+u.n,'G.pm=null;render()')+`<div style='margin:48px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px'><div style='background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>持久力 <b>${u.hp}/${u.mhp}</b> · 氣 ${u.en}/5<br>撅力 ${Math.round(atkOf(u))} · 缸 ${Math.round(defOf(u,'pd'))} · 套 ${Math.round(defOf(u,'md'))}</div><div style='font-weight:700;text-align:left'>目前效果</div>`+(L.length?L.map(x=>row(x.i,x.n,x.pos,x.d,x.l)).join(''):`<div style='opacity:.7;font-size:12px'>目前沒有任何效果</div>`)+`<div style='font-weight:700;text-align:left;margin-top:6px'>被動</div><div style='background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>${(u.pnd?PS_PANDA+'<br>':'')+u.ch.ps}</div></div>`;
+  return pgHead(ei(u.e)+' '+u.n,'G.pm=null;render()')+`<div style='margin:48px 0 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px'><div style='background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>持久力 <b>${u.hp}/${u.mhp}</b> · 氣 ${u.en}/5<br>撅力 ${Math.round(atkOf(u))} · 缸 ${Math.round(defOf(u,'pd'))} · 套 ${Math.round(defOf(u,'md'))}</div><div style='font-weight:700;text-align:left'>目前效果</div>`+(L.length?L.map(x=>row(x.i,x.n,x.pos,x.d,x.l)).join(''):`<div style='opacity:.7;font-size:12px'>目前沒有任何效果</div>`)+`<div style='font-weight:700;text-align:left;margin-top:6px'>被動</div><div style='background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;line-height:1.6'>${(u.pnd?PS_PANDA+'<br>':'')+u.ch.ps}</div></div>`;
 }
 function showUnit(sd,i){G.stu=G.S[sd][i];G.pm='unit';render()}
 const UIZ={s:.88,m:1,l:1.15,xl:1.3},UIN={s:'小',m:'標準',l:'大',xl:'特大'};
@@ -1498,7 +1533,7 @@ function settingsPage(){
 function heroPage(back){
   const s=CH[G.cid];
   const closeJs=(G.dr||G.menu)?"G.pm=null;render()":"G.pm='main';render()";
-  const circ=c=>`<div onclick='G.cid=${CH.indexOf(c)};render()' style='width:60px;text-align:center;font-size:10px;line-height:1.3'><div style='width:48px;height:48px;border-radius:50%;margin:0 auto 3px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:25px;border:3px solid ${c===s?'var(--gold)':RC[c.ro]}'>${c.e}</div>${c.n}</div>`;
+  const circ=c=>`<div onclick='G.cid=${CH.indexOf(c)};render()' style='width:60px;text-align:center;font-size:10px;line-height:1.3'><div style='width:48px;height:48px;border-radius:50%;margin:0 auto 3px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:25px;border:3px solid ${c===s?'var(--gold)':RC[c.ro]};overflow:hidden'>${ei(c.e,1.6)}</div>${c.n}</div>`;
   const sec=T=>{const cs=CH.filter(c=>c.tr===T.n);return `<div style='width:100%;background:rgba(0,0,0,.2);border-radius:12px;padding:8px'><div style='font-size:12px;margin-bottom:6px;text-align:left'><b>${T.n}</b> · ${T.pt}點 · 技能${T.sk-1}個+池沼 · ${cs.length}位</div><div style='display:flex;gap:8px;flex-wrap:wrap'>${cs.length?cs.map(circ).join(''):`<span style='font-size:12px;opacity:.6'>尚無角色</span>`}</div></div>`};
   return `<div style="position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--felt)"><b style="font-size:18px">英雄圖鑑</b><button class="g" style="padding:6px 18px;font-size:14px" onclick="${closeJs}">返回</button></div><div style='margin:48px 0 auto;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px'>`+TIER.map(sec).join('')+`<p style='font-size:11px;opacity:.7'>點圓形頭像看詳細資料(功=戰士 受=坦克 具=輔助 射=射手)</p><div style='height:${s?'56vh':'0'}'></div></div>`+(s?`<div style='position:fixed;left:0;right:0;bottom:0;max-height:54vh;overflow:auto;background:var(--felt2);border-radius:16px 16px 0 0;padding:10px 16px 18px;font-size:12px;line-height:1.6;text-align:left;box-shadow:0 -4px 12px rgba(0,0,0,.4)'><div style='text-align:right'><span onclick='G.cid=null;render()' style='font-size:20px;padding:4px 8px'>✕</span></div>${info(s)}</div>`:'');
 }
@@ -1572,7 +1607,7 @@ const rmBtn=()=>{if(typeof reqRematch!=='function'||!G.on||G.spec)return '';if(G
 const endHTML=()=>{const w=G.over==='勝利!',l=G.over==='敗北…';const conf=w?Array.from({length:24},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;animation-delay:${(i%8)*.25}s;animation-duration:${2.4+(i%5)*.4}s">${['🎉','✨','⭐','🎊'][i%4]}</i>`).join(''):'';return `${conf}<h1 class="${w?'vt':l?'dt':''}">${G.over}</h1>${w?'<p style="text-align:center">恭喜你獲得勝利!</p>':''}${rmBtn()}<button onclick="G={menu:true};render()">回主選單</button>`};
 function finishFx(){G.shake={t:Date.now(),big:true};G.S.flat().forEach(u=>{if(u.hp>0&&!u.sm)vfx(u,'buff','rise','✨🎉✨',CCOL[u.ch.id])})}
 const yjHTML=V=>{if(!G.S||!G.S[1-V]||!G.S[1-V].some(x=>x.yj>0&&x.hp>0))return '';const t=Date.now(),L=[[8,12,-6],[60,30,4],[20,52,-3],[55,66,6],[10,80,-4]];return `<div class="yjc">${L.map((l,i)=>`<span style="left:${l[0]}%;top:${l[1]}%;--r:${l[2]}deg;animation-delay:-${(t+i*370)%1800}ms">YAJU &amp; U</span>`).join('')}<span class="yjb">YAJU &amp; U</span></div>`};
-const cutHTML=()=>{const c=G.cut;if(!c)return '';const a=Date.now()-c.t;if(a>1950)return '';const col=CCOL[c.id]||UC[c.c]||'#ffd24d';return `<div class="ult" style="--uc:${col};--d:-${a}ms"></div><div class="cin" style="--uc:${col};--d:-${a}ms"><div class="band"></div><div class="cem">${c.ce||''}</div><div class="ctx"><small>${c.who}</small><br>${c.text}</div></div>`};
+const cutHTML=()=>{const c=G.cut;if(!c)return '';const a=Date.now()-c.t;if(a>1950)return '';const col=CCOL[c.id]||UC[c.c]||'#ffd24d';return `<div class="ult" style="--uc:${col};--d:-${a}ms"></div><div class="cin" style="--uc:${col};--d:-${a}ms"><div class="band"></div><div class="cem">${c.ce?ei(c.ce,1.2):''}</div><div class="ctx"><small>${c.who}</small><br>${c.text}</div></div>`};
 const HP='<path d="M30 14H60Q72 14 72 26"/><path d="M32 26H64Q76 26 76 38"/><path d="M32 38H62Q74 38 74 50"/><path d="M32 50H54Q64 50 64 58"/><path d="M14 12Q30 -6 52 4"/>';
 const HAND=f=>`<svg class="ch ${f?'ch2':'ch1'}" viewBox="0 0 90 70"><g ${f?'transform="translate(90,0) scale(-1,1)"':''}><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#5b3318" stroke-width="15">${HP}</g><g stroke="#f4cfa4" stroke-width="10.5">${HP}</g></g><rect x="4" y="10" width="30" height="50" rx="10" fill="#f4cfa4" stroke="#5b3318" stroke-width="3"/></g></svg>`;
 const HANDS=HAND(0)+HAND(1)+'<i class="nk"></i>';
@@ -1592,7 +1627,7 @@ function card(u,cls,fn){
   cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'')+(u.big>0?' big':'');
   const tg=(u.sg?'❄'+u.sg:'')+(u.inv>0?'🛡無敵':'')+(u.gen>0?'🧠':'')+(u.dr.length?'🛡↓':'')+(u.miss>0?'🌑':'')+(u.msm>0?'Ⓜ':'')+(u.nm>0?'🩸':'')+(u.dfm>0?'🔻':'')+(u.thumb>0?'👍':'')+(u.pit>0?'💩':'')+(u.ctl>0?'⛓':'')+(u.flaw>0?'🌀':'')+(u.aura?'👑':'')+(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×5':'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.some(b=>b.v>0)?'⬆':'')+(u.tb.some(b=>b.v<0)?'↘':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.big>0?'🐏':'')+(u.yj>0?'🍎👑':'')+(u.crush?'🥜💥':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'');
   const gm='<span class="ge">'+'●'.repeat(u.en)+'</span><span class="gd">'+'○'.repeat(5-u.en)+'</span>';
-  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:-${age}ms" onclick="${fn}">${fl(u)}${vxs(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${u.e}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${u.hp}<small>/${u.mhp}</small>${u.sh?`<span class="shd">🛡${u.sh}</span>`:''}</div><div class="st"><span>撅${Math.round(atkOf(u))}</span><span>缸${Math.round(defOf(u,'pd'))}</span><span>套${Math.round(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
+  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:-${age}ms" onclick="${fn}">${fl(u)}${vxs(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(u.e,1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${u.hp}<small>/${u.mhp}</small>${u.sh?`<span class="shd">🛡${u.sh}</span>`:''}</div><div class="st"><span>撅${Math.round(atkOf(u))}</span><span>缸${Math.round(defOf(u,'pd'))}</span><span>套${Math.round(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
 }
 function render(){
   if(G.ff)return;
@@ -1601,7 +1636,7 @@ function render(){
   const ov=$('ov'),app=$('app');ov.className='';
   if(G.menu&&G.lobby&&G.lobby.st==='p3')return p3Render();
   if(G.menu&&!G.pm&&!G.lobby&&!ACC.me())G.pm='acc';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?'【'+ITEMS[ACC.me().title].n+'】':''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?'【'+ITEMS[ACC.me().title].n+'】':''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
@@ -1613,12 +1648,12 @@ function render(){
   if(G.dr){const d=G.dr,pk=d.pk,bn=d.bans||[];
     if(d.phase==='ban'&&d.bdone){ov.style.display='flex';ov.innerHTML=`<h1>等待對手…</h1><p style="text-align:center">房間 ${G.code}<br>已送出你的 BAN 位,等待對手完成。</p>`;return}
     if(d.phase==='reveal'){const nm=a=>a.length?a.map(i=>CH[i].n).join('、'):'(沒有 BAN)';ov.style.display='flex';ov.innerHTML=`<h1>BAN 結果</h1><p style="text-align:center">你 BAN:${nm(NET.bans[G.me]||[])}<br>對手 BAN:${nm(NET.bans[1-G.me]||[])}<br><br>被 BAN 的角色雙方都不能選。</p><button onclick="G.dr.phase='pick';render()">開始選角</button>`;return}
-    if(d.phase==='ban'){ov.style.display='none';app.innerHTML=`<div class="bar"><span>BAN 位</span><span>${d.bn.length}/2</span></div><p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">先選擇最多 2 位要禁用的角色(也可以不 BAN)。雙方同時選擇,都選完才會公開,被 BAN 的角色雙方都不能選。</p>`+CH.map((c,i)=>!vis(c)?'':`<div class="rc ${d.bn.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="dban(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${d.bn.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button onclick="dbanok()">${d.bn.length?'確認 BAN ('+d.bn.length+')':'不 BAN,直接確認'}</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
+    if(d.phase==='ban'){ov.style.display='none';app.innerHTML=`<div class="bar"><span>BAN 位</span><span>${d.bn.length}/2</span></div><p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">先選擇最多 2 位要禁用的角色(也可以不 BAN)。雙方同時選擇,都選完才會公開,被 BAN 的角色雙方都不能選。</p>`+CH.map((c,i)=>!vis(c)?'':`<div class="rc ${d.bn.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="dban(${i})"><span class="e">${ei(c.e,1.3)}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${d.bn.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button onclick="dbanok()">${d.bn.length?'確認 BAN ('+d.bn.length+')':'不 BAN,直接確認'}</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
     if(d.done){ov.style.display='flex';ov.innerHTML=`<h1>等待對手選角…</h1><p style="text-align:center">房間 ${G.code}</p>`;return}
     if(d.cover){ov.style.display='flex';ov.innerHTML=`<h1>玩家2 選角</h1><p style="text-align:center">把手機交給玩家2,選 3 位英雄,別偷看。</p><button onclick="G.dr.cover=false;render()">開始選角</button>`;return}
     ov.style.display='none';
     app.innerHTML=`<div class="bar"><span>你選角</span><span>${pk.length}/3 · ${pts(pk)}/10 點</span></div>`+
-      CH.map((c,i)=>!vis(c)?'':`<div class="rc ${pk.includes(i)||pk.includes(i+100)?'on':''}${bn.includes(i)?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn.includes(i)?'':`onclick="dpick(${i})"`}><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn.includes(i)?' 🚫BAN':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn.includes(i)?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();dpick(${i+100})">我修院先出</button>${pk.includes(i+100)?' ✔先出:我修院':pk.includes(i)?' ✔先出:德川':''}`:''}</div></div>`).join('')+
+      CH.map((c,i)=>!vis(c)?'':`<div class="rc ${pk.includes(i)||pk.includes(i+100)?'on':''}${bn.includes(i)?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn.includes(i)?'':`onclick="dpick(${i})"`}><span class="e">${ei(c.e,1.3)}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn.includes(i)?' 🚫BAN':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn.includes(i)?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();dpick(${i+100})">我修院先出</button>${pk.includes(i+100)?' ✔先出:我修院':pk.includes(i)?' ✔先出:德川':''}`:''}</div></div>`).join('')+
       `<button ${pk.length<3?'disabled':''} onclick="dok()">確認陣容</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
   ov.style.display='none';
   const V=hs(),aiT=waitPh(),u=!aiT&&G.sel!==null?G.S[G.p][G.sel]:null,tg=u&&G.mode&&!G.mode.ally;
@@ -1627,13 +1662,13 @@ function render(){
   else if(G.spec)panel=`<div>觀戰中 · ${G.p===0?'藍方':'紅方'}行動中</div><div class="btns"><button class="ghost" onclick="G.view=1-(G.view||0);render()">換邊檢視</button></div>`;
   else if(aiT)panel=G.p3?p3WaitTxt():'<div>對手行動中…</div>';
   else if(u){
-    panel=`<div><b>${u.e} ${u.n}</b>${u.ch.id==='yuk'?` ❄${u.sg}/800`:''}:${G.mode?(G.mode.ally?'點一位隊友':'點紅框的敵人'):'選擇行動'}${u.taunt&&u.taunt.hp>0?'(被嘲諷,只能打'+u.taunt.n+')':''}</div><div class="btns"><button class="bs" ${u.flaw>0?'disabled':''} onclick="pickAct(-1)"><b>普攻</b><small>撅力 ${Math.round(atkOf(u))}</small></button>`+
+    panel=`<div><b>${ei(u.e)} ${u.n}</b>${u.ch.id==='yuk'?` ❄${u.sg}/800`:''}:${G.mode?(G.mode.ally?'點一位隊友':'點紅框的敵人'):'選擇行動'}${u.taunt&&u.taunt.hp>0?'(被嘲諷,只能打'+u.taunt.n+')':''}</div><div class="btns"><button class="bs" ${u.flaw>0?'disabled':''} onclick="pickAct(-1)"><b>普攻</b><small>撅力 ${Math.round(atkOf(u))}</small></button>`+
         u.sk.map((s0,k)=>{const s=ES(u,k),cost=costOf(u,s),cool=G.R<u.rd[k],lk=u.lk.some(l=>l.i===k)||(s.id==='crash'&&u.nolic),nsg=s.rq==='sg'&&u.sg<200,nrp=s.rq==='rap'&&(u.bonus<200||u.hp>=u.mhp),fl=u.flaw>0&&s.atk,bad=u.sil>0||u.en<cost||cool||lk||nsg||nrp||fl;return `<button ${bad?'disabled':''} style="--ac:${AC[s.a.split('·')[0]]||'#d9a441'}" onclick="pickAct(${k})"><i class="cg">${cost}</i><b>${s.n}</b><small>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${cool?`<span class="rs">第${u.rd[k]}回合可用</span>`:(u.sil>0||lk)?'<span class="rs">被封</span>':nsg?'<span class="rs">能量不足</span>':nrp?'<span class="rs">'+(u.hp>=u.mhp?'滿血不可用':'撅力不足')+'</span>':fl?'<span class="rs">破綻中</span>':u.en<cost?'<span class="rs">氣不足</span>':''}</small><small>${s.d}</small></button>`}).join('')+
     `<button class="ghost" onclick="skip()">跳過本回合</button><button class="ghost" onclick="G.sel=null;G.mode=null;render()">取消</button></div>`;
   }
   app.innerHTML=`<div class="bar"><span class="rd">第 ${G.R} 回合</span><span class="bt">${burstTag()}${G.on&&NET.nspec?' 👁'+NET.nspec+'人觀戰':''}</span><span class="tp ${G.spec?(G.p===0?'me':'op'):G.p3?(G.p===G.me?'me':'op'):aiT?'op':'me'}">${G.over?'戰鬥結束':G.spec?(G.p===0?'藍方回合':'紅方回合'):G.p3?(G.p===G.me?'我方回合':'對方回合'):aiT?'對手回合':'你的回合'}</span>${G.code?`<span class="tp" style="background:rgba(255,255,255,.18);color:#fff;font-size:11px;margin-right:6px">房號 ${G.code}</span>`:''}<button class="mn" onclick="G.pm='fx';render()" style="margin-right:6px">❓</button><button class="mn" onclick="G.pm='main';render()">☰</button></div>
   ${bst(G.R)?'<div class="fen">奮起狀態</div>':''}<div class="rl">${G.spec?(V===0?'紅方':'藍方'):'對手'}</div><div class="row er">${G.S[1-V].map((f,j)=>card(f,(f.hp<=0?'dead ':'')+(tg&&f.hp>0&&f.air<=0&&(!u.taunt||u.taunt.hp<=0||f===u.taunt)?'tgt':''),`pickFoe(${j})`)).join('')}</div>
-  <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+G.S[V][G.myIdx].e+G.S[V][G.myIdx].n:''}</div><div class="row mr">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||i===G.myIdx)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
+  <div class="rl">${G.spec?(V===0?'藍方':'紅方'):'我方'}${G.p3&&G.S[V][G.myIdx]?' · 你操作 '+ei(G.S[V][G.myIdx].e)+G.S[V][G.myIdx].n:''}</div><div class="row mr">${G.S[V].map((a,i)=>card(a,(a.hp<=0?'dead ':'')+(G.mode&&G.mode.ally&&a.hp>0&&!aiT?'tgt ':'')+(a.acted&&a.hp>0?'done ':'')+(!aiT&&a.hp>0&&!a.acted&&G.sel===null&&(!G.p3||i===G.myIdx)?'ok ':'')+(G.sel===i&&!aiT?'sel':''),`pickMe(${i})`)).join('')}</div>
   <div class="log ${G.lo?'lo':''}"><div class="lh" onclick="G.lo=!G.lo;render()"><span>戰報(共 ${G.log.length} 筆)</span><span>${G.lo?'▼ 收合':'▲ 展開'}</span></div>${G.log.slice(0,G.lo?40:14).map((s,i)=>`<div class="ln ${/造成|反傷|持續傷害|迫真傷/.test(s)?'ld':/發動/.test(s)?'ls':''}" style="opacity:${i?0.75:1};${i?'':'font-weight:700'}">${s}</div>`).join('')}</div><div class="panel">${panel}</div>${cutHTML()}${ktHTML()}${flashHTML()}${koHTML()}${yjHTML(V)}${surBanner()}`;
   const sh=G.shake&&Date.now()-G.shake.t<650;app.className=sh?(G.shake.big?'scr2':'scr'):'';app.style.animationDelay=sh?'-'+(Date.now()-G.shake.t)+'ms':'';if(!sh&&G.S[1-V]&&G.S[1-V].some(x=>x.yj>0&&x.hp>0)){app.className='yj';app.style.animationDelay='-'+(Date.now()%300)+'ms'}
 }
@@ -1660,11 +1695,12 @@ async function createP3(){
   G={menu:true,lobby:{st:'busy'}};render();
   if(!await netInit())return lobErr('無法連上配對伺服器,請檢查網路後再試');
   if(NET.canW===false)return lobErr('你沒有寫入權限,無法建立房間');
+  await avWarm();
   try{
     let code,doc;
     for(let i=0;i<6;i++){code=String(1000+(_rnd()*9000|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
     const cid=rid();
-    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:cn(ACC.name())||'房主'},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
+    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:cn(ACC.name())||'房主',av:myAv()},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
     NET.doc=doc;NET.host=true;NET.p3=newP3(cid,true,code,0);
     NET.unsub=doc.onSnapshot(onDoc,netErr);
     G={menu:true,lobby:{st:'p3'}};render();
@@ -1677,12 +1713,12 @@ function joinP3(doc,d,code){
   NET.doc=doc;NET.host=false;NET.p3=newP3(cid,false,code,d.gen||0);NET.p3.n=1;
   NET.unsub=doc.onSnapshot(onDoc,netErr);
   G={menu:true,lobby:{st:'p3'}};render();
-  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1,nm:cn(ACC.name())}})}
+  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1,nm:cn(ACC.name()),av:myAv()}})}
 }
 function p3Ed(f){const P=NET.p3;if(!P||!P.host||!P.d||P.d.ph!=='lobby')return;const sl=P.d.slots.map(x=>Object.assign({},x));f(sl);p3U({slots:sl})}
 function p3Sit(i){const P=NET.p3,d=P&&P.d;if(!d||d.ph!=='lobby')return;
-  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:cn(ACC.name())||'房主'}});
-  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n,nm:cn(ACC.name())}})}}
+  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:cn(ACC.name())||'房主',av:myAv()}});
+  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n,nm:cn(ACC.name()),av:myAv()}})}}
 function swOp(ns,sq,op){let ch=false;
   if(op.k==='req'){const f=op.f,t=op.t;if(f>=0&&t>=0&&t<6&&f!==t&&ns[t]&&ns[t].k==='h'&&ns[f].k==='h'){sq=sq.filter(r=>r.f!==f);sq.push({f,t,fc:ns[f].cid,tc:ns[t].cid})}}
   else if(op.k==='ans'){const r=sq.find(x=>x.t===op.t&&x.f===op.f);if(r){sq=sq.filter(x=>x!==r);if(op.ok&&ns[r.f].cid===r.fc&&ns[r.t].cid===r.tc){const a=ns[r.f];ns[r.f]=ns[r.t];ns[r.t]=a;ch=true}}}
@@ -1715,7 +1751,7 @@ function p3PickOk(){const P=NET.p3;if(P.sel==null)return;p3U({['pk'+P.seat]:P.se
 function p3LobbyHTML(){
   const P=NET.p3,d=P.d,sl=d.slots,me=P.seat,host=P.host,sw=d.swq||[],sb='min-width:0;padding:5px 10px;font-size:12px';
   const seat=i=>{const s=sl[i];let h;
-    if(s.k==='h')h=`<b>👤 ${cn(s.nm)||'玩家'}${i===me?'(你)':''}</b>`+(i===me?'':me<0?'<small style="opacity:.7">真人玩家</small>':sw.some(r=>r.f===me&&r.t===i)?'<small>已送出交換請求…</small>':`<button class="g" style="${sb}" onclick="p3SwReq(${i})">🔄 交換位置</button>`);
+    if(s.k==='h')h=`${avBox(s.av,40)}<b>${eh(cn(s.nm)||'玩家')}${i===me?'(你)':''}</b>`+(i===me?'':me<0?'<small style="opacity:.7">真人玩家</small>':sw.some(r=>r.f===me&&r.t===i)?'<small>已送出交換請求…</small>':`<button class="g" style="${sb}" onclick="p3SwReq(${i})">🔄 交換位置</button>`);
     else if(s.k==='a')h=`<b>🤖 電腦</b>`+(host?`<button class="g" style="${sb}" onclick="p3Lv(${i})">強度:${LVN[s.lv]} ▸</button><button class="g" style="${sb}" onclick="p3Clr(${i})">移除</button>`:`<small>強度:${LVN[s.lv]}</small>`)+`<button style="${sb}" onclick="p3Sit(${i})">坐這裡</button>`;
     else h=`<small style="opacity:.6">空位</small><button style="${sb}" onclick="p3Sit(${i})">坐這裡</button>`+(host?`<button class="g" style="${sb}" onclick="p3Add(${i})">＋電腦</button>`:'');
     return `<div style="background:rgba(0,0,0,.25);border:2px solid ${i===me?'var(--gold)':'rgba(255,255,255,.08)'};border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;min-height:92px;justify-content:center">${h}</div>`};
@@ -1744,7 +1780,7 @@ function p3Render(){
     for(let q=sd*3;q<sd*3+3;q++)if(sl[q].k==='h')mate.push(q);
     const chat=mate.flatMap(q=>(d['cm'+q]||[]).map(m=>({t:m.t,q,x:m.x}))).sort((x,y)=>x.t-y.t).slice(-30);
     ov.style.display='none';
-    app.innerHTML=bar('BAN 位討論',bs.length+'/2')+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">全隊一起討論:任何隊友點角色,大家畫面都會同步(最多 2 位)。全隊真人都按「同意」才會鎖定;有人改選後要重新同意。</p><div style="background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;font-size:12px">隊友同意狀況:${mate.map(q=>`${esc(p3Name(q))}${q===me?'(你)':''} ${d['br'+q]===cur?'✔':'…'}`).join(' · ')}</div><div id="cmb" style="background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.5;max-height:18vh;overflow-y:auto;text-align:left">${chat.length?chat.map(m=>`<div><b>${esc(p3Name(m.q))}</b>:${esc(m.x)}</div>`).join(''):'<span style="opacity:.6">隊伍聊天室(可討論要 BAN 誰)</span>'}</div><div style="display:flex;gap:6px"><input id="cmi" maxlength="60" placeholder="輸入訊息…" oninput="NET.p3.cmv=this.value" onfocus="NET.p3.cmf=1" onblur="NET.p3.cmf=0" onkeydown="if(event.key==='Enter')p3Chat()" style="flex:1;min-width:0;font-size:14px;padding:8px;border-radius:10px;border:0"><button style="min-width:0;padding:8px 14px" onclick="p3Chat()">送出</button></div>`+CH.map((c,i)=>!vis(c)?'':`<div class="rc ${bs.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="p3Ban(${i})"><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bs.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button ${mine?'disabled':''} onclick="p3Agree()">${mine?'已同意,等待隊友…':(bs.length?'同意 BAN ('+bs.length+')':'同意:不 BAN')}</button>`+hero;
+    app.innerHTML=bar('BAN 位討論',bs.length+'/2')+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">全隊一起討論:任何隊友點角色,大家畫面都會同步(最多 2 位)。全隊真人都按「同意」才會鎖定;有人改選後要重新同意。</p><div style="background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;font-size:12px">隊友同意狀況:${mate.map(q=>`${esc(p3Name(q))}${q===me?'(你)':''} ${d['br'+q]===cur?'✔':'…'}`).join(' · ')}</div><div id="cmb" style="background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.5;max-height:18vh;overflow-y:auto;text-align:left">${chat.length?chat.map(m=>`<div><b>${esc(p3Name(m.q))}</b>:${esc(m.x)}</div>`).join(''):'<span style="opacity:.6">隊伍聊天室(可討論要 BAN 誰)</span>'}</div><div style="display:flex;gap:6px"><input id="cmi" maxlength="60" placeholder="輸入訊息…" oninput="NET.p3.cmv=this.value" onfocus="NET.p3.cmf=1" onblur="NET.p3.cmf=0" onkeydown="if(event.key==='Enter')p3Chat()" style="flex:1;min-width:0;font-size:14px;padding:8px;border-radius:10px;border:0"><button style="min-width:0;padding:8px 14px" onclick="p3Chat()">送出</button></div>`+CH.map((c,i)=>!vis(c)?'':`<div class="rc ${bs.includes(i)?'on':''}" style="border-left-color:${RC[c.ro]}" onclick="p3Ban(${i})"><span class="e">${ei(c.e,1.3)}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bs.includes(i)?' 🚫':''}<br><small>${c.ps}</small></div></div>`).join('')+`<button ${mine?'disabled':''} onclick="p3Agree()">${mine?'已同意,等待隊友…':(bs.length?'同意 BAN ('+bs.length+')':'同意:不 BAN')}</button>`+hero;
     {const ci=$('cmi');if(ci){ci.value=P.cmv||'';if(P.cmf)ci.focus()}const cb=$('cmb');if(cb)cb.scrollTop=cb.scrollHeight}
     return}
   if(d.ph==='pick'){
@@ -1752,7 +1788,7 @@ function p3Render(){
     const mates=[];for(let s=sd*3;s<sd*3+3;s++)if(s!==me&&d['pk'+s]!=null)mates.push(d['pk'+s]%100);
     ov.style.display='none';
     app.innerHTML=bar('選擇你的英雄',P.sel==null?'尚未選擇':CH[P.sel%100].n)+`<p style="font-size:12px;opacity:.85;margin:2px 4px;text-align:left">🚫 被 BAN:${bans.length?bans.map(i=>CH[i].n).join('、'):'(無)'}<br>每人選 1 位英雄,不限點數;隊友已選的角色不能重複選。</p>`+CH.map((c,i)=>{if(!vis(c))return '';const bn=bans.includes(i),mt=mates.includes(i),on=P.sel!=null&&P.sel%100===i;
-      return `<div class="rc ${on?'on':''}${bn||mt?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn||mt?'':`onclick="p3Pick(${i})"`}><span class="e">${c.e}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn?' 🚫BAN':mt?' (隊友已選)':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn&&!mt?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();p3Pick(${i+100})">我修院先出</button>${on?(P.sel>=100?' ✔先出:我修院':' ✔先出:德川'):''}`:''}</div></div>`}).join('')+`<button ${P.sel==null?'disabled':''} onclick="p3PickOk()">確認選擇</button>`+hero;
+      return `<div class="rc ${on?'on':''}${bn||mt?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn||mt?'':`onclick="p3Pick(${i})"`}><span class="e">${ei(c.e,1.3)}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn?' 🚫BAN':mt?' (隊友已選)':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn&&!mt?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();p3Pick(${i+100})">我修院先出</button>${on?(P.sel>=100?' ✔先出:我修院':' ✔先出:德川'):''}`:''}</div></div>`}).join('')+`<button ${P.sel==null?'disabled':''} onclick="p3PickOk()">確認選擇</button>`+hero;
     return}
   wait('準備中…');
 }
@@ -1783,7 +1819,7 @@ function p3Host(d,sl){
     Object.keys(d).forEach(k=>{if(k.slice(0,2)!=='w_')return;const cid=k.slice(2),w=d[k];if(!w||P.hw[cid]===w.n)return;P.hw[cid]=w.n;
       const cur=ns.findIndex(x=>x.k==='h'&&x.cid===cid);
       if(w.s<0){if(cur>=0){ns[cur]={k:'e'};ch=true}return}
-      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s],nmv=cn(w.nm)||(cur>=0&&cn(ns[cur].nm))||('玩家'+cid.slice(-3));if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:nmv};ch=true}});
+      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s],nmv=cn(w.nm)||(cur>=0&&cn(ns[cur].nm))||('玩家'+cid.slice(-3));if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:nmv,av:slotAv(w.av)};ch=true}});
     let sq=(d.swq||[]).slice();
     Object.keys(d).forEach(k=>{const p=k.slice(0,3),w=d[k];if((p!=='sr_'&&p!=='sp_')||!w||P.hw[k]===w.n)return;P.hw[k]=w.n;const cid=k.slice(3),me=ns.findIndex(x=>x.k==='h'&&x.cid===cid);if(me<0)return;
       const r=p==='sr_'?swOp(ns,sq,{k:'req',f:me,t:w.t}):swOp(ns,sq,{k:'ans',f:w.f,t:me,ok:w.ok});sq=r.sq;if(r.ch)ch=true});
