@@ -1530,17 +1530,18 @@ function callUI(){
   if(!b){b=document.createElement('div');b.id='clb';document.body.appendChild(b)}
   const base='position:fixed;z-index:99998;display:flex;align-items:center;gap:6px;background:rgba(20,50,40,.92);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.4);';
   if(mn){
-    b.style.cssText=base+'right:0;top:45%;border-right:0;border-radius:999px 0 0 999px;padding:8px 10px 8px 14px;opacity:.85';
-    b.onclick=()=>callMin(false);
+    const px=CALL.px,py=CALL.py;
+    b.style.cssText=base+'height:22px;line-height:22px;justify-content:center;border-radius:999px;padding:0 10px;opacity:.75;touch-action:none;font-size:12px;white-space:nowrap;'+(px==null?'right:6px;top:45%':'left:'+px+'px;top:'+py+'px');
+    b.onclick=null;b.onpointerdown=callDragStart;
     b.innerHTML='<span id="clt">'+callText()+'</span>';return}
-  b.onclick=null;
+  b.onclick=null;b.onpointerdown=null;
   b.style.cssText=base+'top:calc(8px + env(safe-area-inset-top,0px));left:8px;max-width:calc(100vw - 16px);border-radius:999px;padding:4px 6px 4px 12px';
   const bs='min-width:0;padding:4px 10px;font-size:14px;border-radius:999px;border:0;';
   b.innerHTML='<span id="clt">'+callText()+'</span>'
     +(CALL.st==='conn'?'<button style="'+bs+'" onclick="callMute()">'+(CALL.mute?'🔇':'🎤')+'</button>':'')
     +(CALL.st==='conn'?'<button style="'+bs+'" title="擴音" onclick="callSpk()">'+(CSPK?'🔊':'🔈')+'</button>':'')
     +((CALL.st==='conn'||CALL.host)?'<button style="'+bs+'" onclick="callPanel()">👥</button>':'')
-    +(CALL.st==='conn'?'<button style="'+bs+'" title="隱藏通話列(通話繼續)" onclick="callMin(true)">－</button>':'')
+    +(CALL.st==='conn'?'<button style="'+bs+'" title="縮成扁條(通話繼續)" onclick="callMin(true)">一</button>':'')
     +'<button style="'+bs+'background:#c0392b;color:#fff" onclick="callEnd(true)">'+(CALL.st==='conn'?(CALL.host?'結束':'離開'):'取消')+'</button>'}
 async function callMicFix(force){
   if((CALL.st!=='conn'&&CALL.st!=='wait')||CALL.mf||CALL.ending)return;
@@ -1564,12 +1565,24 @@ function callMicWatch(){
     t.addEventListener('ended',()=>{if(CALL.mw===t)setTimeout(()=>callMicFix(false),500)});
     t.addEventListener('unmute',()=>{try{t.enabled=!CALL.mute}catch(e){}})
   }catch(e){}}
+function callDragStart(ev){
+  const b=document.getElementById('clb');if(!b)return;
+  const r=b.getBoundingClientRect(),dx=ev.clientX-r.left,dy=ev.clientY-r.top,x0=ev.clientX,y0=ev.clientY;let moved=false;
+  try{b.setPointerCapture(ev.pointerId)}catch(e){}
+  const mv=e=>{
+    if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>8)moved=true;
+    if(!moved)return;
+    const x=Math.max(0,Math.min(window.innerWidth-r.width,e.clientX-dx)),y=Math.max(0,Math.min(window.innerHeight-r.height,e.clientY-dy));
+    CALL.px=x;CALL.py=y;b.style.right='auto';b.style.left=x+'px';b.style.top=y+'px'};
+  const up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);if(!moved)callMin(false)};
+  b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)}
 function callMin(v){if(CALL.st!=='conn')return;CALL.min=!!v;if(v)callPanel(false);callUI()}
 function callMedia(on){
   try{
     const ms=navigator.mediaSession;if(!ms)return;
-    if(!on){if(CALL.msOn){CALL.msOn=0;ms.metadata=null;ms.playbackState='none';['hangup','togglemicrophone'].forEach(x=>{try{ms.setActionHandler(x,null)}catch(e){}})}return}
+    if(!on){if(CALL.msOn){try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}CALL.msOn=0;ms.metadata=null;ms.playbackState='none';['hangup','togglemicrophone'].forEach(x=>{try{ms.setActionHandler(x,null)}catch(e){}})}return}
     if(CALL.msOn)return;CALL.msOn=1;
+    try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
     ms.metadata=new MediaMetadata({title:'語音通話中',artist:'銀夢英雄對決'});
     ms.playbackState='playing';
     try{ms.setActionHandler('hangup',()=>callEnd(true))}catch(e){}
@@ -1775,7 +1788,7 @@ window.addEventListener('beforeunload',()=>{try{callEnd(true)}catch(e){}});
 setInterval(()=>{try{ntfTick()}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
-{v:'v3.0',d:'2026/12/14',t:'通話擴音與穩定性',items:[['背景講話','切到後台時麥克風會繼續送聲音;如果手機或瀏覽器把麥克風中斷了,程式會自動重新取得麥克風並接回通話,回到遊戲時也會再檢查一次。'],['隱藏通話列','通話中按通話列的「－」可以把它縮成右側一個小圓標(只顯示時間),不會擋住名字和設定按鈕,點小圓標就展開;隱藏時通話照常進行。切到別的 App 或分頁時通話會繼續,通知列也會出現「掛斷 / 麥克風」控制(瀏覽器支援時)。'],['擴音','通話中左上角多了 🔊 按鈕,可以開關擴音;預設開啟。如果有接耳機或藍牙,聲音會維持在耳機,要強制擴音再按一次 🔊。部分瀏覽器(例如 iPhone 的 Safari)不允許網頁切換音訊輸出,這時請用手機音量鍵調整。'],['打牌不中斷','通話中進入對戰、3v3、切換畫面都不會斷線;通話期間螢幕會保持亮著(瀏覽器支援時),避免鎖屏後斷線;網路短暫中斷會自動重連,不會直接掛斷。'],['群主','發起通話的人仍然是群主,可以邀請最多 6 人、踢人;打牌時也能隨時點 👥 管理。']]},
+{v:'v3.0',d:'2026/12/14',t:'通話擴音與穩定性',items:[['背景講話','切到後台時麥克風會繼續送聲音;如果手機或瀏覽器把麥克風中斷了,程式會自動重新取得麥克風並接回通話,回到遊戲時也會再檢查一次。'],['隱藏通話列','通話中按通話列的「一」可以把它縮成一條細扁條(只顯示時間),可以用手指拖到不擋路的位置,點一下就展開;隱藏時通話照常進行。切到別的 App 或分頁時通話會繼續,通知列也會出現「掛斷 / 麥克風」控制(瀏覽器支援時)。'],['擴音','通話中左上角多了 🔊 按鈕,可以開關擴音;預設開啟。如果有接耳機或藍牙,聲音會維持在耳機,要強制擴音再按一次 🔊。部分瀏覽器(例如 iPhone 的 Safari)不允許網頁切換音訊輸出,這時請用手機音量鍵調整。'],['打牌不中斷','通話中進入對戰、3v3、切換畫面都不會斷線;通話期間螢幕會保持亮著(瀏覽器支援時),避免鎖屏後斷線;網路短暫中斷會自動重連,不會直接掛斷。'],['群主','發起通話的人仍然是群主,可以邀請最多 6 人、踢人;打牌時也能隨時點 👥 管理。']]},
 {v:'v2.9',d:'2026/12/14',t:'好友語音通話',items:[['語音通話','「系統 → 好友」的好友列表和聊天室都有 📞 按鈕,點了就會呼叫對方,對方在線上會收到來電通知,可以接聽或拒絕。通話中左上角會顯示通話時間,可以靜音或結束,打牌時也能繼續通話。'],['群組通話','發起通話的人就是群主。通話中點 👥 可以看成員、邀請更多好友(最多 6 人)、把人踢出通話;群主結束時全部人都會結束,成員可以自己離開。'],['注意','雙方都要在線上並允許麥克風權限;通話使用 PeerJS 點對點連線,人越多越吃網路,少數網路環境可能連不上。']]},
 {v:'v2.8',d:'2026/12/14',t:'好友聊天、邀請進房間、通知、達胖 ID',items:[['通知','有人加你好友時,主畫面會直接彈出通知,可以同意、拒絕或稍後;收到房間邀請和新訊息也會彈出。'],['邀請好友','連線對戰和 3v3 的房間畫面多了「邀請好友加入房間」,好友在線上就能一鍵邀請;好友按「加入」就會進到房間(房號也還是可以手動輸入)。'],['聊天','「系統 → 好友」每位好友旁有 💬,可以跟好友一對一聊天,有未讀會顯示紅點。對方要在線上才收得到,沒送到會標示。'],['特殊 ID','新增特殊 ID 1919810(達胖專屬),和作者 114514 一樣在名字旁顯示專屬標籤。']]},
 {v:'v2.7',d:'2026/12/13',t:'自動存檔與報名信',items:[['自動存檔','帳號資料(名字、ID、物品、稱號、好友、戰績、報名)每次變動都會自動存檔,並保留 2 份備份;主存檔損毀時會自動從備份還原。「系統 → 帳號」可看到最近一次存檔時間。'],['匯出匯入','「系統 → 帳號 → 💾 自動存檔與備份」可以匯出存檔代碼、貼上代碼匯入,換裝置或清除網站資料前先匯出就不會丟失。'],['報名信','報名、更新或取消飲夢職業比賽時,資料會自動寄到 ID 114514(作者)的信箱;作者不在線時會自動重試,上線後送達。報名頁會顯示是否已送達。']]},
