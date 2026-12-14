@@ -1221,7 +1221,7 @@ function friendInbox(d){
         ch=true}
       clr[k]=null;return}
     const id=k.slice(2),nm=cn(v.name)||id;
-    if(!okId(id)||id===me.uid||String(v.id)!==id){if(/^[rudxati]_/.test(k))clr[k]=null;return}
+    if(!okId(id)||id===me.uid||String(v.id)!==id){if(/^[rudxativ]_/.test(k))clr[k]=null;return}
     if(k.startsWith('r_')){
       let act='';
       ACC.upd(m=>{
@@ -1236,6 +1236,7 @@ function friendInbox(d){
     else if(k.startsWith('a_')){applyAck(id,true,v.name,v.av);clr[k]=null;ch=true}
     else if(k.startsWith('d_')){applyAck(id,false,v.name);clr[k]=null;ch=true}
     else if(k.startsWith('t_')){if(me.uid===AUTHOR_ID)tmailStore(v);clr[k]=null;ch=true}
+    else if(k.startsWith('v_')){try{callSig(id,v)}catch(e){}clr[k]=null}
     else if(k.startsWith('i_')){
       const code=String(v.code||''),age=Date.now()-(+v.t||0);
       if((me.friends||[]).some(f=>f.id===id)&&/^\d{4}$/.test(code)&&age<300000&&age>-60000){FR.invs[id]={name:nm,code,mode:v.mode==='p3'?'p3':'1v1',at:Date.now()};ch=true}
@@ -1330,7 +1331,7 @@ function friendPage(){
   +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>用 ID 加好友</b><input id="fid" inputmode="numeric" maxlength="7" placeholder="輸入對方的 ID" value="${eh(FR.add)}" oninput="FR.add=this.value" onkeydown="if(event.key==='Enter')friendAdd(this.value)" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;letter-spacing:2px"><button ${FR.addBusy?'disabled':''} onclick="friendAdd(document.getElementById('fid').value)">送出好友邀請</button>${msg}<small style="opacity:.65;line-height:1.5">對方要開著遊戲(在線上)才收得到邀請;對方同意後就會成為好友。</small></div>`
   +(fin.length?`<div style="${CARD}"><b>收到的邀請(${fin.length})</b>${fin.map(f=>row(fnm(f),`<button style="${sb}" onclick="friendAccept('${f.id}')">同意</button> <button class="g" style="${sb}" onclick="friendDecline('${f.id}')">拒絕</button>`)).join('')}</div>`:'')
   +(fout.length?`<div style="${CARD}"><b>等待對方同意(${fout.length})</b>${fout.map(f=>row(fnm(f),`<button class="g" style="${sb}" onclick="friendCancel('${f.id}')">取消</button>`)).join('')}</div>`:'')
-  +`<div style="${CARD}"><div style="display:flex;justify-content:space-between;align-items:center"><b>我的好友(${fr.length})</b><button class="g" ${FR.ref?'disabled':''} style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`+(fr.length?fr.map(f=>row(dot(f.id)+' '+fnm(f),`<button style="${sb}" onclick="friendChat('${f.id}')">💬${(me.cun&&me.cun[f.id])?`<b style="background:#e0332a;border-radius:9px;padding:0 6px;margin-left:4px">${me.cun[f.id]}</b>`:''}</button> <button class="g" style="${sb}" onclick="${FR.del===f.id?`friendRemove('${f.id}')`:`FR.del='${f.id}';render()`}">${FR.del===f.id?'確定移除?':'移除'}</button>`)).join(''):`<div style="opacity:.75;font-size:13px;margin-top:8px;text-align:center">還沒有好友,輸入朋友的 ID 加看看!</div>`)+`<div style="font-size:11px;opacity:.6;margin-top:8px">🟢 在線上 ⚪ 離線或查不到</div></div>`)}
+  +`<div style="${CARD}"><div style="display:flex;justify-content:space-between;align-items:center"><b>我的好友(${fr.length})</b><button class="g" ${FR.ref?'disabled':''} style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`+(fr.length?fr.map(f=>row(dot(f.id)+' '+fnm(f),`<button style="${sb}" onclick="friendChat('${f.id}')">💬${(me.cun&&me.cun[f.id])?`<b style="background:#e0332a;border-radius:9px;padding:0 6px;margin-left:4px">${me.cun[f.id]}</b>`:''}</button> <button style="${sb}" onclick="callStart('${f.id}')">📞</button> <button class="g" style="${sb}" onclick="${FR.del===f.id?`friendRemove('${f.id}')`:`FR.del='${f.id}';render()`}">${FR.del===f.id?'確定移除?':'移除'}</button>`)).join(''):`<div style="opacity:.75;font-size:13px;margin-top:8px;text-align:center">還沒有好友,輸入朋友的 ID 加看看!</div>`)+`<div style="font-size:11px;opacity:.6;margin-top:8px">🟢 在線上 ⚪ 離線或查不到</div></div>`)}
 /* ===== 好友:聊天、邀請進房間、通知 ===== */
 const chatClean=t=>String(t==null?'':t).replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,200);
 const chatUnread=m=>m?Object.keys(m.cun||{}).reduce((a,k)=>a+(m.cun[k]||0),0):0;
@@ -1351,7 +1352,7 @@ function chatPage(){
   if(!f){FR.cur=null;G.pm='fr';return friendPage()}
   const msgs=(me.chat&&me.chat[id])||[];
   const bub=m=>`<div style="display:flex;flex-direction:column;align-items:${m.f?'flex-end':'flex-start'}"><div style="max-width:78%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.5;word-break:break-all;background:${m.f?'#2f7d4f':'rgba(0,0,0,.35)'}">${eh(m.x)}</div><small style="opacity:.55;font-size:10px;margin-top:2px">${fmtT(m.at)}${m.f&&m.s===2?' · <span style="color:#ff9a8a">⚠ 未送達(對方可能不在線)</span>':''} <span onclick="chatDel('${id}',${m.at},${m.f?1:0})" style="padding:2px 8px;cursor:pointer;font-size:13px">🗑</span></small></div>`;
-  return pgHead('💬 '+eh(cn(f.name)||f.id)+(SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''),"FR.cur=null;G.pm='fr';render()")
+  return pgHead('💬 '+eh(cn(f.name)||f.id)+(SPECIALS[f.id]?' '+SPECIALS[f.id].tag:'')+' <button style="min-width:0;padding:4px 10px;font-size:15px;margin-left:6px" onclick="callStart(\''+id+'\')">📞</button>',"FR.cur=null;G.pm='fr';render()")
    +`<div style="margin:56px 0 78px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;text-align:left">`
    +(msgs.length?`<div style="text-align:center"><button class="g" style="min-width:0;padding:5px 12px;font-size:13px" onclick="chatClear('${id}')">${FR.clr===id?'再按一次確定清空':'清空聊天'}</button></div>`:'')
    +(msgs.length?msgs.map(bub).join(''):`<div style="${CARD};text-align:center;opacity:.8;font-size:13px">還沒有訊息,打個招呼吧!<br><small>對方需要在線上才收得到訊息。</small></div>`)
@@ -1415,6 +1416,7 @@ function ntfBeep(){
 function ntfItems(){
   const me=ACC.me();if(!me)return [];
   const out=[],nm=f=>eh(cn(f.name)||f.id),bt=(t,f,g)=>[t,f,g];
+  if(CALL.st==='in')out.push({k:'v'+CALL.id+CALL.s,h:`📞 <b>${eh(CALL.name)}</b> 來電…`,b:[bt('接聽','callAccept()'),bt('拒絕','callEnd(true)',1)]});
   const msgItems=()=>{
     const cu=me.cun||{};
     Object.keys(cu).forEach(id=>{
@@ -1437,9 +1439,103 @@ function ntfTick(){
   let el=document.getElementById('ntf');
   if(!el){el=document.createElement('div');el.id='ntf';el.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);width:min(94vw,420px);z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none';if(document.body)document.body.appendChild(el);else return}
   el.innerHTML=items.map(x=>`<div style="pointer-events:auto;background:#1d3a2c;color:#fff;border:2px solid #ffd24d;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:14px;display:flex;flex-direction:column;gap:8px"><div style="line-height:1.5">${x.h}</div><div style="display:flex;gap:8px;justify-content:flex-end">${x.b.map(b=>`<button class="${b[2]?'g':''}" style="min-width:0;padding:6px 14px;font-size:13px" onclick="${b[1]}">${b[0]}</button>`).join('')}</div></div>`).join('')}
+/* ===== 好友語音通話(PeerJS 語音) ===== */
+const CALL={st:'idle'};
+function callMsg(t){let e=document.getElementById('fst');if(e)e.remove();e=document.createElement('div');e.id='fst';e.textContent=t;document.body.appendChild(e);setTimeout(()=>{try{e.remove()}catch(x){}},3500)}
+function callMic(){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+function callSet(o){Object.assign(CALL,o);try{ntfTick()}catch(e){}callUI()}
+function callRing(on){clearInterval(CALL.ri);CALL.ri=null;if(on){try{ntfBeep()}catch(e){}CALL.ri=setInterval(()=>{try{ntfBeep()}catch(e){}},2000)}}
+function callAudio(stream){
+  let a=document.getElementById('clau');
+  if(!a){a=document.createElement('audio');a.id='clau';a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a);
+    document.addEventListener('click',()=>{try{if(a.srcObject&&a.paused)a.play()}catch(e){}})}
+  a.srcObject=stream;const p=a.play();if(p&&p.catch)p.catch(()=>callMsg('點一下畫面以開啟對方的聲音'))}
+function callText(){
+  if(CALL.st==='conn'){const t=Math.floor((Date.now()-CALL.t0)/1000);return '🎧 '+eh(CALL.name)+' '+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+  return (CALL.st==='out'?'📞 呼叫 ':'⏳ 連線 ')+eh(CALL.name)+'…'}
+function callUI(){
+  let b=document.getElementById('clb');
+  if(CALL.st==='idle'||CALL.st==='in'){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='clb';b.style.cssText='position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;z-index:99998;display:flex;align-items:center;gap:6px;background:rgba(20,50,40,.92);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.4)';document.body.appendChild(b)}
+  const bs='min-width:0;padding:4px 10px;font-size:14px;border-radius:999px;border:0;';
+  b.innerHTML='<span id="clt">'+callText()+'</span>'+(CALL.st==='conn'?'<button style="'+bs+'" onclick="callMute()">'+(CALL.mute?'🔇':'🎤')+'</button>':'')+'<button style="'+bs+'background:#c0392b;color:#fff" onclick="callEnd(true)">'+(CALL.st==='conn'?'結束':'取消')+'</button>'}
+function callTick(){const e=document.getElementById('clt');if(e&&CALL.st==='conn')e.textContent=callText()}
+function callMute(){if(CALL.st!=='conn')return;CALL.mute=!CALL.mute;try{CALL.stream.getAudioTracks().forEach(t=>{t.enabled=!CALL.mute})}catch(e){}callUI()}
+function callBind(c){
+  CALL.call=c;const s=CALL.s;
+  c.on('stream',rs=>{if(CALL.s!==s||CALL.st==='conn')return;clearTimeout(CALL.tm);callAudio(rs);callSet({st:'conn',t0:Date.now()});clearInterval(CALL.iv);CALL.iv=setInterval(callTick,1000)});
+  c.on('close',()=>{if(CALL.s===s)callEnd(false,'通話已結束')});
+  c.on('error',()=>{if(CALL.s===s)callEnd(false,'通話中斷')})}
+function callEnd(notify,msg){
+  if(CALL.st==='idle')return;
+  const id=CALL.id,s=CALL.s,kind=CALL.st==='in'?'dec':'end',me=ACC.me();
+  if(notify&&me&&okId(id)){try{friendSend(id,{['v_'+me.uid]:{id:me.uid,k:kind,s,t:Date.now()}})}catch(e){}}
+  clearTimeout(CALL.tm);clearInterval(CALL.iv);callRing(false);
+  try{CALL.call&&CALL.call.close()}catch(e){}
+  try{CALL.stream&&CALL.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  try{CALL.peer&&CALL.peer.destroy()}catch(e){}
+  const a=document.getElementById('clau');if(a){try{a.srcObject=null}catch(e){}}
+  Object.keys(CALL).forEach(x=>{delete CALL[x]});CALL.st='idle';
+  callUI();try{ntfTick()}catch(e){}
+  if(msg)callMsg(msg)}
+async function callStart(id){
+  const me=ACC.me();if(!me||!okId(id))return;
+  const f=(me.friends||[]).find(x=>x.id===id);if(!f)return;
+  if(CALL.st!=='idle')return callMsg(CALL.id===id?'已經在通話中':'目前正在通話');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return callMsg('這個瀏覽器不支援語音通話(需要 https 與麥克風)');
+  const s=Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+  callSet({st:'out',id,name:cn(f.name)||id,s,mute:false});
+  let stream;
+  try{stream=await callMic()}catch(e){if(CALL.s===s)callEnd(false,'無法使用麥克風,請允許麥克風權限');return}
+  if(CALL.s!==s||CALL.st!=='out'){stream.getTracks().forEach(t=>t.stop());return}
+  CALL.stream=stream;
+  try{await loadPeer()}catch(e){if(CALL.s===s)callEnd(false,'語音元件載入失敗,請檢查網路');return}
+  if(CALL.s!==s)return;
+  let peer;try{peer=new Peer()}catch(e){callEnd(false,'語音元件啟動失敗');return}
+  CALL.peer=peer;
+  peer.on('error',()=>{if(CALL.s===s)callEnd(true,'通話連線失敗')});
+  peer.on('call',c=>{if(CALL.s!==s||CALL.st!=='out'||CALL.call){try{c.close()}catch(e){}return}c.answer(CALL.stream);callBind(c)});
+  peer.on('open',async pid=>{
+    if(CALL.s!==s)return;
+    const ok=await friendSend(id,{['v_'+me.uid]:{id:me.uid,k:'ring',p:pid,s,t:Date.now()}});
+    if(CALL.s!==s)return;
+    if(!ok){callEnd(false,'對方不在線上,無法通話');return}
+    CALL.tm=setTimeout(()=>{if(CALL.s===s&&CALL.st!=='conn')callEnd(true,'對方沒有接聽')},45000)})}
+async function callAccept(){
+  if(CALL.st!=='in')return;
+  const s=CALL.s,pid=CALL.pid;
+  callRing(false);clearTimeout(CALL.tm);callSet({st:'wait'});
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){callEnd(true,'這個瀏覽器不支援語音通話');return}
+  let stream;
+  try{stream=await callMic()}catch(e){if(CALL.s===s)callEnd(true,'無法使用麥克風,請允許麥克風權限');return}
+  if(CALL.s!==s||CALL.st!=='wait'){stream.getTracks().forEach(t=>t.stop());return}
+  CALL.stream=stream;
+  try{await loadPeer()}catch(e){if(CALL.s===s)callEnd(true,'語音元件載入失敗,請檢查網路');return}
+  if(CALL.s!==s)return;
+  let peer;try{peer=new Peer()}catch(e){callEnd(true,'語音元件啟動失敗');return}
+  CALL.peer=peer;
+  peer.on('error',()=>{if(CALL.s===s)callEnd(true,'通話連線失敗')});
+  peer.on('open',()=>{if(CALL.s!==s)return;try{const c=peer.call(pid,stream);if(!c){callEnd(true,'通話連線失敗');return}callBind(c)}catch(e){callEnd(true,'通話連線失敗')}});
+  CALL.tm=setTimeout(()=>{if(CALL.s===s&&CALL.st!=='conn')callEnd(true,'連線逾時')},25000)}
+function callSig(id,v){
+  const me=ACC.me();if(!me||!(me.friends||[]).some(f=>f.id===id))return;
+  const s=String(v.s||'');
+  if(v.k==='ring'){
+    const age=Date.now()-(+v.t||0);
+    if(!(age<60000&&age>-60000))return;
+    if(!/^[\w-]{1,64}$/.test(String(v.p||''))||!/^[\w-]{1,40}$/.test(s))return;
+    if(CALL.st!=='idle'){if(CALL.id===id&&CALL.s===s)return;friendSend(id,{['v_'+me.uid]:{id:me.uid,k:'dec',s,t:Date.now()}});return}
+    const f=(me.friends||[]).find(x=>x.id===id);
+    callSet({st:'in',id,name:cn(f.name)||id,s,pid:String(v.p),mute:false});
+    callRing(true);
+    CALL.tm=setTimeout(()=>{if(CALL.s===s&&CALL.st==='in')callEnd(false,'錯過了來電')},45000);
+  }else if(v.k==='end'||v.k==='dec'){
+    if(CALL.st!=='idle'&&CALL.id===id&&(!s||s===CALL.s))callEnd(false,v.k==='dec'?'對方拒絕了通話':(CALL.st==='in'?'對方已取消通話':'通話已結束'))}}
+window.addEventListener('beforeunload',()=>{try{callEnd(true)}catch(e){}});
 setInterval(()=>{try{ntfTick()}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v2.9',d:'2026/12/14',t:'好友語音通話',items:[['語音通話','「系統 → 好友」的好友列表和聊天室都有 📞 按鈕,點了就會呼叫對方,對方在線上會收到來電通知,可以接聽或拒絕。通話中左上角會顯示通話時間,可以靜音或結束,打牌時也能繼續通話。'],['注意','雙方都要在線上並允許麥克風權限;通話使用 PeerJS 點對點連線,少數網路環境可能連不上。']]},
 {v:'v2.8',d:'2026/12/14',t:'好友聊天、邀請進房間、通知、達胖 ID',items:[['通知','有人加你好友時,主畫面會直接彈出通知,可以同意、拒絕或稍後;收到房間邀請和新訊息也會彈出。'],['邀請好友','連線對戰和 3v3 的房間畫面多了「邀請好友加入房間」,好友在線上就能一鍵邀請;好友按「加入」就會進到房間(房號也還是可以手動輸入)。'],['聊天','「系統 → 好友」每位好友旁有 💬,可以跟好友一對一聊天,有未讀會顯示紅點。對方要在線上才收得到,沒送到會標示。'],['特殊 ID','新增特殊 ID 1919810(達胖專屬),和作者 114514 一樣在名字旁顯示專屬標籤。']]},
 {v:'v2.7',d:'2026/12/13',t:'自動存檔與報名信',items:[['自動存檔','帳號資料(名字、ID、物品、稱號、好友、戰績、報名)每次變動都會自動存檔,並保留 2 份備份;主存檔損毀時會自動從備份還原。「系統 → 帳號」可看到最近一次存檔時間。'],['匯出匯入','「系統 → 帳號 → 💾 自動存檔與備份」可以匯出存檔代碼、貼上代碼匯入,換裝置或清除網站資料前先匯出就不會丟失。'],['報名信','報名、更新或取消飲夢職業比賽時,資料會自動寄到 ID 114514(作者)的信箱;作者不在線時會自動重試,上線後送達。報名頁會顯示是否已送達。']]},
 {v:'v2.6',d:'2026/12/13',t:'好友系統與 ID',items:[['ID','每個帳號都有自己的 6 位數 ID,每個帳號都不一樣;作者的 ID 是 114514(其他人不會抽到)。ID 顯示在「系統 → 帳號」和「系統 → 好友」。'],['加好友','「系統 → 好友」輸入朋友的 ID 就能送出邀請,對方同意後成為好友;也能拒絕、取消邀請、移除好友,並看到好友是否在線上。'],['限制','沒有伺服器時是點對點連線,對方要開著遊戲才收得到邀請;好友名單存在這個帳號(這個瀏覽器)裡。']]},
