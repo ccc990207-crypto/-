@@ -2212,7 +2212,7 @@ function render(){
     ov.style.display='none';
     app.innerHTML=`<div class="bar"><span>你選角</span><span>${pk.length}/3 · ${pts(pk)}/10 點</span></div>`+
       CH.map((c,i)=>!vis(c)?'':`<div class="rc ${pk.includes(i)||pk.includes(i+100)?'on':''}${bn.includes(i)?' bn':''}" style="border-left-color:${RC[c.ro]}" ${bn.includes(i)?'':`onclick="dpick(${i})"`}><span class="e">${ei(c.e,1.3)}</span><div><b>${c.n}</b> ${c.tr}·${c.ro}·${c.pt}點${bn.includes(i)?' 🚫BAN':''}<br><small>持久${c.id==='x'?1350:c.hp} 撅${c.atk} 缸${c.pd} 套${c.md}</small><br><small>${c.ps}</small>${c.fm&&!bn.includes(i)?`<br><button class="g" style="padding:3px 10px;font-size:11px;min-height:0;min-width:0" onclick="event.stopPropagation();dpick(${i+100})">我修院先出</button>${pk.includes(i+100)?' ✔先出:我修院':pk.includes(i)?' ✔先出:德川':''}`:''}</div></div>`).join('')+
-      `<button ${pk.length<3?'disabled':''} onclick="dok()">確認陣容</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
+      `<button ${pk.length<3&&!pk.some(i=>CH[i%100].id==='nake')?'disabled':''} onclick="dok()">${pk.length<3&&pk.some(i=>CH[i%100].id==='nake')?'納克一個人開戰':'確認陣容'}</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑(技能)</button><button class="g" onclick="G={menu:true};render()">回主選單</button>`;return}
   ov.style.display='none';
   const V=hs(),aiT=waitPh(),u=!aiT&&G.sel!==null?G.S[G.p][G.sel]:null,tg=u&&G.mode&&!G.mode.ally&&!G.mode.soul;
   let panel='<div>點金框單位行動。全員行動完換對方。</div>';
