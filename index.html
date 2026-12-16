@@ -1424,7 +1424,7 @@ function friendInbox(d){
       if(okId(cid)&&String(v.id)===cid&&cid!==me.uid&&fr0&&x){
         const open=G.pm==='fc'&&FR.cur===cid;
         ACC.upd(m=>{m.chat=m.chat||{};const a=m.chat[cid]=m.chat[cid]||[];a.push({f:0,x,at:Date.now()});if(a.length>100)a.splice(0,a.length-100);if(!open){m.cun=m.cun||{};m.cun[cid]=(m.cun[cid]||0)+1}});
-        if(!open){ntfBeep();bgNotify('m'+cid,'💬 '+cn(fr0.name||cid),x)}
+        if(!open)ntfBeep()
         ch=true}
       clr[k]=null;return}
     const id=k.slice(2),nm=cn(v.name)||id;
@@ -1436,7 +1436,6 @@ function friendInbox(d){
         if(m.friends.some(f=>f.id===id))act='already';
         else if(m.fout.some(f=>f.id===id)){m.fout=m.fout.filter(f=>f.id!==id);m.friends.push({id,name:nm,at:Date.now(),av:thumbOK(v.av)});act='mutual'}
         else if(!m.fin.some(f=>f.id===id)){m.fin.push({id,name:nm,at:Date.now(),av:thumbOK(v.av)});act='new'}});
-      if(act==='new')bgNotify('r'+id,'👥 好友邀請',nm+'(ID '+id+') 想加你為好友');
       if(act==='already'||act==='mutual')clr['k_'+id]={id:me.uid,name:me.name,t:Date.now(),av:friendProf(me).av};
       clr[k]=null;ch=true}
     else if(k.startsWith('u_')){
@@ -1447,7 +1446,7 @@ function friendInbox(d){
     else if(k.startsWith('v_')){try{callSig(id,v)}catch(e){}clr[k]=null}
     else if(k.startsWith('i_')){
       const code=String(v.code||''),age=Date.now()-(+v.t||0);
-      if((me.friends||[]).some(f=>f.id===id)&&/^\d{4}$/.test(code)&&age<300000&&age>-60000){FR.invs[id]={name:nm,code,mode:v.mode==='p3'?'p3':'1v1',at:Date.now()};ch=true;bgNotify('i'+id,'🎮 房間邀請',nm+' 邀請你加入房間 '+code)}
+      if((me.friends||[]).some(f=>f.id===id)&&/^\d{4}$/.test(code)&&age<300000&&age>-60000){FR.invs[id]={name:nm,code,mode:v.mode==='p3'?'p3':'1v1',at:Date.now()};ch=true}
       clr[k]=null}});
   if(Object.keys(clr).length){try{FR.doc.update(clr).catch(()=>{})}catch(e){}}
   if(ch)frRender()}
@@ -1564,7 +1563,6 @@ function friendPage(){
   const fnm=f=>`<span style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><span style="flex:none">${avImg(f,40)}</span><span style="min-width:0">${f.tt&&ITEMS[f.tt]?ttSpan(f.tt,12)+'<br>':''}${nmid(f)}</span></span>`;
   return subHead('好友')+sysWrap(
    `<div style="${CARD};text-align:center"><div style="font-size:12px;opacity:.7">我的 ID(給朋友,讓他加你)</div><div style="font-size:32px;font-weight:800;letter-spacing:3px;margin:4px 0">${eh(me.uid)}</div>${SPECIALS[me.uid]?'<div style="color:#ffd24d;font-size:13px">'+SPECIALS[me.uid].tag+' · 特殊 ID</div>':''}<button class="g" style="${sb}" onclick="try{navigator.clipboard.writeText('${me.uid}');fmsg('已複製 ID')}catch(e){fmsg('這個瀏覽器無法複製,請手動記下 ID',1)}">複製 ID</button><div style="font-size:12px;opacity:.75;margin-top:6px">${FR.doc?'🟢 你在線上,朋友可以用 ID 找到你':'⚪ 尚未連上伺服器,朋友暫時找不到你'}</div></div>`
-  +`<div style="${CARD};display:flex;flex-direction:column;gap:6px"><b>📲 來電 / 訊息通知</b><div style="font-size:13px;line-height:1.5">${bgPerm()==='granted'?'✅ 手機通知已開啟:切到別的 App 時,來電、好友邀請、新訊息會跳到手機通知。':bgPerm()==='denied'?'⚠️ 通知被瀏覽器封鎖,請到瀏覽器的網站設定裡允許通知。':bgPerm()==='unsupported'?'這個瀏覽器不支援網頁通知(iPhone 需先「加入主畫面」)。':'還沒開啟手機通知。'}</div>${bgPerm()==='default'?`<button style="${sb}" onclick="bgAsk()">開啟手機通知</button>`:''}<div style="font-size:13px;line-height:1.5">${bgPref()?'🟢 背景待命已開:把遊戲掛在背景(例如去畫畫、看影片)也能講話、收來電。':'⚪ 背景待命已關:遊戲在背景太久可能被系統暫停。'}</div><button class="g" style="${sb}" onclick="bgToggle()">${bgPref()?'關閉背景待命':'開啟背景待命'}</button><small style="opacity:.65;line-height:1.5">通話中遊戲在背景會繼續收發聲音;若把瀏覽器整個關掉(從多工清單滑掉),就收不到了。</small></div>`
   +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>用 ID 加好友</b><input id="fid" inputmode="numeric" maxlength="7" placeholder="輸入對方的 ID" value="${eh(FR.add)}" oninput="FR.add=this.value" onkeydown="if(event.key==='Enter')friendAdd(this.value)" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;letter-spacing:2px"><button ${FR.addBusy?'disabled':''} onclick="friendAdd(document.getElementById('fid').value)">送出好友邀請</button>${msg}<small style="opacity:.65;line-height:1.5">對方離線也可以先送出邀請;對方下次上線就會收到,同意後就會成為好友。</small></div>`
   +(fin.length?`<div style="${CARD}"><b>收到的邀請(${fin.length})</b>${fin.map(f=>row(fnm(f),`<button style="${sb}" onclick="friendAccept('${f.id}')">同意</button> <button class="g" style="${sb}" onclick="friendDecline('${f.id}')">拒絕</button>`)).join('')}</div>`:'')
   +(fout.length?`<div style="${CARD}"><b>等待對方同意(${fout.length})</b>${fout.map(f=>row(fnm(f)+(f.q?'<br><small style="color:#ffd24d">⏳ 對方離線,上線後自動送出</small>':''),`<button class="g" style="${sb}" onclick="friendCancel('${f.id}')">取消</button>`)).join('')}</div>`:'')
@@ -1681,7 +1679,7 @@ const CALL={st:'idle'},CALL_MAX=6;
 function callMsg(t){let e=document.getElementById('fst');if(e)e.remove();e=document.createElement('div');e.id='fst';e.textContent=t;document.body.appendChild(e);setTimeout(()=>{try{e.remove()}catch(x){}},3500)}
 function callMic(){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
 function callSet(o){Object.assign(CALL,o);try{ntfTick()}catch(e){}callUI()}
-function callRing(on){clearInterval(CALL.ri);CALL.ri=null;CALL.rn=0;if(!on){try{bgClose('call')}catch(e){}}if(on){try{ntfBeep()}catch(e){}CALL.ri=setInterval(()=>{try{ntfBeep()}catch(e){}try{CALL.rn=(CALL.rn||0)+1;if(document.visibilityState!=='visible'&&CALL.rn%3===0&&CALL.st==='in')bgNotify('call','📞 '+cn(CALL.name)+' 打給你','語音來電,點一下回到遊戲接聽',{ring:1})}catch(e){}},2000)}}
+function callRing(on){clearInterval(CALL.ri);CALL.ri=null;if(on){try{ntfBeep()}catch(e){}CALL.ri=setInterval(()=>{try{ntfBeep()}catch(e){}},2000)}}
 function callCount(){return CALL.host?1+Object.keys(CALL.mem||{}).length:Math.max(2,(CALL.ros||[]).length)}
 function callAudio(u,stream){
   const id='clau_'+u;let a=document.getElementById(id);
@@ -1817,7 +1815,7 @@ function callMin(v){if(CALL.st!=='conn')return;CALL.min=!!v;if(v)callPanel(false
 function callMedia(on){
   try{
     const ms=navigator.mediaSession;if(!ms)return;
-    if(!on){if(CALL.msOn){try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}CALL.msOn=0;ms.metadata=null;ms.playbackState='none';['hangup','togglemicrophone'].forEach(x=>{try{ms.setActionHandler(x,null)}catch(e){}});setTimeout(()=>{try{bgMeta()}catch(e){}},0)}return}
+    if(!on){if(CALL.msOn){try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}CALL.msOn=0;ms.metadata=null;ms.playbackState='none';['hangup','togglemicrophone'].forEach(x=>{try{ms.setActionHandler(x,null)}catch(e){}})}return}
     if(CALL.msOn)return;CALL.msOn=1;
     try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
     ms.metadata=new MediaMetadata({title:'語音通話中',artist:'銀夢英雄對決'});
@@ -2011,7 +2009,6 @@ function callSig(id,v){
     const f=(me.friends||[]).find(x=>x.id===id);
     callSet({st:'in',host:false,id,name:cn(f.name)||id,s,pid:String(v.p),g:Math.max(1,Math.min(CALL_MAX,Math.floor(+v.g)||1)),mute:false});
     callRing(true);
-    bgNotify('call','📞 '+cn(f.name||id)+' 打給你',(Math.max(1,Math.min(CALL_MAX,Math.floor(+v.g)||1))>1?'群組通話邀請':'語音來電')+',點一下回到遊戲接聽',{ring:1});
     CALL.tm=setTimeout(()=>{if(CALL.s===s&&CALL.st==='in')callEnd(false,'錯過了來電')},45000);
   }else if(v.k==='end'||v.k==='dec'){
     if(CALL.st==='idle')return;
@@ -2023,78 +2020,10 @@ function callSig(id,v){
       callCheckEmpty(v.k==='dec'?'對方拒絕了通話':'通話已結束');return}
     if(CALL.id===id&&(!s||s===CALL.s))callEnd(false,v.k==='dec'?'對方拒絕了通話':(CALL.st==='in'?'對方已取消通話':'通話已結束'))}}
 window.addEventListener('beforeunload',()=>{try{callEnd(true)}catch(e){}});
-/* ===== v3.5 手機通知 + 背景待命 ===== */
-const BGK={a:null,on:0,n:0};
-const bgPref=()=>{try{return localStorage.getItem('bgk')!=='0'}catch(e){return true}};
-function bgPerm(){try{return 'Notification' in window?Notification.permission:'unsupported'}catch(e){return 'unsupported'}}
-function bgAsk(){try{if('Notification' in window&&Notification.permission==='default'){const r=Notification.requestPermission();if(r&&r.then)r.then(()=>{try{frRender()}catch(e){}}).catch(()=>{})}}catch(e){}}
-const BGN={};
-async function bgNotify(tag,title,body,o){
-  try{
-    o=o||{};
-    if(!('Notification' in window)||Notification.permission!=='granted')return;
-    if(document.visibilityState==='visible'&&!o.always)return;
-    const opt={body:String(body||'').slice(0,120),tag,renotify:true,requireInteraction:!!o.ring,vibrate:o.ring?[400,200,400,200,400]:[120,60,120],silent:false};
-    try{const reg=navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,opt);return}}catch(e){}
-    try{BGN[tag]&&BGN[tag].close()}catch(e){}
-    const n=new Notification(title,opt);BGN[tag]=n;
-    n.onclick=()=>{try{window.focus()}catch(e){}try{n.close()}catch(e){}};
-    n.onclose=()=>{if(BGN[tag]===n)delete BGN[tag]}
-  }catch(e){}}
-async function bgClose(tag){
-  try{BGN[tag]&&BGN[tag].close()}catch(e){}delete BGN[tag];
-  try{const reg=navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&await navigator.serviceWorker.getRegistration();if(reg&&reg.getNotifications)(await reg.getNotifications({tag})).forEach(n=>n.close())}catch(e){}}
-function bgWav(){
-  const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
-  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
-  for(let i=0;i<n;i++)b[44+i]=128+((i>>3)&1);
-  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
-function bgMeta(){
-  try{
-    const ms=navigator.mediaSession;if(!ms||CALL.msOn||!BGK.a)return;
-    ms.metadata=new MediaMetadata({title:'背景待命中(可接聽來電)',artist:'銀夢英雄對決'});ms.playbackState='playing';
-    try{ms.setActionHandler('pause',()=>{try{BGK.a&&BGK.a.play()}catch(e){}})}catch(e){}
-    try{ms.setActionHandler('play',()=>{try{BGK.a&&BGK.a.play()}catch(e){}})}catch(e){}
-  }catch(e){}}
-function bgKeep(on){
-  try{
-    if(!on){
-      const a=BGK.a;BGK.a=null;BGK.on=0;
-      if(a){try{a.pause();a.removeAttribute('src');a.load&&a.load();a.remove()}catch(e){}}
-      try{const ms=navigator.mediaSession;if(ms&&!CALL.msOn){ms.metadata=null;ms.playbackState='none';['play','pause'].forEach(x=>{try{ms.setActionHandler(x,null)}catch(e){}})}}catch(e){}
-      return}
-    if(BGK.a)return;
-    const a=document.createElement('audio');a.loop=true;a.setAttribute('playsinline','');a.className='bgk';a.src=bgWav();a.style.display='none';document.body.appendChild(a);
-    BGK.a=a;
-    const p=a.play();
-    if(p&&p.catch)p.catch(()=>{if(BGK.a===a){BGK.a=null;try{a.remove()}catch(e){}}});
-    BGK.on=1;bgMeta();
-    try{if(!BGK.lk&&navigator.locks&&navigator.locks.request){BGK.lk=1;navigator.locks.request('ym-bg',()=>new Promise(()=>{})).catch(()=>{})}}catch(e){}
-  }catch(e){}}
-function bgBoot(){
-  try{
-    if(!ACC.me()){if(BGK.a)bgKeep(false);return}
-    if(bgPref()&&!BGK.a)bgKeep(true);
-    if(!BGK.ask&&bgPerm()==='default'){BGK.ask=1;let d=false;try{d=localStorage.getItem('bgask')==='1'}catch(e){}if(!d){try{localStorage.setItem('bgask','1')}catch(e){}bgAsk()}}
-  }catch(e){}}
-function bgToggle(){
-  const on=!bgPref();try{localStorage.setItem('bgk',on?'1':'0')}catch(e){}
-  if(on)bgKeep(true);else bgKeep(false);frRender()}
-['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,bgBoot,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{
-  try{
-    if(document.visibilityState==='visible'){
-      bgClose('call');
-      if(ACC.me()&&!FR.doc&&!FR.busy)friendBoot();
-      if(BGK.a&&BGK.a.paused){const q=BGK.a.play();if(q&&q.catch)q.catch(()=>{})}
-      friendFlush()}
-  }catch(e){}});
-document.addEventListener('resume',()=>{try{if(ACC.me()&&!FR.doc&&!FR.busy)friendBoot();if(BGK.a&&BGK.a.paused)BGK.a.play().catch(()=>{});if(CALL.peer&&CALL.peer.disconnected)callReconnect(CALL.s)}catch(e){}});
 
 setInterval(()=>{try{ntfTick()}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
-{v:'v3.5',d:'2026/12/16',t:'離線加好友與背景通話',items:[['離線送好友邀請','加好友時對方不在線上也能送出:邀請會先登記在「等待對方同意」裡(標示「對方離線,上線後自動送出」),你的遊戲開著時每分鐘自動重試,對方上線就會收到並跳通知。'],['背景通話','通話中把遊戲掛到背景(例如去畫畫、錄影片)會繼續講話和聽聲音;新增「背景待命」(好友頁可開關),遊戲在背景時用靜音播放維持連線,並在通知列顯示待命。'],['手機通知','來電、好友邀請、房間邀請、新訊息在遊戲不在前景時會直接跳到手機通知(第一次需要允許通知);來電會持續提醒,點通知就回到遊戲接聽。']]},
 {v:'v3.4',d:'2026/12/16',t:'飲夢杯稱號改由信箱領取',items:[['稱號發放','〔第一屆飲夢杯〕世界第一、第二、第三不再直接發到帳號裡,改成寄到得獎 ID 的信箱,到「系統 → 信箱」領取附件就能拿到稱號(沒有稱號時會自動裝備)。原本自動發放的做法已刪除。'],['開局動畫','世界第一、第二、第三的文字拿掉「。」,排版改成「世界」在上、「第一」往右錯開;字體換成粗毛筆風格。'],['主頁面','主頁面的 ⚙️、📢、❓ 三個按鈕移到名字下方、靠左排列,不再壓到名字和稱號。']]},
 {v:'v3.3',d:'2026/12/16',t:'角色加強',items:[['獵奇女俠','持久力 480→600、撅力 70→90、缸和套 65→75;概念神威壓傷害加成 +20%→+25%;皮鞭 100→120(上限 150、200→180、240);紅色蠟燭灼燒 60→80;手銬與腳鐐冷卻 5→4 回合。'],['伸治','等等、等一下!:暈眩 1 回合→3 回合。'],['小胖','被動改名為「廚師」,觸發機率 30%→50%;是故意的:被打時全隊各反擊 100 迫真傷,沒被打全隊回復 70→100,只剩小胖一人時敵方不能跳過。'],['〈雷普王〉喧','持久力 1100→1200;跳過疊撅力 50→70;新增被暈眩技能打到有 10% 機率不被暈;雷噗嘰啪撅力 +150→+200;雷普剛烈消耗撅力 200→150。']]},
 {v:'v3.2',d:'2026/12/14',t:'池沼演出調整',items:[['叔叔我啊………(池沼)','葛城蓮的池沼改用黑屏獨白演出:全螢幕黑屏,先說「叔叔我啊……」,再說「『最喜歡武士刀了』」;說完畫面轉白,被指定的敵方角色卡片變黑,被連砍數刀,砍完才顯示傷害與血量變化。演出期間無法操作。'],['撅合斬','奮起狀態的撅合斬還原為原本的演出:黑屏從上下合攏,武士刀橫斬全螢幕。']]},
