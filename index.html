@@ -375,7 +375,49 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* 反擊選擇 */
 .nz-cp{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
 .nz-cpb{background:var(--felt2);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;max-width:340px;width:100%;text-align:center;color:var(--txt);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.cup{position:fixed;inset:0;z-index:99996;overflow:hidden;background:#000;touch-action:manipulation;transition:opacity .55s}
+.cup.out{opacity:0;pointer-events:none}
+.cup.shk{animation:cupShk .32s linear}
+@keyframes cupShk{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,2px)}}
+.cup .cx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;font-size:min(34vw,21vh);line-height:1.05;pointer-events:none}
+.cup .cr{display:flex;justify-content:center}
+.cup .g{position:relative;display:inline-block;width:1.16em;text-align:center;font-weight:900}
+.cup .g b{font-weight:900}
+.cup .g i{position:absolute;right:.02em;bottom:.05em;font-style:normal;font-size:.4em;font-weight:900}
+.cup .cs{margin-top:.2em;font-size:min(5.2vw,3.2vh);letter-spacing:.2em;font-weight:700;opacity:0}
+.cup .sp{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:cupSp .65s ease-out forwards}
+@keyframes cupSp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.cup1 .amb{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,200,0,.12),transparent 62%)}
+.cup1 .g{opacity:0;filter:brightness(1) blur(0) drop-shadow(0 0 .08em #ffb300) drop-shadow(0 0 .22em rgba(255,170,0,.6))}
+.cup1 .g b{background:linear-gradient(180deg,#fffbd0 0%,#ffd84a 45%,#c98a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.cup1 .g i{color:#ffd84a}
+.cup1 .g.on{animation:cupPop .55s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes cupPop{0%{opacity:0;transform:scale(2.4);filter:brightness(5) blur(6px) drop-shadow(0 0 .08em #ffb300) drop-shadow(0 0 .22em rgba(255,170,0,.6))}35%{opacity:1}100%{opacity:1;transform:scale(1);filter:brightness(1) blur(0) drop-shadow(0 0 .08em #ffb300) drop-shadow(0 0 .22em rgba(255,170,0,.6))}}
+.cup1 .bolt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 8px #ffd000) drop-shadow(0 0 22px #ff9d00);animation:cupBolt .4s linear forwards}
+@keyframes cupBolt{0%{opacity:0}8%{opacity:1}22%{opacity:.25}34%{opacity:1}100%{opacity:0}}
+.cup1 .fl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,250,200,.95),rgba(255,200,40,.55) 45%,rgba(255,180,0,0) 75%);animation:cupFl .42s ease-out forwards}
+@keyframes cupFl{0%{opacity:1}100%{opacity:0}}
+.cup1 .cx.fin .cs{opacity:1;transition:opacity .9s;color:#ffd84a;text-shadow:0 0 12px #ffb300}
+.cup1 .cx.fin .g b{animation:cupShine 1.1s ease-in-out infinite alternate}
+@keyframes cupShine{from{filter:brightness(1)}to{filter:brightness(1.5)}}
+.cup2{background:transparent}
+.cup2 .wall{position:absolute;inset:0}
+.cup2 .br{position:absolute;box-sizing:border-box;border:3px solid #26282a;border-radius:4px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.18),inset -3px -3px 6px rgba(0,0,0,.45);animation:brIn .5s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes brIn{from{transform:translate(var(--bx),var(--by)) rotate(var(--br));opacity:0}to{transform:none;opacity:1}}
+@keyframes brFall{to{transform:translateY(130vh) rotate(var(--fr));opacity:1}}
+.cup2 .vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.cup2 .g{clip-path:inset(0 0 102% 0)}
+.cup2 .g b{color:#d9dfe6;text-shadow:4px 5px 0 #0f1012,-1px -1px 0 #fafcff,0 0 .25em rgba(190,210,240,.35)}
+.cup2 .g i{color:#d9dfe6;text-shadow:2px 2px 0 #17181a}
+.cup2 .g.carve{animation:carveIn .75s steps(16,end) forwards}
+@keyframes carveIn{from{clip-path:inset(-10% -10% 102% -10%)}to{clip-path:inset(-10% -10% -10% -10%)}}
+.cup2 .cx.fin .cs{opacity:1;transition:opacity .8s;color:#cfd6de;text-shadow:2px 2px 0 #17181a}
+.cup2.fall .vg,.cup2.fall .cx{opacity:0;transition:opacity .5s}
+.cup3 .pc{position:absolute;inset:0;width:100%;height:100%}
+.cup3 .ps{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#c98a45;text-shadow:0 0 10px #7a4a12}
+.cup3.fin .ps{opacity:1;transition:opacity .8s}
 </style>
+
 </head>
 <body>
 <div id="app"></div><div id="ov"></div><button id="fsb" type="button" title="全螢幕" aria-label="全螢幕">⛶</button>
@@ -624,9 +666,9 @@ async function createRoom(){
   try{
     let code,doc;
     for(let i=0;i<6;i++){code=String(1000+(_rnd()*9000|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
-    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),hn:{nm:cn(ACC.name())||'房主',av:myAv()},gn:null});
+    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup()},gn:null});
     NET.doc=doc;NET.host=true;NET.unsub=doc.onSnapshot(onDoc,netErr);
-    G={menu:true,lobby:{st:'wait',code,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv()},gn:null}}};render();
+    G={menu:true,lobby:{st:'wait',code,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup()},gn:null}}};render();
   }catch(e){lobErr('建立失敗:'+(e.code||e.message))}
 }
 async function watchRoom(c){
@@ -655,7 +697,7 @@ async function joinRoom(c){
     const d=s.data();if(d.mode==='p3')return joinP3(doc,d,c);
     if(d.joined){cl();return lobErr('這個房間已經開始遊戲了')}
     if(d.gn){cl();return lobErr('這個房間已經有人加入了')}
-    const cid=rid(),gn={cid,nm:cn(ACC.name())||'玩家',av:myAv()};
+    const cid=rid(),gn={cid,nm:cn(ACC.name())||'玩家',av:myAv(),cup:myCup()};
     await doc.update({gn});
     NET.doc=doc;NET.host=false;NET.gcid=cid;NET.gseen=false;NET.unsub=doc.onSnapshot(onDoc,netErr);
     G={menu:true,lobby:{st:'gwait',code:c,d:Object.assign({},d,{gn})}};render();
@@ -667,7 +709,7 @@ async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.
 async function reqRematch(){if(!G.on||G.spec||G.rmMe)return;G.rmMe=true;render();try{await NET.doc.update({['rm'+G.me]:true})}catch(e){G.rmMe=false;netErr(e)}}
 function onDoc(snap){
   if(!snap.exists){if(G.lobby&&G.lobby.st==='gwait'){exitNet();lobErr('房主已關閉房間')}return}
-  const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);
+  const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);NET.cups=[cupR(d.hn&&d.hn.cup),cupR(d.gn&&d.gn.cup)];
   if(G.lobby&&G.lobby.st==='wait'){if(d.joined&&d.gn)return startOn(0,G.lobby.code,d.seed);G.lobby.d=d;render();return}
   if(G.lobby&&G.lobby.st==='gwait'){
     const gm=!!d.gn&&d.gn.cid===NET.gcid;if(gm)NET.gseen=true;
@@ -687,7 +729,7 @@ function onDoc(snap){
       if(G!==g0)return;render()}
     if(G.dr&&G.dr.phase==='ban'&&G.dr.bdone&&d.b0&&d.b1){NET.bans=[d.b0,d.b1];G.dr.bans=Array.from(new Set(d.b0.concat(d.b1)));G.dr.pk=G.dr.pk.filter(x=>!G.dr.bans.includes(x%100));G.dr.phase='reveal';render()}
   }
-  if(G.dr&&d.t0&&d.t1){G.dr.tm=[d.t0,d.t1];build();if(G.spec){G.coin=null;G.started=true;beginPhase(G.f)}}
+  if(G.dr&&d.t0&&d.t1){G.dr.tm=[d.t0,d.t1];build();if(G.spec){G.coin=null;G.started=true;beginPhase(G.f);cupIntro()}}
   NET.moves=d.moves||[];pump();if(G.spec&&G.started)render();
 }
 async function netTeam(t){G.dr.done=true;render();try{await NET.doc.update({['t'+G.me]:t})}catch(e){G.dr.done=false;netErr(e)}}
@@ -1044,7 +1086,13 @@ const ITEMS={
   t_lepu:{n:'雷普王的朋友',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   t_colon3:{n:':3',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   t_gugu:{n:'咕咕嘎嘎',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
+  t_cup1:{n:'〔第一屆飲夢杯〕世界第一',e:'🥇',title:1,col:'#ffd24d',d:'稱號:第一屆飲夢杯世界第一。每場遊戲開局都會播放專屬動畫'},
+  t_cup2:{n:'〔第一屆飲夢杯〕世界第二',e:'🥈',title:1,col:'#d7dde5',d:'稱號:第一屆飲夢杯世界第二。每場遊戲開局都會播放專屬動畫'},
+  t_cup3:{n:'〔第一屆飲夢杯〕世界第三',e:'🥉',title:1,col:'#cd7f32',d:'稱號:第一屆飲夢杯世界第三。每場遊戲開局都會播放專屬動畫'},
   badge:{n:'飲夢紀念徽章',e:'🎖️',d:'紀念品'}};
+const ttSpan=(k,sz)=>{const it=ITEMS[k];if(!it)return '';const c=it.col;return '<span style="'+(c?'color:'+c+';text-shadow:0 0 6px '+c+'99;font-weight:800':'color:#9ad7ff')+(sz?';font-size:'+sz+'px':'')+'">【'+eh(it.n)+'】</span>'};
+const cupR=x=>{x=+x;return x>=1&&x<=3?x:0};
+const myCup=()=>{try{const m=ACC.me(),inv=(m&&m.inv)||{};return ['t_cup1','t_cup2','t_cup3'].findIndex(k=>inv[k]>0)+1}catch(e){return 0}};
 const MAILS=[
   {id:'m1',t:'歡迎來到銀夢英雄對決',from:'系統',d:'2026/12/13',b:'歡迎你!這是給新朋友的見面禮,祝你玩得開心。',r:{t_new:1}},
   {id:'m2',t:'〈雷普王〉喧 登場紀念',from:'系統',d:'2026/12/13',b:'新角色〈雷普王〉喧登場!快到選角畫面試試看。',r:null},
@@ -1105,11 +1153,11 @@ function invPage(){
   return subHead('倉庫')+sysWrap((ks.length?ks.map(k=>{const it=ITEMS[k];return `<div style="${CARD};display:flex;gap:12px;align-items:center"><span style="font-size:30px">${it.e}</span><span style="flex:1"><b>${it.n}</b> <span style="opacity:.8">×${inv[k]}</span><br><small style="opacity:.7">${it.d||''}</small></span></div>`}).join(''):`<div style="${CARD};text-align:center;opacity:.8">倉庫是空的。到信箱領取附件,或輸入代碼看看!<br><small style="opacity:.8">稱號請到「系統 → 帳號」裝備。</small></div>`));
 }
 const TP={open:false};
-const titleName=me=>me.title&&ITEMS[me.title]?'【'+ITEMS[me.title].n+'】':'(未裝備)';
+const titleName=me=>me.title&&ITEMS[me.title]?ttSpan(me.title):'(未裝備)';
 const titleBox=(me,box)=>{
   const inv=me.inv||{},ts=Object.keys(ITEMS).filter(k=>ITEMS[k].title&&inv[k]>0);
   const rowS=on=>`display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;width:100%;min-width:0;padding:10px 12px;border-radius:10px;font-size:14px;overflow-wrap:anywhere;background:${on?'var(--gold)':'rgba(255,255,255,.12)'};color:${on?'#2a2118':'inherit'}`;
-  const pop=TP.open?`<div onclick="TP.open=false;render()" style="position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px"><div onclick="event.stopPropagation()" style="background:var(--felt2);border-radius:16px;padding:14px;width:100%;max-width:320px;max-height:70vh;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.6)"><b>選擇稱號</b><div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px"><button style="${rowS(!me.title)}" onclick="titlePick(null)"><span>不裝備稱號</span><span>${!me.title?'✔':''}</span></button>${ts.map(k=>`<button style="${rowS(me.title===k)}" onclick="titlePick('${k}')"><span>${ITEMS[k].e} ${ITEMS[k].n}</span><span>${me.title===k?'✔':''}</span></button>`).join('')}${ts.length?'':'<div style="font-size:13px;opacity:.75;padding:6px 2px">還沒有稱號。到信箱領取附件或輸入代碼看看!</div>'}</div><button class="g" onclick="TP.open=false;render()">關閉</button></div></div>`:'';
+  const pop=TP.open?`<div onclick="TP.open=false;render()" style="position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px"><div onclick="event.stopPropagation()" style="background:var(--felt2);border-radius:16px;padding:14px;width:100%;max-width:320px;max-height:70vh;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.6)"><b>選擇稱號</b><div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px"><button style="${rowS(!me.title)}" onclick="titlePick(null)"><span>不裝備稱號</span><span>${!me.title?'✔':''}</span></button>${ts.map(k=>`<button style="${rowS(me.title===k)}" onclick="titlePick('${k}')"><span>${ITEMS[k].e} ${ITEMS[k].col?`<span style="color:${ITEMS[k].col};font-weight:800">${ITEMS[k].n}</span>`:ITEMS[k].n}</span><span>${me.title===k?'✔':''}</span></button>`).join('')}${ts.length?'':'<div style="font-size:13px;opacity:.75;padding:6px 2px">還沒有稱號。到信箱領取附件或輸入代碼看看!</div>'}</div><button class="g" onclick="TP.open=false;render()">關閉</button></div></div>`:'';
   return `<div style="${box}"><b>🏷️ 稱號</b><button class="g" style="min-width:0;width:100%;padding:10px 12px;font-size:15px;overflow-wrap:anywhere" onclick="TP.open=true;render()">${titleName(me)} ▸</button></div>${pop}`};
 function titlePick(k){ACC.upd(m=>{m.title=k||null});TP.open=false;friendSync();render()}
 function invEquip(k){ACC.upd(m=>{m.title=m.title===k?null:k});friendSync();render()}
@@ -1180,9 +1228,10 @@ const newUid=others=>{for(let i=0;i<300;i++){const u=String(100000+Math.floor(rn
 const newTok=()=>Math.floor(rndN()*4294967296).toString(36)+Math.floor(rndN()*4294967296).toString(36)+Date.now().toString(36);
 const b64e=t=>{const b=new TextEncoder().encode(t);let r='';b.forEach(c=>{r+=String.fromCharCode(c)});return btoa(r)};
 const b64d=t=>{const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b)};
+const CUP={'114514':'t_cup1','585519':'t_cup2','1919810':'t_cup3'};
 const ACC=(()=>{
   let mem=null,savedAt=0,rest=0;
-  const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,sp=SPECIALS[a.uid],bad=sp?a.tk!==sp.tk:!/^\d{6}$/.test(a.uid||'');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}});return ch};
+  const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,sp=SPECIALS[a.uid],bad=sp?a.tk!==sp.tk:!/^\d{6}$/.test(a.uid||'');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}const ck=CUP[a.uid];if(ck&&!((a.inv||{})[ck]>0)){a.inv=a.inv||{};a.inv[ck]=1;if(!a.title)a.title=ck;ch=true}});return ch};
   const rd=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.list)?v:null}catch(e){return null}};
   const wr=(k,t)=>{try{localStorage.setItem(k,t);return true}catch(e){return false}};
   const load=()=>{
@@ -1481,7 +1530,7 @@ function friendPage(){
   const msg=FR.msg?`<div style="font-size:13px;text-align:center;color:${FR.bad?'#ff9a8a':'#8fe39a'}">${eh(FR.msg)}</div>`:'';
   const row=(a,b)=>`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="font-size:15px;min-width:0">${a}</span><span style="white-space:nowrap">${b}</span></div>`;
   const nmid=f=>`${eh(cn(f.name)||f.id)}${tag(f.id)}<br><small style="opacity:.7">ID ${eh(f.id)}</small>`;
-  const fnm=f=>`<span style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><span style="flex:none">${avImg(f,40)}</span><span style="min-width:0">${f.tt&&ITEMS[f.tt]?'<span style="color:#9ad7ff;font-size:12px">【'+eh(ITEMS[f.tt].n)+'】</span><br>':''}${nmid(f)}</span></span>`;
+  const fnm=f=>`<span style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><span style="flex:none">${avImg(f,40)}</span><span style="min-width:0">${f.tt&&ITEMS[f.tt]?ttSpan(f.tt,12)+'<br>':''}${nmid(f)}</span></span>`;
   return subHead('好友')+sysWrap(
    `<div style="${CARD};text-align:center"><div style="font-size:12px;opacity:.7">我的 ID(給朋友,讓他加你)</div><div style="font-size:32px;font-weight:800;letter-spacing:3px;margin:4px 0">${eh(me.uid)}</div>${SPECIALS[me.uid]?'<div style="color:#ffd24d;font-size:13px">'+SPECIALS[me.uid].tag+' · 特殊 ID</div>':''}<button class="g" style="${sb}" onclick="try{navigator.clipboard.writeText('${me.uid}');fmsg('已複製 ID')}catch(e){fmsg('這個瀏覽器無法複製,請手動記下 ID',1)}">複製 ID</button><div style="font-size:12px;opacity:.75;margin-top:6px">${FR.doc?'🟢 你在線上,朋友可以用 ID 找到你':'⚪ 尚未連上伺服器,朋友暫時找不到你'}</div></div>`
   +`<div style="${CARD};display:flex;flex-direction:column;gap:8px"><b>用 ID 加好友</b><input id="fid" inputmode="numeric" maxlength="7" placeholder="輸入對方的 ID" value="${eh(FR.add)}" oninput="FR.add=this.value" onkeydown="if(event.key==='Enter')friendAdd(this.value)" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;border:0;letter-spacing:2px"><button ${FR.addBusy?'disabled':''} onclick="friendAdd(document.getElementById('fid').value)">送出好友邀請</button>${msg}<small style="opacity:.65;line-height:1.5">對方要開著遊戲(在線上)才收得到邀請;對方同意後就會成為好友。</small></div>`
@@ -2220,13 +2269,13 @@ function render(){
   const ov=$('ov'),app=$('app');ov.className='';
   if(G.menu&&G.lobby&&G.lobby.st==='p3')return p3Render();
   if(G.menu&&!G.pm&&!G.lobby&&!ACC.me())G.pm='acc';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?'【'+ITEMS[ACC.me().title].n+'】':''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?ttSpan(ACC.me().title):''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
     ov.innerHTML=c.r===null?`<h1>拋銀幣</h1><p style="text-align:center">正面 = 玩家1 先手,反面 = 玩家2 先手</p><button onclick="flipCoin()">🪙 拋!</button>`
     :c.r==='w'?`<h1 style="font-size:64px;animation:sp .6s linear infinite">🪙</h1><p style="text-align:center">拋擲中…</p>`
-    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small>${(G.pre||[]).map(s=>'<br><b>'+s+'</b>').join('')}</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump();if(G.p3)p3Tick()">開始戰鬥</button>`;return}
+    :`<h1>${c.r==='h'?'正面!':'反面!'}</h1><p style="text-align:center">${G.ai?(c.r==='h'?'你先手':'對手先手'):'玩家'+(c.r==='h'?1:2)+' 先手(你是玩家'+((G.me||0)+1)+')'}<br><small>後手方每位角色初始氣 +1</small>${(G.pre||[]).map(s=>'<br><b>'+s+'</b>').join('')}</p><button onclick="G.coin=null;beginPhase(G.f);G.started=true;pump();if(G.p3)p3Tick();cupIntro()">開始戰鬥</button>`;return}
   if(G.hide){ov.style.display='flex';ov.innerHTML=`<h1>輪到玩家${G.p+1}</h1><p style="text-align:center">第 ${G.R} 回合,把手機交給玩家${G.p+1}。</p><button onclick="G.hide=false;render();if(alive(G.S[G.p]).every(u=>u.acted))endTurn()">開始行動</button>`;return}
   if(G.pm){ov.style.display='flex';ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}
   if(G.dr){const d=G.dr,pk=d.pk,bn=d.bans||[];
@@ -2536,7 +2585,7 @@ async function createP3(){
     let code,doc;
     for(let i=0;i<6;i++){code=String(1000+(_rnd()*9000|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
     const cid=rid();
-    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:cn(ACC.name())||'房主',av:myAv()},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
+    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup()},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
     NET.doc=doc;NET.host=true;NET.p3=newP3(cid,true,code,0);
     NET.unsub=doc.onSnapshot(onDoc,netErr);
     G={menu:true,lobby:{st:'p3'}};render();
@@ -2549,12 +2598,12 @@ function joinP3(doc,d,code){
   NET.doc=doc;NET.host=false;NET.p3=newP3(cid,false,code,d.gen||0);NET.p3.n=1;
   NET.unsub=doc.onSnapshot(onDoc,netErr);
   G={menu:true,lobby:{st:'p3'}};render();
-  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1,nm:cn(ACC.name()),av:myAv()}})}
+  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1,nm:cn(ACC.name()),av:myAv(),cup:myCup()}})}
 }
 function p3Ed(f){const P=NET.p3;if(!P||!P.host||!P.d||P.d.ph!=='lobby')return;const sl=P.d.slots.map(x=>Object.assign({},x));f(sl);p3U({slots:sl})}
 function p3Sit(i){const P=NET.p3,d=P&&P.d;if(!d||d.ph!=='lobby')return;
-  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:cn(ACC.name())||'房主',av:myAv()}});
-  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n,nm:cn(ACC.name()),av:myAv()}})}}
+  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup()}});
+  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n,nm:cn(ACC.name()),av:myAv(),cup:myCup()}})}}
 function swOp(ns,sq,op){let ch=false;
   if(op.k==='req'){const f=op.f,t=op.t;if(f>=0&&t>=0&&t<6&&f!==t&&ns[t]&&ns[t].k==='h'&&ns[f].k==='h'){sq=sq.filter(r=>r.f!==f);sq.push({f,t,fc:ns[f].cid,tc:ns[t].cid})}}
   else if(op.k==='ans'){const r=sq.find(x=>x.t===op.t&&x.f===op.f);if(r){sq=sq.filter(x=>x!==r);if(op.ok&&ns[r.f].cid===r.fc&&ns[r.t].cid===r.tc){const a=ns[r.f];ns[r.f]=ns[r.t];ns[r.t]=a;ch=true}}}
@@ -2632,7 +2681,7 @@ function p3Doc(d){
   const P=NET.p3;if(!P)return;P.d=d;
   if((d.gen||0)>(P.gen||0)){P.gen=d.gen;P.started=null;P.sel=null;P.bn=[];P.myq=[];P.trs={};P.ps={};unseed();if(P.iv){clearInterval(P.iv);P.iv=null}if(G.p3&&G.over&&!P.host)P.lobPend=true;else G={menu:true,lobby:{st:'p3'}}}
   if(P.lobPend&&d.ph!=='lobby'){P.lobPend=false;G={menu:true,lobby:{st:'p3'}}}
-  const sl=d.slots||[];P.seat=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);
+  const sl=d.slots||[];NET.cups=sl.map(x=>cupR(x&&x.cup));P.seat=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);
   if(P.host)p3Host(d,sl);
   if(d.ph==='play'&&P.seat>=0&&P.started!==(d.gen||0)){P.started=d.gen||0;return startP3(d)}
   if(G.p3&&G.on){NET.moves=d.moves||[];pump();if(P.host)p3Tick()}
@@ -2655,7 +2704,7 @@ function p3Host(d,sl){
     Object.keys(d).forEach(k=>{if(k.slice(0,2)!=='w_')return;const cid=k.slice(2),w=d[k];if(!w||P.hw[cid]===w.n)return;P.hw[cid]=w.n;
       const cur=ns.findIndex(x=>x.k==='h'&&x.cid===cid);
       if(w.s<0){if(cur>=0){ns[cur]={k:'e'};ch=true}return}
-      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s],nmv=cn(w.nm)||(cur>=0&&cn(ns[cur].nm))||('玩家'+cid.slice(-3));if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:nmv,av:slotAv(w.av)};ch=true}});
+      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s],nmv=cn(w.nm)||(cur>=0&&cn(ns[cur].nm))||('玩家'+cid.slice(-3));if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:nmv,av:slotAv(w.av),cup:cupR(w.cup)};ch=true}});
     let sq=(d.swq||[]).slice();
     Object.keys(d).forEach(k=>{const p=k.slice(0,3),w=d[k];if((p!=='sr_'&&p!=='sp_')||!w||P.hw[k]===w.n)return;P.hw[k]=w.n;const cid=k.slice(3),me=ns.findIndex(x=>x.k==='h'&&x.cid===cid);if(me<0)return;
       const r=p==='sr_'?swOp(ns,sq,{k:'req',f:me,t:w.t}):swOp(ns,sq,{k:'ans',f:w.f,t:me,ok:w.ok});sq=r.sq;if(r.ch)ch=true});
@@ -2767,6 +2816,121 @@ function aiPick(u,lv){
   else{let b=-1e9;opts.forEach(x=>{const s=x<0?null:ES(u,x),t=(s&&s.t!==1)?null:best(x),v=sc(x,t)*(.92+rn()*.16);if(v>b){b=v;k=x}})}
   return{k,j:pt(k)};
 }
+</script>
+<script>
+/* ===== 第一屆飲夢杯:世界第一 / 第二 / 第三 開局動畫 ===== */
+(function(){
+const SUB='〔第一屆飲夢杯〕',CUPK=['t_cup1','t_cup2','t_cup3'];
+let cur=null;
+function stop(){if(!cur)return;cur.timers.forEach(clearTimeout);if(cur.raf)cancelAnimationFrame(cur.raf);try{cur.el.remove()}catch(e){}cur=null}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function txt(last){
+  const g=(c,p)=>'<span class="g"><b>'+c+'</b>'+(p?'<i>。</i>':'')+'</span>';
+  return '<div class="cx"><div class="cr">'+g('世',1)+g('界',1)+'</div><div class="cr">'+g('第',1)+g(last,0)+'</div><div class="cs">'+SUB+'</div></div>'}
+function spark(el,xp,yp,col,n){
+  for(let i=0;i<n;i++){const d=document.createElement('div'),a=Math.random()*6.283,r=rnd(40,150);
+    d.className='sp';d.style.cssText='left:'+xp+'%;top:'+yp+'%;background:'+col+';box-shadow:0 0 8px '+col+';--dx:'+Math.cos(a)*r+'px;--dy:'+Math.sin(a)*r+'px';
+    el.appendChild(d);setTimeout(()=>{try{d.remove()}catch(e){}},750)}}
+function pos(el,g){const er=el.getBoundingClientRect(),r=g.getBoundingClientRect();return [(r.left+r.width/2-er.left)/er.width*100,(r.top+r.height/2-er.top)/er.height*100]}
+function shake(el){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}
+/* ---- 世界第一:黑屏、黃色閃電打下來,一劈一字 ---- */
+function bolt(xp,yp){
+  const pts=[[xp+rnd(-7,7),-2]],n=9;
+  for(let k=1;k<n;k++){const t=k/n;pts.push([xp+rnd(-8,8)*(1-t*.6),yp*t+rnd(-1.5,1.5)])}
+  pts.push([xp,yp]);
+  const bi=3+Math.floor(Math.random()*3),dir=Math.random()<.5?-1:1,br=[pts[bi].slice()];
+  let bx=pts[bi][0],by=pts[bi][1];for(let k=0;k<4;k++){bx+=dir*rnd(3,8);by+=rnd(4,9);br.push([bx,by])}
+  const pl=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  return '<svg class="bolt" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke-linejoin="miter" stroke-linecap="round"><polyline vector-effect="non-scaling-stroke" points="'+pl(pts)+'" stroke="#ffb300" stroke-width="12" opacity=".55"/><polyline vector-effect="non-scaling-stroke" points="'+pl(pts)+'" stroke="#fff6b0" stroke-width="4.5"/><polyline vector-effect="non-scaling-stroke" points="'+pl(br)+'" stroke="#ffe14d" stroke-width="3"/></g></svg>'}
+function gold(el,T,end){
+  el.innerHTML=txt('一')+'<div class="amb"></div>';
+  const gs=el.querySelectorAll('.g'),cx=el.querySelector('.cx');
+  gs.forEach((g,i)=>T(()=>{
+    const [xp,yp]=pos(el,g);
+    el.insertAdjacentHTML('beforeend',bolt(xp,yp));
+    const fl=document.createElement('div');fl.className='fl';el.appendChild(fl);
+    g.classList.add('on');shake(el);spark(el,xp,yp,'#ffe14d',16);
+    T(()=>{el.querySelectorAll('.bolt').forEach(b=>b.remove());fl.remove()},420)},800+i*750));
+  T(()=>cx.classList.add('fin'),3900);
+  T(end,5600)}
+/* ---- 世界第二:畫面變石頭牆,一鑿一字刻出來 ---- */
+function stone(el,T,end){
+  const rows=12,cols=4,rh=100/rows,bw=100/cols;let h='<div class="wall">';
+  for(let r=0;r<rows;r++){const off=r%2?-bw/2:0,n=r%2?cols+1:cols;
+    for(let c=0;c<n;c++){
+      const l=off+c*bw,L=Math.max(l,0),W=Math.min(l+bw,100)-L;if(W<=0)continue;
+      const side=Math.floor(Math.random()*4),far=[['-130vw','0'],['130vw','0'],['0','-130vh'],['0','130vh']][side],li=rnd(34,47);
+      h+='<div class="br" style="left:'+L+'%;top:'+r*rh+'%;width:'+W+'%;height:'+(rh+.2)+'%;background:linear-gradient(135deg,hsl(215,5%,'+(li+6)+'%),hsl(215,6%,'+(li-8)+'%));--bx:'+far[0]+';--by:'+far[1]+';--br:'+rnd(-40,40)+'deg;--fr:'+rnd(-35,35)+'deg;animation-delay:'+Math.floor(rnd(0,650))+'ms,0s"></div>'}}
+  h+='</div><div class="vg"></div>'+txt('二');
+  el.innerHTML=h;
+  const gs=el.querySelectorAll('.g'),cx=el.querySelector('.cx');
+  gs.forEach((g,i)=>T(()=>{
+    g.classList.add('carve');shake(el);
+    const [xp,yp]=pos(el,g);
+    for(let k=0;k<5;k++)T(()=>spark(el,xp+rnd(-6,6),yp-8+k*4+rnd(-2,2),'#d5dbe3',6),k*140)},1500+i*850));
+  T(()=>cx.classList.add('fin'),4950);
+  T(()=>{el.classList.add('fall');el.querySelectorAll('.br').forEach(b=>{b.style.animation='brFall .8s cubic-bezier(.5,0,1,.6) '+Math.floor(rnd(0,450))+'ms forwards'})},5900);
+  T(end,6900)}
+/* ---- 世界第三:黑屏,大便雨下來拼出字 ---- */
+function poop(el,T,end,c){
+  el.innerHTML='<canvas class="pc"></canvas><div class="cs ps">'+SUB+'</div>';
+  const cv=el.querySelector('canvas'),W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width='100%';cv.style.height='100%';
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  const fs=Math.min(W*.42,H*.22),ls=[['世','。'],['界','。'],['第','。'],['三','']],cell=[[.27,.38],[.73,.38],[.27,.64],[.73,.64]];
+  const step=Math.max(5,Math.round(fs/25)),sp=Math.round(step*1.75);
+  const sprite=document.createElement('canvas');sprite.width=sprite.height=sp*2;
+  const sc=sprite.getContext('2d');sc.font=sp*1.7+'px sans-serif';sc.textAlign='center';sc.textBaseline='middle';sc.fillText('💩',sp,sp*1.05);
+  const mk=document.createElement('canvas');mk.width=W;mk.height=H;const mc=mk.getContext('2d',{willReadFrequently:true});
+  const P=[];
+  ls.forEach((l,gi)=>{
+    const cx=W*cell[gi][0],cy=H*cell[gi][1];
+    mc.clearRect(0,0,W,H);mc.fillStyle='#000';mc.textAlign='center';mc.textBaseline='middle';
+    mc.font='900 '+fs+'px "Noto Serif TC","Songti TC",serif';mc.fillText(l[0],cx-fs*.08,cy);
+    if(l[1]){mc.font='900 '+fs*.45+'px "Noto Serif TC","Songti TC",serif';mc.fillText(l[1],cx+fs*.52,cy+fs*.42)}
+    const d=mc.getImageData(0,0,W,H).data;
+    for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+      if(d[(y*W+x)*4+3]>110){P.push({tx:x,ty:y,x:x+rnd(-4,4),y:-sp-rnd(0,H*.55),vy:0,t0:600+gi*900+rnd(0,800),b:0,done:false,g:gi})}}});
+  const R=[];for(let i=0;i<32;i++)R.push({x:rnd(0,W),y:rnd(-H,0),v:rnd(260,520),s:rnd(.45,1.15)});
+  const doneG=[0,0,0,0],cntG=[0,0,0,0];P.forEach(p=>cntG[p.g]++);
+  let last=performance.now();const t0=last;
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;const el_=now-t0;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=.3;
+    R.forEach(r=>{r.y+=r.v*dt;if(r.y>H+40){r.y=-40;r.x=rnd(0,W)}ctx.drawImage(sprite,r.x,r.y,sp*2*r.s*.5,sp*2*r.s*.5)});
+    ctx.globalAlpha=1;
+    P.forEach(p=>{
+      if(el_<p.t0)return;
+      if(!p.done){p.vy+=1500*dt;p.y+=p.vy*dt;
+        if(p.y>=p.ty){p.y=p.ty;if(p.b<1){p.vy=-p.vy*.28;p.b++;p.y=p.ty-1}else{p.done=true;if(++doneG[p.g]===cntG[p.g])shake(el)}}}
+      ctx.drawImage(sprite,p.x-sp/2,p.y-sp/2,sp,sp)});
+    c.raf=requestAnimationFrame(frame)}
+  c.raf=requestAnimationFrame(frame);
+  T(()=>el.classList.add('fin'),4700);
+  T(end,6600)}
+let queue=[];
+function play(rank,done){
+  stop();
+  const el=document.createElement('div');el.id='cup';el.className='cup cup'+rank;document.body.appendChild(el);
+  cur={el,t0:Date.now(),timers:[],raf:0,done};const c=cur;
+  const T=(f,ms)=>c.timers.push(setTimeout(()=>{if(cur===c)f()},ms));
+  const fin=()=>{if(cur!==c)return;stop();if(done)done()};
+  const end=()=>{if(cur!==c)return;if(c.raf){cancelAnimationFrame(c.raf);c.raf=0}el.classList.add('out');c.timers.push(setTimeout(fin,600))};
+  el.addEventListener('click',()=>{if(Date.now()-c.t0>1500)end()});
+  [gold,stone,poop][rank-1](el,T,end,c)}
+function next(){if(!queue.length)return;const r=queue.shift();play(r,()=>setTimeout(next,150))}
+window.cupIntro=function(force){
+  let ranks=[];
+  if(force)ranks=[force];
+  else{
+    try{const m=ACC.me(),inv=(m&&m.inv)||{},k=CUPK.findIndex(x=>inv[x]>0)+1;if(k)ranks.push(k)}catch(e){}
+    try{if(G&&G.on)(NET.cups||[]).forEach(x=>{x=+x;if(x>=1&&x<=3)ranks.push(x)})}catch(e){}}
+  ranks=[...new Set(ranks)].sort((a,b)=>b-a);
+  if(!ranks.length)return;
+  queue=ranks;next()};
+window.cupStop=()=>{queue=[];stop()};
+})();
 </script>
 </body>
 </html>
