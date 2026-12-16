@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>銀夢英雄對決</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&text=%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E4%BA%8C%E4%B8%89&display=swap">
 <style>
 :root{--felt:#17352f;--felt2:#1f4740;--card:#f1e6cc;--ink:#2a2118;--gold:#d9a441;--red:#c4523f;--green:#4b9b63;--txt:#f1e6cc;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root{--felt:#2c5a50;--felt2:#356b5f}}
@@ -379,18 +380,18 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cup.out{opacity:0;pointer-events:none}
 .cup.shk{animation:cupShk .32s linear}
 @keyframes cupShk{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,2px)}}
-.cup .cx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;font-size:min(34vw,21vh);line-height:1.05;pointer-events:none}
+.cup .cx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Potta One","Zhi Mang Xing","Noto Serif TC","Songti TC","PingFang TC",serif;font-size:min(28vw,17vh);line-height:1.12;pointer-events:none}
+.cup .cr:nth-child(1){transform:translateX(-.42em)}
+.cup .cr:nth-child(2){transform:translateX(.58em)}
 .cup .cr{display:flex;justify-content:center}
-.cup .g{position:relative;display:inline-block;width:1.16em;text-align:center;font-weight:900}
-.cup .g b{font-weight:900}
-.cup .g i{position:absolute;right:.02em;bottom:.05em;font-style:normal;font-size:.4em;font-weight:900}
-.cup .cs{margin-top:.2em;font-size:min(5.2vw,3.2vh);letter-spacing:.2em;font-weight:700;opacity:0}
+.cup .g{position:relative;display:inline-block;width:1.16em;text-align:center;font-weight:400}
+.cup .g b{font-weight:400;font-synthesis:none}
+.cup .cs{margin-top:.2em;font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;font-size:min(5.2vw,3.2vh);letter-spacing:.2em;font-weight:700;opacity:0}
 .cup .sp{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:cupSp .65s ease-out forwards}
 @keyframes cupSp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .cup1 .amb{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,200,0,.12),transparent 62%)}
 .cup1 .g{opacity:0;filter:brightness(1) blur(0) drop-shadow(0 0 .08em #ffb300) drop-shadow(0 0 .22em rgba(255,170,0,.6))}
 .cup1 .g b{background:linear-gradient(180deg,#fffbd0 0%,#ffd84a 45%,#c98a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.cup1 .g i{color:#ffd84a}
 .cup1 .g.on{animation:cupPop .55s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes cupPop{0%{opacity:0;transform:scale(2.4);filter:brightness(5) blur(6px) drop-shadow(0 0 .08em #ffb300) drop-shadow(0 0 .22em rgba(255,170,0,.6))}35%{opacity:1}100%{opacity:1;transform:scale(1);filter:brightness(1) blur(0) drop-shadow(0 0 .08em #ffb300) drop-shadow(0 0 .22em rgba(255,170,0,.6))}}
 .cup1 .bolt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 8px #ffd000) drop-shadow(0 0 22px #ff9d00);animation:cupBolt .4s linear forwards}
@@ -408,7 +409,6 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cup2 .vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
 .cup2 .g{clip-path:inset(0 0 102% 0)}
 .cup2 .g b{color:#d9dfe6;text-shadow:4px 5px 0 #0f1012,-1px -1px 0 #fafcff,0 0 .25em rgba(190,210,240,.35)}
-.cup2 .g i{color:#d9dfe6;text-shadow:2px 2px 0 #17181a}
 .cup2 .g.carve{animation:carveIn .75s steps(16,end) forwards}
 @keyframes carveIn{from{clip-path:inset(-10% -10% 102% -10%)}to{clip-path:inset(-10% -10% -10% -10%)}}
 .cup2 .cx.fin .cs{opacity:1;transition:opacity .8s;color:#cfd6de;text-shadow:2px 2px 0 #17181a}
@@ -1114,7 +1114,9 @@ const CARD='background:rgba(0,0,0,.22);border-radius:12px;padding:12px';
 const pad2=n=>String(n).padStart(2,'0'),fmtT=t=>{const d=new Date(t);return d.getFullYear()+'/'+pad2(d.getMonth()+1)+'/'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
 const tmails=m=>m&&m.uid===AUTHOR_ID?(m.tmail||[]).slice().sort((a,b)=>b.at-a.at).map(e=>({id:'t'+e.id,t:(e.off?'❌ 取消報名:':'📝 報名:')+eh(e.n||e.name),from:'報名系統 · ID '+eh(e.id),d:fmtT(e.at),r:null,
   b:['狀態:'+(e.off?'已取消報名':'報名 / 更新報名'),'選手名稱:'+eh(e.n),'帳號名稱:'+eh(e.name),'玩家 ID:'+eh(e.id),'擅長定位:'+eh(e.r),'備註:'+(eh(e.m)||'(無)'),'收到時間:'+fmtT(e.at)].join('<br>')})):[];
-const allMails=m=>tmails(m).concat(MAILS).filter(x=>!((m.mail||{})[x.id]||{}).d);
+const cupMail=m=>{const ks=['t_cup1','t_cup2','t_cup3'],k=m&&typeof CUP!=='undefined'?CUP[m.uid]:null,i=ks.indexOf(k);if(i<0)return [];const n=['世界第一','世界第二','世界第三'][i];
+  return [{id:'mcup',t:'🏆 〔第一屆飲夢杯〕'+n+' 獎勵',from:'飲夢杯 · 系統',d:'2026/12/16',b:'恭喜你在第一屆飲夢杯拿下「'+n+'」!<br>附件是專屬稱號,領取後如果你還沒有稱號,會自動幫你裝備。之後每場遊戲開局都會播放專屬動畫。',r:{[k]:1},cup:1}]};
+const allMails=m=>cupMail(m).concat(tmails(m)).concat(MAILS).filter(x=>!((m.mail||{})[x.id]||{}).d);
 const mailUnread=()=>{const m=ACC.me();if(!m)return 0;const st=m.mail||{};return allMails(m).filter(x=>!(st[x.id]&&st[x.id].r)||(x.r&&!(st[x.id]&&st[x.id].c))).length};
 function systemPage(){
   const n=mailUnread(),me=ACC.me();
@@ -1139,14 +1141,14 @@ function mailPage(){
   if(SYS.mail&&!allMails(me).some(y=>y.id===SYS.mail))SYS.mail=null;
   if(SYS.mail){const x=allMails(me).find(y=>y.id===SYS.mail),c=st[x.id]&&st[x.id].c;
     return pgHead('信件',"SYS.mail=null;render()")+sysWrap(`<div style="${CARD}"><div style="font-size:17px;font-weight:800">${x.t}</div><div style="font-size:12px;opacity:.7;margin:4px 0 10px">${x.from} · ${x.d}</div><div style="font-size:14px;line-height:1.7">${x.b}</div>${x.r?`<div style="margin-top:12px;padding:10px;border-radius:10px;background:rgba(255,210,77,.12)"><small style="opacity:.8">附件</small><br><b>${rwText(x.r)}</b></div>`:''}</div>`+(x.r?`<button ${c?'disabled':''} onclick="mailClaim('${x.id}')">${c?'已領取':'領取附件'}</button>`:'')+((!x.r||c)?`<button class="g" onclick="mailDel('${x.id}')">🗑 刪除這封信</button>`:'')+(SYS.msg?`<div style="color:#8fe39a;text-align:center;font-size:13px">${SYS.msg}</div>`:''));}
-  const pend=MAILS.filter(x=>x.r&&!(st[x.id]&&st[x.id].c)).length;
+  const pend=allMails(me).filter(x=>x.r&&!(st[x.id]&&st[x.id].c)).length;
   return subHead('信箱')+sysWrap(`<button ${pend?'':'disabled'} onclick="mailClaimAll()">${pend?`一鍵領取全部(${pend})`:'沒有可領取的附件'}</button>${SYS.msg?`<div style="color:#8fe39a;text-align:center;font-size:13px">${SYS.msg}</div>`:''}`+allMails(me).map(x=>{const r=st[x.id]&&st[x.id].r,c=st[x.id]&&st[x.id].c;
     return `<div style="${CARD};display:flex;gap:10px;align-items:center;cursor:pointer;opacity:${r&&(!x.r||c)?.65:1}" onclick="SYS.mail='${x.id}';SYS.msg='';mailRead('${x.id}')"><span style="font-size:24px">${x.r?(c?'📭':'🎁'):(r?'📭':'✉️')}</span><span style="flex:1"><b>${x.t}</b><br><small style="opacity:.7">${x.from} · ${x.d}${x.r?(c?' · 已領取':' · 有附件'):''}</small></span>${!r?'<i style="width:10px;height:10px;border-radius:50%;background:#e0332a"></i>':''}${(!x.r||c)?`<button class="g" title="刪除" style="min-width:0;padding:4px 10px;font-size:15px" onclick="event.stopPropagation();mailDel('${x.id}')">🗑</button>`:''}</div>`}).join('')+(allMails(me).length?'':'<div style="text-align:center;opacity:.7;font-size:14px;padding:20px 0">信箱是空的</div>'));
 }
 function mailRead(id){ACC.upd(m=>{m.mail=m.mail||{};m.mail[id]=Object.assign({},m.mail[id],{r:1})});render()}
 function mailDel(id){ACC.upd(m=>{m.mail=m.mail||{};const x=allMails(m).find(y=>y.id===id),e=m.mail[id]||{};if(!x||(x.r&&!e.c))return;m.mail[id]=Object.assign(e,{r:1,d:1})});if(SYS.mail===id)SYS.mail=null;SYS.msg='已刪除信件';render()}
-function mailClaim(id){const x=MAILS.find(y=>y.id===id);if(!x||!x.r)return;let ok=false;ACC.upd(m=>{m.mail=m.mail||{};const e=m.mail[id]||{};if(e.c)return;grant(m,x.r);m.mail[id]=Object.assign(e,{r:1,c:1});ok=true});SYS.msg=ok?'✔ 已領取:'+rwText(x.r):'';render()}
-function mailClaimAll(){let got={},n=0;ACC.upd(m=>{m.mail=m.mail||{};MAILS.forEach(x=>{if(!x.r)return;const e=m.mail[x.id]||{};if(e.c)return;grant(m,x.r);Object.keys(x.r).forEach(k=>got[k]=(got[k]||0)+x.r[k]);m.mail[x.id]=Object.assign(e,{r:1,c:1});n++})});SYS.msg=n?'✔ 已領取 '+n+' 封:'+rwText(got):'';render()}
+function mailClaim(id){const me0=ACC.me(),x=me0&&allMails(me0).find(y=>y.id===id);if(!x||!x.r)return;let ok=false;ACC.upd(m=>{m.mail=m.mail||{};const e=m.mail[id]||{};if(e.c)return;grant(m,x.r);if(x.cup&&!m.title)m.title=Object.keys(x.r)[0];m.mail[id]=Object.assign(e,{r:1,c:1});ok=true});SYS.msg=ok?'✔ 已領取:'+rwText(x.r):'';render()}
+function mailClaimAll(){let got={},n=0;ACC.upd(m=>{m.mail=m.mail||{};allMails(m).forEach(x=>{if(!x.r)return;const e=m.mail[x.id]||{};if(e.c)return;grant(m,x.r);if(x.cup&&!m.title)m.title=Object.keys(x.r)[0];Object.keys(x.r).forEach(k=>got[k]=(got[k]||0)+x.r[k]);m.mail[x.id]=Object.assign(e,{r:1,c:1});n++})});SYS.msg=n?'✔ 已領取 '+n+' 封:'+rwText(got):'';render()}
 function invPage(){
   const me=ACC.me();if(!me)return subHead('倉庫')+sysWrap('請先建立帳號');
   const inv=me.inv||{},ks=Object.keys(ITEMS).filter(k=>inv[k]>0&&!ITEMS[k].title);
@@ -1231,7 +1233,7 @@ const b64d=t=>{const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length
 const CUP={'114514':'t_cup1','585519':'t_cup2','1919810':'t_cup3'};
 const ACC=(()=>{
   let mem=null,savedAt=0,rest=0;
-  const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,sp=SPECIALS[a.uid],bad=sp?a.tk!==sp.tk:!/^\d{6}$/.test(a.uid||'');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}const ck=CUP[a.uid];if(ck&&!((a.inv||{})[ck]>0)){a.inv=a.inv||{};a.inv[ck]=1;if(!a.title)a.title=ck;ch=true}});return ch};
+  const fix=v=>{let ch=false;v.list.forEach((a,i)=>{const dup=v.list.findIndex(x=>x.uid===a.uid)!==i,sp=SPECIALS[a.uid],bad=sp?a.tk!==sp.tk:!/^\d{6}$/.test(a.uid||'');if(bad||dup){a.uid=newUid(v.list.filter(x=>x!==a));ch=true}if(!a.tk){a.tk=newTok();ch=true}const ck=CUP[a.uid];if(ck){const cl=a.mail&&a.mail.mcup&&a.mail.mcup.c;if(!cl&&(a.inv||{})[ck]>0){delete a.inv[ck];if(a.title===ck)a.title=null;ch=true}}});return ch};
   const rd=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.list)?v:null}catch(e){return null}};
   const wr=(k,t)=>{try{localStorage.setItem(k,t);return true}catch(e){return false}};
   const load=()=>{
@@ -1993,6 +1995,7 @@ window.addEventListener('beforeunload',()=>{try{callEnd(true)}catch(e){}});
 setInterval(()=>{try{ntfTick()}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v3.4',d:'2026/12/16',t:'飲夢杯稱號改由信箱領取',items:[['稱號發放','〔第一屆飲夢杯〕世界第一、第二、第三不再直接發到帳號裡,改成寄到得獎 ID 的信箱,到「系統 → 信箱」領取附件就能拿到稱號(沒有稱號時會自動裝備)。原本自動發放的做法已刪除。'],['開局動畫','世界第一、第二、第三的文字拿掉「。」,排版改成「世界」在上、「第一」往右錯開;字體換成粗毛筆風格。'],['主頁面','主頁面右上角的 📢、❓、⚙️ 三個按鈕往下移,不再壓到名字和稱號。']]},
 {v:'v3.3',d:'2026/12/16',t:'角色加強',items:[['獵奇女俠','持久力 480→600、撅力 70→90、缸和套 65→75;概念神威壓傷害加成 +20%→+25%;皮鞭 100→120(上限 150、200→180、240);紅色蠟燭灼燒 60→80;手銬與腳鐐冷卻 5→4 回合。'],['伸治','等等、等一下!:暈眩 1 回合→3 回合。'],['小胖','被動改名為「廚師」,觸發機率 30%→50%;是故意的:被打時全隊各反擊 100 迫真傷,沒被打全隊回復 70→100,只剩小胖一人時敵方不能跳過。'],['〈雷普王〉喧','持久力 1100→1200;跳過疊撅力 50→70;新增被暈眩技能打到有 10% 機率不被暈;雷噗嘰啪撅力 +150→+200;雷普剛烈消耗撅力 200→150。']]},
 {v:'v3.2',d:'2026/12/14',t:'池沼演出調整',items:[['叔叔我啊………(池沼)','葛城蓮的池沼改用黑屏獨白演出:全螢幕黑屏,先說「叔叔我啊……」,再說「『最喜歡武士刀了』」;說完畫面轉白,被指定的敵方角色卡片變黑,被連砍數刀,砍完才顯示傷害與血量變化。演出期間無法操作。'],['撅合斬','奮起狀態的撅合斬還原為原本的演出:黑屏從上下合攏,武士刀橫斬全螢幕。']]},
 {v:'v3.1',d:'2026/12/14',t:'撅合斬演出改版',items:[['撅合斬','奮起狀態的拔刀撅:全螢幕黑屏,先說「叔叔我啊……」,再說「『最喜歡武士刀了』」;說完後畫面轉白,敵方角色卡片變成黑色,被連砍數刀,砍完才顯示傷害與血量變化。演出期間無法操作。'],['修正','修正先前演出的樣式名稱和 K.O. 字樣重複的問題。']]},
@@ -2269,7 +2272,7 @@ function render(){
   const ov=$('ov'),app=$('app');ov.className='';
   if(G.menu&&G.lobby&&G.lobby.st==='p3')return p3Render();
   if(G.menu&&!G.pm&&!G.lobby&&!ACC.me())G.pm='acc';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px"><button class="ib" title="帳號" style="width:auto;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?ttSpan(ACC.me().title):''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','mail','inv','code','ann','tourn','fr','fc'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px;max-width:calc(100vw - 24px)"><button class="ib" title="帳號" style="width:auto;max-width:100%;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?ttSpan(ACC.me().title):''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:64px;right:12px;display:flex;gap:8px"><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button></div><h1>銀夢英雄對決</h1><p>每方三位英雄,輪流行動,打倒對方全員獲勝。<br>先選角(3 位、上限 10 點),再開戰。<br>點金框單位選普攻或技能,再點紅框敵人。<br>技能要花氣(●),每回合 +1,上限 5;技能有冷卻。<br>目前可選 ${CH.length} 位英雄。<br><small style="opacity:.7">測試版,數值未平衡。</small></p><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
@@ -2821,11 +2824,12 @@ function aiPick(u,lv){
 /* ===== 第一屆飲夢杯:世界第一 / 第二 / 第三 開局動畫 ===== */
 (function(){
 const SUB='〔第一屆飲夢杯〕',CUPK=['t_cup1','t_cup2','t_cup3'];
+try{if(document.fonts&&document.fonts.load)document.fonts.load('400 100px "Potta One"','世界第一二三').catch(()=>{})}catch(e){}
 let cur=null;
 function stop(){if(!cur)return;cur.timers.forEach(clearTimeout);if(cur.raf)cancelAnimationFrame(cur.raf);try{cur.el.remove()}catch(e){}cur=null}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function txt(last){
-  const g=(c,p)=>'<span class="g"><b>'+c+'</b>'+(p?'<i>。</i>':'')+'</span>';
+  const g=(c,p)=>'<span class="g"><b>'+c+'</b></span>';
   return '<div class="cx"><div class="cr">'+g('世',1)+g('界',1)+'</div><div class="cr">'+g('第',1)+g(last,0)+'</div><div class="cs">'+SUB+'</div></div>'}
 function spark(el,xp,yp,col,n){
   for(let i=0;i<n;i++){const d=document.createElement('div'),a=Math.random()*6.283,r=rnd(40,150);
@@ -2877,16 +2881,16 @@ function poop(el,T,end,c){
   const cv=el.querySelector('canvas'),W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight,dpr=Math.min(2,devicePixelRatio||1);
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width='100%';cv.style.height='100%';
   const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
-  const fs=Math.min(W*.42,H*.22),ls=[['世','。'],['界','。'],['第','。'],['三','']],cell=[[.27,.38],[.73,.38],[.27,.64],[.73,.64]];
+  const fs=Math.min(W*.34,H*.2),ls=[['世',''],['界',''],['第',''],['三','']],dxs=[-.88,.28,-.28,.88],rowY=[.36,.64];
   const step=Math.max(5,Math.round(fs/25)),sp=Math.round(step*1.75);
   const sprite=document.createElement('canvas');sprite.width=sprite.height=sp*2;
   const sc=sprite.getContext('2d');sc.font=sp*1.7+'px sans-serif';sc.textAlign='center';sc.textBaseline='middle';sc.fillText('💩',sp,sp*1.05);
   const mk=document.createElement('canvas');mk.width=W;mk.height=H;const mc=mk.getContext('2d',{willReadFrequently:true});
   const P=[];
   ls.forEach((l,gi)=>{
-    const cx=W*cell[gi][0],cy=H*cell[gi][1];
+    const cx=W*.5+fs*dxs[gi],cy=H*rowY[gi<2?0:1];
     mc.clearRect(0,0,W,H);mc.fillStyle='#000';mc.textAlign='center';mc.textBaseline='middle';
-    mc.font='900 '+fs+'px "Noto Serif TC","Songti TC",serif';mc.fillText(l[0],cx-fs*.08,cy);
+    mc.font='400 '+fs+'px "Potta One","Zhi Mang Xing","Noto Serif TC","Songti TC",serif';mc.fillText(l[0],cx,cy);
     if(l[1]){mc.font='900 '+fs*.45+'px "Noto Serif TC","Songti TC",serif';mc.fillText(l[1],cx+fs*.52,cy+fs*.42)}
     const d=mc.getImageData(0,0,W,H).data;
     for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
