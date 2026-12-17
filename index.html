@@ -120,7 +120,7 @@ html{background:#0b1c19}body{background:transparent}body::before{content:"";posi
 .rl{font-size:11px;letter-spacing:2px;opacity:.7;margin:2px 4px -2px}
 .row{gap:7px;padding:8px;border:1px solid rgba(255,255,255,.07)}.row.er{background:linear-gradient(rgba(196,82,63,.18),rgba(0,0,0,.2))}.row.mr{background:linear-gradient(rgba(75,140,200,.18),rgba(0,0,0,.2))}
 .hc{background:linear-gradient(#fbf1d6,#e8d8b2);border:2px solid #8a7653;border-top:5px solid var(--rc,#8a7653);border-radius:14px;padding:7px 3px 6px;box-shadow:0 3px 8px rgba(0,0,0,.4);font-size:11px;transition:transform .15s}
-.hc .e{font-size:32px;line-height:1.1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.hc .e{font-size:32px;line-height:1.1;text-shadow:0 2px 2px rgba(0,0,0,.3)}
 .hc .n{font-weight:800;font-size:11px;line-height:1.2;min-height:26px;display:flex;align-items:center;justify-content:center}
 .hc .rb{position:absolute;top:-9px;right:-5px;font-style:normal;font-size:10px;font-weight:800;background:var(--rc,#8a7653);color:#fff;border-radius:9px;padding:1px 6px;box-shadow:0 1px 3px rgba(0,0,0,.4);z-index:1}
 .hb{height:10px;border-radius:6px;background:#8f8062;box-shadow:inset 0 1px 3px rgba(0,0,0,.4);margin:2px 2px 3px}.hb i:not(.lg){background:linear-gradient(#7be08f,#3f9c58)}
@@ -368,7 +368,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @keyframes nzdrop{0%{transform:translateY(-150%) rotate(-10deg);opacity:0}60%{transform:translateY(6%) rotate(2deg);opacity:1}100%{transform:none;opacity:.93}}
 /* 鯊鯊:在敵方畫面遊來遊去 */
 .nzsw{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
-.nzsw i{position:absolute;left:0;font-style:normal;filter:drop-shadow(0 2px 3px #000);animation:nzswim linear infinite;opacity:.92}
+.nzsw i{position:absolute;left:0;font-style:normal;text-shadow:0 2px 3px #000;will-change:transform;animation:nzswim linear infinite;opacity:.92}
 .nzsw i.rv{animation-name:nzswimr}
 .nzsw.pv i{opacity:.4}
 @keyframes nzswim{0%{transform:translateX(-25vw) translateY(0) scaleX(-1)}25%{transform:translateX(22vw) translateY(26px) scaleX(-1)}50%{transform:translateX(50vw) translateY(-18px) scaleX(-1)}75%{transform:translateX(80vw) translateY(22px) scaleX(-1)}100%{transform:translateX(120vw) translateY(0) scaleX(-1)}}
@@ -1533,7 +1533,7 @@ async function friendRefresh(silent){
   try{
     if(!await netInit())return;
     const ids=Array.from(new Set((me.friends||[]).concat(me.fout||[]).map(f=>f.id))).filter(okId).slice(0,20);
-    await Promise.all(ids.map(async id=>{
+    const work=async id=>{
       let doc=null;
       try{
         doc=NET.db.doc('users/'+id);const sn=await doc.get(),d=sn.exists?(sn.data()||{}):null;
@@ -1548,7 +1548,8 @@ async function friendRefresh(silent){
           {const f0=((ACC.me()||{}).friends||[]).find(x=>x.id===id),fav=(typeof d.av==='string'&&d.av.length<30000&&AVRE.test(d.av))?d.av:null,ftt=(d.title&&ITEMS[d.title]&&ITEMS[d.title].title)?d.title:null;
             if(f0&&((nm&&f0.name!==nm)||(f0.av||null)!==fav||(f0.tt||null)!==ftt))ACC.upd(m=>{const f=(m.friends||[]).find(x=>x.id===id);if(f){if(nm)f.name=nm;f.av=fav;f.tt=ftt}})}}
         fclose(doc)}
-      catch(e){FR.on[id]=false;fclose(doc)}}))}
+      catch(e){FR.on[id]=false;fclose(doc)}};
+    for(let i=0;i<ids.length;i+=3)await Promise.all(ids.slice(i,i+3).map(work))}
   catch(e){}
   finally{FR.ref=false;frRender()}}
 function friendPage(){
@@ -1620,7 +1621,7 @@ function invSide(code,mode){
   else{
     const fr=me.friends||[];
     const row=f=>{const s=FR.inv[code+':'+f.id],on=FR.on[f.id];
-      return `<div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:8px"><span style="display:flex;align-items:center;gap:6px;min-width:0">${avBox(f.av,26)}<span style="font-size:13px;min-width:0;overflow-wrap:anywhere">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span></span><button class="${s==='ok'?'g':''}" style="${sb};flex:none" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
+      return `<div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:8px"><span style="display:flex;align-items:center;gap:6px;min-width:0">${avBox(f.av,26)}<span style="font-size:13px;min-width:0;overflow-wrap:anywhere">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span></span><button class="${s==='ok'?'g':''}" style="${sb};flex:none" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'對方不在線,再試':'邀請'}</button></div>`};
     body=fr.length?fr.map(row).join(''):'<div style="font-size:13px;opacity:.75;line-height:1.6">還沒有好友。到「系統 → 好友」用 ID 加好友後,就能直接邀請他們。</div>';
   }
   return `<div id="invd" style="position:fixed;top:58px;right:0;bottom:12px;width:220px;max-width:78vw;z-index:10;display:flex;flex-direction:column;background:rgba(10,26,23,.95);border:1px solid rgba(255,255,255,.12);border-right:0;border-radius:14px 0 0 14px;box-shadow:-4px 0 14px rgba(0,0,0,.45);padding:10px;text-align:left;transition:transform .25s;transform:translateX(${op?'0':'100%'})"><button id="invt" onclick="invToggle()" style="position:absolute;left:-38px;top:14px;width:38px;min-width:0;height:64px;padding:0;border-radius:12px 0 0 12px;font-size:18px;background:var(--gold);color:#2a2118;box-shadow:-2px 2px 6px rgba(0,0,0,.4)">${op?'▶':'👥'}</button><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:14px">👥 邀請好友</b><button class="g" style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div><div id="invl" onscroll="INVS.st=this.scrollTop" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:4px">${body}</div><small style="opacity:.6;margin-top:6px;font-size:11px;line-height:1.5">好友在線才收得到邀請,對方按「加入」就會進到這個房間。</small></div>`}
@@ -1628,7 +1629,7 @@ function invBox(code,mode){
   const me=ACC.me();if(!me)return '';
   const fr=me.friends||[],sb='min-width:0;padding:5px 12px;font-size:13px';
   const row=f=>{const s=FR.inv[code+':'+f.id],on=FR.on[f.id];
-    return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="display:flex;align-items:center;gap:8px;min-width:0">${avBox(f.av,30)}<span style="font-size:14px;min-width:0">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span></span><button class="${s==='ok'?'g':''}" style="${sb}" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'再試一次':'邀請'}</button></div>`};
+    return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><span style="display:flex;align-items:center;gap:8px;min-width:0">${avBox(f.av,30)}<span style="font-size:14px;min-width:0">${on===true?'🟢':on===false?'⚪':'▫️'} ${eh(cn(f.name)||f.id)}${SPECIALS[f.id]?' '+SPECIALS[f.id].tag:''}</span></span><button class="${s==='ok'?'g':''}" style="${sb}" ${s==='busy'?'disabled':''} onclick="friendInvite('${f.id}','${code}','${mode}')">${s==='busy'?'送出中…':s==='ok'?'已邀請 ✔':s==='fail'?'對方不在線,再試':'邀請'}</button></div>`};
   return `<div style="background:rgba(0,0,0,.25);border-radius:12px;padding:10px;width:100%;max-width:340px;box-sizing:border-box;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center"><b>👥 邀請好友加入房間</b><button class="g" style="${sb}" onclick="friendRefresh()">${FR.ref?'更新中…':'重新整理'}</button></div>`
    +(fr.length?`<div style="max-height:170px;overflow-y:auto">${fr.map(row).join('')}</div><small style="opacity:.65;display:block;margin-top:6px">好友在線上才收得到邀請,對方按「加入」就會進到這個房間。</small>`:`<div style="font-size:13px;opacity:.75;margin-top:8px">還沒有好友。到「系統 → 好友」用 ID 加好友後,就能直接邀請他們。</div>`)+`</div>`}
 async function friendInvite(id,code,mode){
