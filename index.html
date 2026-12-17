@@ -376,7 +376,8 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* 反擊選擇 */
 .nz-cp{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
 .nz-cpb{background:var(--felt2);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;max-width:340px;width:100%;text-align:center;color:var(--txt);box-shadow:0 8px 30px rgba(0,0,0,.6)}
-.cup{position:fixed;inset:0;z-index:99996;overflow:hidden;background:#000;touch-action:manipulation;transition:opacity .55s}
+.cup{position:fixed;inset:0;z-index:99996;overflow:hidden;background:#000;pointer-events:none;transition:opacity .55s}
+.cup .skp{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:5;pointer-events:auto;min-width:0;padding:6px 14px;font-size:13px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.55);color:#fff}
 .cup.out{opacity:0;pointer-events:none}
 .cup.shk{animation:cupShk .32s linear}
 @keyframes cupShk{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,2px)}}
@@ -1092,7 +1093,7 @@ const ITEMS={
   badge:{n:'飲夢紀念徽章',e:'🎖️',d:'紀念品'}};
 const ttSpan=(k,sz)=>{const it=ITEMS[k];if(!it)return '';const c=it.col;return '<span style="'+(c?'color:'+c+';text-shadow:0 0 6px '+c+'99;font-weight:800':'color:#9ad7ff')+(sz?';font-size:'+sz+'px':'')+'">【'+eh(it.n)+'】</span>'};
 const cupR=x=>{x=+x;return x>=1&&x<=3?x:0};
-const myCup=()=>{try{const m=ACC.me(),inv=(m&&m.inv)||{};return ['t_cup1','t_cup2','t_cup3'].findIndex(k=>inv[k]>0)+1}catch(e){return 0}};
+const myCup=()=>{try{const m=ACC.me();return ['t_cup1','t_cup2','t_cup3'].indexOf(m&&m.title)+1}catch(e){return 0}};
 const MAILS=[
   {id:'m1',t:'歡迎來到銀夢英雄對決',from:'系統',d:'2026/12/13',b:'歡迎你!這是給新朋友的見面禮,祝你玩得開心。',r:{t_new:1}},
   {id:'m2',t:'〈雷普王〉喧 登場紀念',from:'系統',d:'2026/12/13',b:'新角色〈雷普王〉喧登場!快到選角畫面試試看。',r:null},
@@ -1948,7 +1949,7 @@ async function callStart(id){
     if(CALL.host&&(CALL.st==='out'||CALL.st==='conn'))return callInvite(id);
     return callMsg(CALL.id===id?'已經在通話中':'目前正在通話')}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return callMsg('這個瀏覽器不支援語音通話(需要 https 與麥克風)');
-  const s=Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+  const s=Date.now().toString(36)+Math.floor(_rnd()*1e6).toString(36);
   callSet({st:'out',host:true,id,name:cn(f.name)||id,s,mute:false,mem:{},ord:[],inv:{},calls:{},pend:[],ros:[]});
   let stream;
   try{stream=await callMic()}catch(e){if(CALL.s===s)callEnd(false,'無法使用麥克風,請允許麥克風權限');return}
@@ -2869,12 +2870,12 @@ const SUB='〔第一屆飲夢杯〕',CUPK=['t_cup1','t_cup2','t_cup3'];
 try{if(document.fonts&&document.fonts.load)document.fonts.load('400 100px "Potta One"','世界第一二三').catch(()=>{})}catch(e){}
 let cur=null;
 function stop(){if(!cur)return;cur.timers.forEach(clearTimeout);if(cur.raf)cancelAnimationFrame(cur.raf);try{cur.el.remove()}catch(e){}cur=null}
-const rnd=(a,b)=>a+Math.random()*(b-a);
+const rnd=(a,b)=>a+_rnd()*(b-a);
 function txt(last){
   const g=(c,p)=>'<span class="g"><b>'+c+'</b></span>';
   return '<div class="cx"><div class="cr">'+g('世',1)+g('界',1)+'</div><div class="cr">'+g('第',1)+g(last,0)+'</div><div class="cs">'+SUB+'</div></div>'}
 function spark(el,xp,yp,col,n){
-  for(let i=0;i<n;i++){const d=document.createElement('div'),a=Math.random()*6.283,r=rnd(40,150);
+  for(let i=0;i<n;i++){const d=document.createElement('div'),a=_rnd()*6.283,r=rnd(40,150);
     d.className='sp';d.style.cssText='left:'+xp+'%;top:'+yp+'%;background:'+col+';box-shadow:0 0 8px '+col+';--dx:'+Math.cos(a)*r+'px;--dy:'+Math.sin(a)*r+'px';
     el.appendChild(d);setTimeout(()=>{try{d.remove()}catch(e){}},750)}}
 function pos(el,g){const er=el.getBoundingClientRect(),r=g.getBoundingClientRect();return [(r.left+r.width/2-er.left)/er.width*100,(r.top+r.height/2-er.top)/er.height*100]}
@@ -2884,7 +2885,7 @@ function bolt(xp,yp){
   const pts=[[xp+rnd(-7,7),-2]],n=9;
   for(let k=1;k<n;k++){const t=k/n;pts.push([xp+rnd(-8,8)*(1-t*.6),yp*t+rnd(-1.5,1.5)])}
   pts.push([xp,yp]);
-  const bi=3+Math.floor(Math.random()*3),dir=Math.random()<.5?-1:1,br=[pts[bi].slice()];
+  const bi=3+Math.floor(_rnd()*3),dir=_rnd()<.5?-1:1,br=[pts[bi].slice()];
   let bx=pts[bi][0],by=pts[bi][1];for(let k=0;k<4;k++){bx+=dir*rnd(3,8);by+=rnd(4,9);br.push([bx,by])}
   const pl=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
   return '<svg class="bolt" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke-linejoin="miter" stroke-linecap="round"><polyline vector-effect="non-scaling-stroke" points="'+pl(pts)+'" stroke="#ffb300" stroke-width="12" opacity=".55"/><polyline vector-effect="non-scaling-stroke" points="'+pl(pts)+'" stroke="#fff6b0" stroke-width="4.5"/><polyline vector-effect="non-scaling-stroke" points="'+pl(br)+'" stroke="#ffe14d" stroke-width="3"/></g></svg>'}
@@ -2905,7 +2906,7 @@ function stone(el,T,end){
   for(let r=0;r<rows;r++){const off=r%2?-bw/2:0,n=r%2?cols+1:cols;
     for(let c=0;c<n;c++){
       const l=off+c*bw,L=Math.max(l,0),W=Math.min(l+bw,100)-L;if(W<=0)continue;
-      const side=Math.floor(Math.random()*4),far=[['-130vw','0'],['130vw','0'],['0','-130vh'],['0','130vh']][side],li=rnd(34,47);
+      const side=Math.floor(_rnd()*4),far=[['-130vw','0'],['130vw','0'],['0','-130vh'],['0','130vh']][side],li=rnd(34,47);
       h+='<div class="br" style="left:'+L+'%;top:'+r*rh+'%;width:'+W+'%;height:'+(rh+.2)+'%;background:linear-gradient(135deg,hsl(215,5%,'+(li+6)+'%),hsl(215,6%,'+(li-8)+'%));--bx:'+far[0]+';--by:'+far[1]+';--br:'+rnd(-40,40)+'deg;--fr:'+rnd(-35,35)+'deg;animation-delay:'+Math.floor(rnd(0,650))+'ms,0s"></div>'}}
   h+='</div><div class="vg"></div>'+txt('二');
   el.innerHTML=h;
@@ -2963,14 +2964,14 @@ function play(rank,done){
   const T=(f,ms)=>c.timers.push(setTimeout(()=>{if(cur===c)f()},ms));
   const fin=()=>{if(cur!==c)return;stop();if(done)done()};
   const end=()=>{if(cur!==c)return;if(c.raf){cancelAnimationFrame(c.raf);c.raf=0}el.classList.add('out');c.timers.push(setTimeout(fin,600))};
-  el.addEventListener('click',()=>{if(Date.now()-c.t0>1500)end()});
-  [gold,stone,poop][rank-1](el,T,end,c)}
+  [gold,stone,poop][rank-1](el,T,end,c);
+  const sk=document.createElement('button');sk.className='skp';sk.textContent='跳過';sk.addEventListener('click',e=>{e.stopPropagation();end()});el.appendChild(sk)}
 function next(){if(!queue.length)return;const r=queue.shift();play(r,()=>setTimeout(next,150))}
 window.cupIntro=function(force){
   let ranks=[];
   if(force)ranks=[force];
   else{
-    try{const m=ACC.me(),inv=(m&&m.inv)||{},k=CUPK.findIndex(x=>inv[x]>0)+1;if(k)ranks.push(k)}catch(e){}
+    try{const m=ACC.me(),k=CUPK.indexOf(m&&m.title)+1;if(k)ranks.push(k)}catch(e){}
     try{if(G&&G.on)(NET.cups||[]).forEach(x=>{x=+x;if(x>=1&&x<=3)ranks.push(x)})}catch(e){}}
   ranks=[...new Set(ranks)].sort((a,b)=>b-a);
   if(!ranks.length)return;
