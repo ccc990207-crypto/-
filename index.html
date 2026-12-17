@@ -2023,6 +2023,18 @@ function callSig(id,v){
 window.addEventListener('beforeunload',()=>{try{callEnd(true)}catch(e){}});
 
 setInterval(()=>{try{ntfTick()}catch(e){}},1000);
+/* 防卡死:整隊角色都不能動(或都已行動完)但回合沒有結束時,自動換下一位 */
+const WD={k:'',n:0};
+setInterval(()=>{try{
+  if(!G||!G.started||G.over||G.menu||G.cp||G.pm||G.coin||G.hide||(G.cut&&Date.now()-(G.cut.t||0)<3000)||!G.S||!G.S[G.p]){WD.k='';return}
+  if(G.kq&&Date.now()-G.kq.t<KQ_MS+100){WD.k='';return}
+  if(G.on&&(NET.moves||[]).length>G.applied){WD.k='';return}
+  const sd=G.S[G.p],al=sd.filter(u=>u.hp>0);
+  if(!al.length||!al.every(u=>u.acted)){WD.k='';return}
+  const k=G.gid+':'+G.R+':'+G.p+':'+G.S.flat().map(u=>(u.hp>0?1:0)+''+(u.acted?1:0)).join('');
+  if(k!==WD.k){WD.k=k;WD.n=0;return}
+  if(++WD.n>=4){WD.k='';WD.n=0;endTurn()}
+}catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
 {v:'v3.4',d:'2026/12/16',t:'飲夢杯稱號改由信箱領取',items:[['稱號發放','〔第一屆飲夢杯〕世界第一、第二、第三不再直接發到帳號裡,改成寄到得獎 ID 的信箱,到「系統 → 信箱」領取附件就能拿到稱號(沒有稱號時會自動裝備)。原本自動發放的做法已刪除。'],['開局動畫','世界第一、第二、第三的文字拿掉「。」,排版改成「世界」在上、「第一」往右錯開;字體換成粗毛筆風格。'],['主頁面','主頁面的 ⚙️、📢、❓ 三個按鈕移到名字下方、靠左排列,不再壓到名字和稱號。']]},
