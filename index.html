@@ -671,6 +671,34 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rkpg-go::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:rkShine 3.2s ease-in-out infinite}
 @keyframes rkShine{0%,55%{left:-40%}100%{left:130%}}
 .rkpg-go:active{filter:brightness(.92);transform:translateY(1px)}
+/* ===== 牌位獎勵頭像框:牌位(金,三階)/ 飲夢神(金焰+神龍徽章) ===== */
+.afr.gold,.afr.rank{--g:conic-gradient(from 0deg,#fff3c4,#ffbe3d,#fff8dc,#e8962a,#fff3c4);--gl:#ffc94d;--c3:#fff1b8}
+.afr.rank .afa{inset:calc(var(--s)*-.45);--h:53;background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.9) 0 2deg,rgba(255,214,102,0) 2deg 12deg);filter:drop-shadow(0 0 5px #ffc94d);animation:afSpin 14s linear infinite}
+.afr.rank .afb{inset:calc(var(--s)*-.3);--h:56;background:radial-gradient(circle closest-side,rgba(255,225,130,0) 50%,rgba(255,215,100,.65) 60%,rgba(255,215,100,0) 100%);animation:afPulse 1.6s ease-in-out infinite alternate}
+.afr.rank .afs u{top:-2%;width:calc(var(--s)*.06);height:calc(var(--s)*.06);border-radius:50%;background:#fff6c8;box-shadow:0 0 6px 2px #ffc94d;animation:afFall var(--t) ease-in infinite;animation-delay:var(--d)}
+.afr.rank .afo::before,.afr.rank .afo::after{background:#fff6c8;box-shadow:0 0 6px 3px #ffc94d,0 0 14px 6px #e8962a}
+.afr.rank .afx{filter:drop-shadow(0 0 5px #ffb52e);animation:afSpinR 32s linear infinite}
+.afr.rank .afx b{clip-path:polygon(50% 0,100% 74%,50% 100%,0 74%);background:linear-gradient(90deg,#c9801a 0%,#ffe9a0 36%,#fff 50%,#ffd466 66%,#c9801a 100%);animation:afGrow 2.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.afr.rank .afx .k1{--w:calc(var(--s)*.14);--h:calc(var(--s)*.5)}
+.afr.rank .afx .k2{--w:calc(var(--s)*.1);--h:calc(var(--s)*.3);bottom:calc(var(--s)*.38)}
+.afr.god{--g:conic-gradient(from 0deg,#ff2a1f,#ff8a00,#ffe14d,#ff8a00,#ff2a1f);--gl:#ff3b1f;--c3:#ffe14d}
+.afr.god .afa{background:repeating-conic-gradient(from 0deg,#ff3b00 0 5deg,rgba(255,60,0,0) 5deg 13deg);filter:blur(.5px) drop-shadow(0 0 6px #ff4d00);animation:afSpin 7s linear infinite,afFlick .45s ease-in-out infinite alternate}
+.afr.god .afb{background:repeating-conic-gradient(from 6deg,#ffe14d 0 3deg,rgba(255,200,0,0) 3deg 13deg);filter:blur(.4px) drop-shadow(0 0 5px #ff9d00);animation:afSpinR 3.4s linear infinite,afFlick .3s ease-in-out infinite alternate}
+.afr.god .afs u{bottom:10%;width:calc(var(--s)*.06);height:calc(var(--s)*.06);border-radius:50%;background:#ffd24d;box-shadow:0 0 6px 2px #ff6a00;animation:afRise var(--t) linear infinite;animation-delay:var(--d)}
+.afr.god.t3 .afa{inset:calc(var(--s)*-.42);background:radial-gradient(circle closest-side,rgba(255,60,0,0) 54%,rgba(255,90,0,.6) 68%,rgba(255,40,0,0) 100%);filter:blur(2px);-webkit-mask-image:none;mask-image:none;animation:afPulse .7s ease-in-out infinite alternate}
+.afr.god.t3 .afb{inset:calc(var(--s)*-.3);background:radial-gradient(circle closest-side,rgba(255,230,120,0) 60%,rgba(255,210,80,.55) 74%,rgba(255,160,0,0) 100%);filter:blur(1px);-webkit-mask-image:none;mask-image:none;animation:afPulse .45s ease-in-out infinite alternate}
+.afr.god .afx{filter:drop-shadow(0 0 5px #ff5a00);animation:afSpin 20s linear infinite}
+.afr.god .afx b{background:linear-gradient(to top,#ff1d00 0%,#ff7a00 42%,#ffd24d 78%,#fff7c8 100%);clip-path:polygon(54% 0,60% 14%,68% 30%,82% 44%,93% 62%,96% 80%,86% 95%,68% 100%,32% 100%,14% 95%,4% 80%,8% 62%,20% 44%,34% 30%,44% 14%);animation:afFl .5s ease-in-out infinite alternate;animation-delay:var(--d)}
+.afr.god .afx .f1{--w:calc(var(--s)*.19);--h:calc(var(--s)*.46)}
+.afr.god .afx .f2{--w:calc(var(--s)*.15);--h:calc(var(--s)*.31)}
+.afr.god .afx .f3{--w:calc(var(--s)*.11);--h:calc(var(--s)*.3);bottom:calc(var(--s)*.36);background:linear-gradient(to top,#ff9d00,#ffe14d 60%,#fff)}
+.afr.god .afo::before,.afr.god .afo::after{background:#fff2a0;box-shadow:0 0 5px 3px #ff7a00,0 0 14px 6px #ff2a00}
+.afr.god{--g:conic-gradient(from 0deg,#fff3c4,#ffb52e,#ff7a00,#ffb52e,#fff3c4);--gl:#ffc94d;--c3:#fff1b8}
+.afr.god .afa,.afr.god .afb{filter:saturate(1.1) brightness(1.1) drop-shadow(0 0 6px #ffb400)}
+.afr.god .afx{filter:brightness(1.12) saturate(1.1) drop-shadow(0 0 6px #ffc400);animation:afSpin 20s linear infinite}
+.afr.god.t3{margin:calc(var(--s)*.55) calc(var(--s)*.1) calc(var(--s)*.1)}
+.afr.god .gem{position:absolute;left:50%;top:calc(var(--s)*-.6);width:calc(var(--s)*.82);height:calc(var(--s)*.82);margin-left:calc(var(--s)*-.41);background-size:contain;background-repeat:no-repeat;background-position:center;z-index:6;pointer-events:none;filter:drop-shadow(0 0 7px #ffb52e);animation:afBob 2.4s ease-in-out infinite alternate}
+.afr.sm .gem{display:none}
 @keyframes afGlow{from{box-shadow:0 0 calc(var(--s)*.10) var(--gl)}to{box-shadow:0 0 calc(var(--s)*.30) calc(var(--s)*.04) var(--gl)}}
 
 .qmsp{width:46px;height:46px;border:5px solid rgba(255,255,255,.2);border-top-color:#ffd24d;border-radius:50%;animation:qmspin 1s linear infinite;margin:14px auto}
@@ -700,6 +728,66 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rkb{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;pointer-events:none;z-index:6;animation:rkburst .85s ease-out both}
 @keyframes rkburst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rkw,.rkw *,.rkz{animation:none!important}}
+
+.agd{position:relative;display:block;flex:none;box-sizing:border-box}
+.agd-d{position:absolute;z-index:0;max-width:none;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,170,30,.8));animation:agdFloat 3.2s ease-in-out infinite alternate}
+.agd-g{position:absolute;z-index:1;border-radius:50%;background:conic-gradient(from 0deg,#fff3c4,#ffb52e,#ff7a00,#ffe9a0,#ff7a00,#ffb52e,#fff3c4);box-shadow:0 0 14px 3px rgba(255,160,30,.75);animation:afSpin 6s linear infinite}
+.agd-a{position:absolute;z-index:2;border-radius:50%;overflow:hidden;background:#10161c}
+@keyframes agdFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-2%) scale(1.025)}}
+
+.rkf{position:relative;display:block;flex:none;box-sizing:border-box}
+.rkf svg{position:absolute;overflow:visible;pointer-events:none;z-index:0;filter:drop-shadow(0 0 5px var(--gl))}
+.rkf-a{position:absolute;left:0;top:0;z-index:2;border-radius:50%;overflow:hidden;background:#10161c;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.rkf-a>img,.rkf-a>div{width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.rkf-h{animation:rkfPulse 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.rkf-pl{animation:rkfSpinC var(--d,8s) linear infinite}
+@keyframes rkfSpin{to{transform:rotate(360deg)}}
+@keyframes rkfSpinC{to{transform:translate(110px,110px) rotate(360deg)}}
+@keyframes rkfPulse{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
+
+/* ===== 葛城蓮 S1 造型 ===== */
+.sk-kat1{position:relative}
+.sk-kat1::before{content:"";position:absolute;inset:-4px;border-radius:inherit;padding:3px;pointer-events:none;z-index:1;background:linear-gradient(110deg,#ff2a1f 0,#ff9a3c 18%,#fff 28%,#ff2a1f 45%,#ff7a1a 70%,#ff2a1f 100%);background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:skFlow 2s linear infinite}
+.sk-kat1::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;box-shadow:0 0 12px 3px rgba(255,70,20,.6);animation:skPulse 1.6s ease-in-out infinite alternate}
+.sk-kat1 .e{text-shadow:0 0 10px #ff4a1f,0 0 4px #ffb15a}
+.skp{position:absolute;bottom:34%;width:4px;height:4px;border-radius:50%;background:#ffd27a;box-shadow:0 0 5px 2px #ff6a1a;opacity:0;pointer-events:none;z-index:2;animation:skRise 1.4s ease-out infinite}
+@keyframes skFlow{to{background-position:-300% 0}}
+@keyframes skPulse{from{opacity:.55}to{opacity:1}}
+@keyframes skRise{0%{transform:translateY(0) scale(1);opacity:0}20%{opacity:1}100%{transform:translateY(-22px) scale(.3);opacity:0}}
+.ka.skg .kt-sl{background:linear-gradient(90deg,transparent 0,#ffb800 15%,#fffbe0 70%,#fff 100%);box-shadow:0 0 14px 4px #ffc400,0 0 40px 12px #ffd24d}
+.ka.skg .kt-fl{background:radial-gradient(circle at 50% 46%,rgba(255,228,120,.92),rgba(255,170,30,.45) 45%,transparent 75%)}
+.ka.skg .kt-gp{background:linear-gradient(180deg,transparent,#ffb800 30%,#fff3b0 50%,#ffb800 70%,transparent)}
+.ka.skg .kt-kt{filter:drop-shadow(0 0 7px #ffc400) drop-shadow(0 0 18px #ffd24d)}
+.ka.skg .kt-em{background:#ffe27a;box-shadow:0 0 8px 3px #ffb800}
+.kt-ring{position:absolute;left:50%;top:46%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:5px solid #ffe27a;box-shadow:0 0 26px 8px #ffc400,inset 0 0 26px 8px #ffc400;opacity:0;animation:skRing var(--T) linear both;animation-delay:var(--d)}
+@keyframes skRing{0%,26%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(.6)}55%,100%{opacity:0;transform:scale(1.9)}}
+/* ===== 牌位頭像框 重新設計 ===== */
+html .afr.rank{--g:conic-gradient(from 20deg,#8a5a14,#ffe9a6,#c98a2a,#fff7d6,#b07a22,#ffe3a0,#8a5a14);--gl:#ffd36b;--c3:#fff3c4}
+html .afr.rank.t1{box-shadow:0 0 calc(var(--s)*.16) rgba(255,205,90,.55)}
+html .afr.rank.t1::before{animation:afSpin 7s linear infinite}
+html .afr.rank::after{content:"";position:absolute;inset:calc(var(--s)*-.07);border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 9%,#fff 0 2.5%,#7fe6ff 3.5% 6%,transparent 8%),radial-gradient(circle at 91% 50%,#fff 0 2.5%,#7fe6ff 3.5% 6%,transparent 8%),radial-gradient(circle at 50% 91%,#fff 0 2.5%,#7fe6ff 3.5% 6%,transparent 8%),radial-gradient(circle at 9% 50%,#fff 0 2.5%,#7fe6ff 3.5% 6%,transparent 8%);filter:drop-shadow(0 0 3px #7fe6ff)}
+html .afr.rank.t2{--g:conic-gradient(from 0deg,#6a3fb5,#e6ccff,#d9a93a,#fff0c4,#8a5ad6,#e6ccff,#6a3fb5);--gl:#b98cff;--c3:#f0dcff}
+html .afr.rank.t2::after{background:radial-gradient(circle at 50% 9%,#fff 0 2.5%,#ffe08a 3.5% 6%,transparent 8%),radial-gradient(circle at 91% 50%,#fff 0 2.5%,#ffe08a 3.5% 6%,transparent 8%),radial-gradient(circle at 50% 91%,#fff 0 2.5%,#ffe08a 3.5% 6%,transparent 8%),radial-gradient(circle at 9% 50%,#fff 0 2.5%,#ffe08a 3.5% 6%,transparent 8%);filter:drop-shadow(0 0 3px #ffd36b)}
+html .afr.rank.t2 .afa,html .afr.rank.t3 .afa{inset:calc(var(--s)*-.2);--h:71;opacity:.95;background:repeating-conic-gradient(from 0deg,#efdcff 0 2.4deg,transparent 2.4deg 10deg);-webkit-mask-image:radial-gradient(circle closest-side,transparent 85%,#000 87%,#000 95%,transparent 97%);mask-image:radial-gradient(circle closest-side,transparent 85%,#000 87%,#000 95%,transparent 97%);filter:drop-shadow(0 0 4px #b98cff);animation:afSpin 26s linear infinite}
+html .afr.rank .afo::before,html .afr.rank .afo::after{background:#fff;box-shadow:0 0 6px 3px #d9b8ff,0 0 14px 5px #8a5ad6}
+html .afr.rank.t3{--g:conic-gradient(from 0deg,#7a0f1c,#ff7d6e,#ffd27a,#fff2d0,#d12a3a,#ff7d6e,#7a0f1c);--gl:#ff6f6f;--c3:#ffd9a0}
+html .afr.rank.t3::after{background:radial-gradient(circle at 50% 9%,#fff 0 2.5%,#ffb0a0 3.5% 6%,transparent 8%),radial-gradient(circle at 91% 50%,#fff 0 2.5%,#ffb0a0 3.5% 6%,transparent 8%),radial-gradient(circle at 50% 91%,#fff 0 2.5%,#ffb0a0 3.5% 6%,transparent 8%),radial-gradient(circle at 9% 50%,#fff 0 2.5%,#ffb0a0 3.5% 6%,transparent 8%);filter:drop-shadow(0 0 3px #ff6f6f)}
+html .afr.rank.t3 .afa{inset:calc(var(--s)*-.3);background:repeating-conic-gradient(from 0deg,#ffd9a0 0 2.4deg,transparent 2.4deg 9deg);filter:drop-shadow(0 0 5px #ff5a5a)}
+html .afr.rank.t3 .afb{inset:calc(var(--s)*-.3);background:radial-gradient(circle closest-side,rgba(255,90,90,0) 52%,rgba(255,90,90,.5) 66%,rgba(255,90,90,0) 100%);-webkit-mask-image:none;mask-image:none;animation:afPulse 1.8s ease-in-out infinite alternate}
+html .afr.rank.t3 .afo::before,html .afr.rank.t3 .afo::after{box-shadow:0 0 6px 3px #ffc0b0,0 0 14px 5px #d12a3a}
+html .afr.rank .afs u{background:#ffe9c8;box-shadow:0 0 6px 2px #ff7d6e}
+html .afr.rank .afx{filter:drop-shadow(0 0 4px #ff6f6f);opacity:.7}
+html .afr.rank .afx b{background:linear-gradient(90deg,#8a1020 0%,#ff7d6e 36%,#fff2d0 50%,#ffc46a 66%,#8a1020 100%)}
+html .afr.rank .afx .k1{--w:calc(var(--s)*.09);--h:calc(var(--s)*.44)}
+html .afr.rank .afx .k2{display:none}
+html .afr.god{--g:conic-gradient(from 0deg,#fff3c4,#ffb52e,#ff7a00,#ffe9a0,#ff7a00,#ffb52e,#fff3c4)}
+html .afr.god .afa{background:radial-gradient(circle closest-side,transparent 56%,rgba(255,150,40,.6) 70%,rgba(255,60,0,0) 100%);-webkit-mask-image:none;mask-image:none;filter:blur(1px);animation:afPulse .9s ease-in-out infinite alternate}
+html .afr.god .afb{inset:calc(var(--s)*-.2);background:repeating-conic-gradient(from 0deg,#ffe9a0 0 2.4deg,transparent 2.4deg 10deg);-webkit-mask-image:radial-gradient(circle closest-side,transparent 85%,#000 87%,#000 95%,transparent 97%);mask-image:radial-gradient(circle closest-side,transparent 85%,#000 87%,#000 95%,transparent 97%);filter:drop-shadow(0 0 4px #ff9d00);animation:afSpinR 24s linear infinite}
+html .afr.god .afx .f1{--w:calc(var(--s)*.14);--h:calc(var(--s)*.34)}
+html .afr.god .afx .f2{--w:calc(var(--s)*.11);--h:calc(var(--s)*.24)}
+html .afr.god .afx .f3{display:none}
+html .afr.god.t3{margin:calc(var(--s)*.42) calc(var(--s)*.1) calc(var(--s)*.1)}
+html .afr.god .gem{top:calc(var(--s)*-.5);width:calc(var(--s)*.64);height:calc(var(--s)*.64);margin-left:calc(var(--s)*-.32)}
 </style>
 
 
@@ -957,6 +1045,13 @@ const RK_T=[
  {n:'飲夢王',e:'🔮',p:21,need:12,c:'#c79bff'},
  {n:'飲夢帝',e:'👑',p:33,need:15,c:'#ff6f6f'},
  {n:'飲夢神',e:'🐉',p:48,need:0,c:'#ffa81f'}];
+const RK_RW=[null,
+ {txt:'稱號「飲夢民」',r:{t_rk1:1},b:'恭喜晉升「飲夢民」!<br>附件是牌位專屬稱號,領取後到「系統 → 帳號 → 稱號」裝備。'},
+ {txt:'牌位頭像框(一階)',r:{fr_rank:1},b:'恭喜晉升「飲夢明星」!<br>附件是牌位頭像框(一階),領取後到「系統 → 帳號 → 頭像框」裝備。之後每升一個段位,這個框就會升級。'},
+ {txt:'牌位頭像框升級二階 + 葛城蓮 S1 造型',r:{fr_rank2:1},b:'恭喜晉升「飲夢王」!<br>你的牌位頭像框升級為二階,多了外圈光芒與環繞光點。'},
+ {txt:'牌位頭像框升級三階',r:{fr_rank3:1},b:'恭喜晉升「飲夢帝」!<br>你的牌位頭像框升級為三階,金色晶刃與飄落光點全開。'},
+ {txt:'限定頭像框 + 稱號「飲夢神」',r:{fr_god:1,t_rk5:1},b:'恭喜晉升最高段位「飲夢神」!<br>附件是只有飲夢神才有的限定頭像框(頭上有神龍徽章與金焰),以及牌位專屬稱號「飲夢神」。'}];
+const rkMail=m=>{if(!m)return [];let h=0;try{h=rkTier(rkHi(m))}catch(e){}return RK_RW.map((x,i)=>x&&i<=h?{id:'mrk'+i,t:'🏆 〔牌位〕晉升「'+RK_T[i].n+'」獎勵',from:'牌位系統',d:'2026/12/20',b:x.b,r:x.r}:null).filter(Boolean).concat(h>=3?[{id:'mrk3s',t:'🏆 〔牌位〕晉升「飲夢王」造型獎勵',from:'牌位系統',d:'2026/12/20',b:'恭喜晉升「飲夢王」!<br>附件是〈葛城蓮〉S1 造型,領取後到「英雄圖鑑 → 葛城蓮」裝備。',r:{sk_kat1:1}}]:[])};
 /* 牌位 = 累積星數 p。每個段位要集滿 need 顆星晉升,晉升後星數重新計算;飲夢神沒有上限,一直疊星。贏 +1 星,輸 -1 星(不會掉段) */
 const rkPts=m=>{m=m||ACC.me();if(!m)return 0;if(typeof m.rk2==='number'&&m.rk2>=0)return Math.floor(m.rk2);const o=+m.rk;return o>0?Math.floor(o/25):0};
 const rkHi=m=>{m=m||ACC.me();return m?Math.max(rkPts(m),(m.rkMax|0)):0};
@@ -984,17 +1079,54 @@ function rkPrePage(){
   const p=rkPts(me),t=rkTier(p),T=RK_T[t],n=rkStar(p),hi=rkHi(me),W=window.innerWidth||360,H=window.innerHeight||700,sz=Math.round(Math.min(300,W*.74,H*.4));
   const spark=Array.from({length:16},(_,i)=>`<i style="left:${(i*61+13)%96}%;top:${(i*37+7)%60}%;--d:${(2+(i%4)).toFixed(1)}s;--l:${(-(i*.53)).toFixed(2)}s;--z:${6+(i%3)*3}px"></i>`).join('');
   return `<div class="rkpg" style="--c:${T.c}"><div class="rkpg-halo"></div><div class="rkpg-aur"></div><div class="rkpg-sp">${spark}</div><div class="rkpg-m1"></div><div class="rkpg-m2"></div><div class="rkpg-fog"></div>
-<div class="rkpg-top"><button class="rkpg-b" onclick="${close}">‹ 返回</button><span style="flex:1"></span><button class="rkpg-b" onclick="G.pm='rks';render()">段位一覽</button></div>
+<div class="rkpg-top"><button class="rkpg-b" onclick="${close}">‹ 返回</button><span style="flex:1"></span><button class="rkpg-b" onclick="rkOpenAll()">段位一覽</button></div>
 <div class="rkpg-mid"><div class="rkz" data-c="${T.c}" onpointermove="rkTilt(event)" onpointerleave="rkTiltEnd(event)" onpointerup="rkTiltEnd(event)" onpointercancel="rkTiltEnd(event)" onclick="rkSpin(event)">${rkImg(t,sz)}</div>
 <div class="rkpg-n">${T.need?n+'/'+T.need:'★ × '+n}</div><div class="rkpg-t">${T.n}</div><small class="rkpg-h">歷史最高:${eh(rkText(hi))}</small></div>
 <div class="rkpg-bot"><button class="rkpg-go" onclick="quickMatch(1)"><span>匹配</span></button></div></div>`;
 }
 function rkAllPage(){
   const me=ACC.me(),cur=me?rkTier(rkPts(me)):-1,hi=me?rkTier(rkHi(me)):-1,close="G.rkv=null;G.pm=null;render()";
-  const card=(T,i)=>`<div onclick="G.rkv=${i};render()" style="${CARD};cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;${i===cur?'outline:2px solid '+T.c:''}">${i===cur?'<small style="position:absolute;top:6px;left:6px;background:'+T.c+';color:#222;padding:1px 8px;border-radius:99px;font-weight:700">目前</small>':''}${rkImg(i,112)}<b style="color:${T.c};font-size:16px">${T.n}</b><small style="opacity:.85">${T.need?'集滿 '+T.need+' ★ 晉升':'星星無上限'}</small>${i===hi&&hi!==cur?'<small style="color:#ffd24d">歷史最高</small>':''}</div>`;
+  const sel=G.rkSel!=null&&RK_T[G.rkSel]?G.rkSel:(cur>=0?cur:0);
+  const card=(T,i)=>`<div class="rkc" onclick="rkSel(${i})" style="flex:none;width:132px;scroll-snap-align:center;box-sizing:border-box;${CARD};cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;${i===sel?'outline:2px solid '+T.c+';background:rgba(255,255,255,.1)':'opacity:.8'}">${i===cur?'<small style="position:absolute;top:6px;left:6px;background:'+T.c+';color:#222;padding:1px 8px;border-radius:99px;font-weight:700">目前</small>':''}<div style="height:12px"></div>${rkImg(i,104)}<b style="color:${T.c};font-size:15px">${T.n}</b><small style="opacity:.85">${T.need?'集滿 '+T.need+' ★':'星星無上限'}</small>${RK_RW[i]?'<small style="color:#ffd24d">🎁 有獎勵</small>':'<small style="opacity:.4">—</small>'}${i===hi&&hi!==cur?'<small style="color:#ffd24d">歷史最高</small>':''}</div>`;
+  const inv=(me&&me.inv)||{},mav=me&&avOK(me)?me.av:rkSample();
+  const rwPrev=i=>{const R=RK_RW[i];if(!R)return `<div style="opacity:.7;text-align:center;font-size:13px;padding:10px 0">這個段位沒有晉升獎勵</div>`;
+    const frs={fr_rank:'rank1',fr_rank2:'rank2',fr_rank3:'rank3',fr_god:'god1'};
+    const skv=i===3?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px"><div class="skth sk-kat1" style="position:relative;width:70px;height:70px;margin:14px 0 6px;border-radius:12px;background:linear-gradient(#fbf1d6,#e8d8b2);display:flex;align-items:center;justify-content:center"><span class="e" style="font-size:34px">🗡️</span><b style="position:absolute;top:-6px;right:-6px;background:#ff4a1f;color:#fff;border-radius:99px;padding:0 6px;font-size:11px;z-index:3">S1</b><span class="skp" style="left:30%"></span><span class="skp" style="left:62%;animation-delay:.6s"></span></div><b style="font-size:13px">葛城蓮 S1 造型</b><small style="color:${inv.sk_kat1>0?'#7dffb0':'#ffd24d'}">${inv.sk_kat1>0?'✔ 已領取':(hi>=3?'已達成,到信箱領取':'晉升後寄到信箱')}</small></div>`:'';
+    return skv+Object.keys(R.r).map(k=>{const it=ITEMS[k]||{},got=inv[k]>0,tag=`<small style="color:${got?'#7dffb0':'#ffd24d'}">${got?'✔ 已領取':(hi>=i?'已達成,到信箱領取':'晉升後寄到信箱')}</small>`;
+      if(frs[k])return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px"><div style="padding:14px 10px 10px">${avBox(mav,92,1e9,frs[k])}</div><b style="font-size:13px">${eh(it.n||k)}</b>${tag}</div>`;
+      if(it.title)return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px"><div style="padding:22px 0"><span style="display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid ${it.col||'#ffd24d'};color:${it.col||'#ffd24d'};font-weight:800;font-size:16px;text-shadow:0 0 8px ${it.col||'#ffd24d'}">${eh(it.n||k)}</span></div><b style="font-size:13px">稱號</b>${tag}</div>`;
+      return `<div style="text-align:center;min-width:120px">${it.e||'🎁'}<br><b style="font-size:13px">${eh(it.n||k)}</b><br>${tag}</div>`}).join('')};
   const big=G.rkv!=null&&RK_T[G.rkv]?(()=>{const t=G.rkv,T=RK_T[t],n=RK_T.length,sz=Math.min(320,Math.round((window.innerWidth||360)*.8));
     return `<div onclick="G.rkv=null;render()" style="position:fixed;inset:0;z-index:20;background:radial-gradient(circle,rgba(0,0,0,.6),rgba(0,0,0,.93));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff"><div style="display:flex;align-items:center;gap:6px"><button class="g" style="min-width:0;width:44px;padding:8px 0;font-size:20px" onclick="event.stopPropagation();G.rkv=${(t+n-1)%n};render()">◀</button><div class="rkz" data-c="${T.c}" onpointermove="rkTilt(event)" onpointerleave="rkTiltEnd(event)" onpointerup="rkTiltEnd(event)" onpointercancel="rkTiltEnd(event)" onclick="rkSpin(event)">${rkImg(t,sz)}</div><button class="g" style="min-width:0;width:44px;padding:8px 0;font-size:20px" onclick="event.stopPropagation();G.rkv=${(t+1)%n};render()">▶</button></div><b style="font-size:28px;color:${T.c};text-shadow:0 0 16px ${T.c}">${T.n}</b><div style="font-size:14px;opacity:.9">${T.need?'集滿 '+T.need+' 顆星晉升到 '+RK_T[t+1].n:'最高段位,星星沒有上限,一直疊星'}</div>${t===cur?'<div style="color:#7dffb0;font-size:13px">★ 你目前在這個段位</div>':''}${t===hi&&hi!==cur?'<div style="color:#ffd24d;font-size:13px">你的歷史最高段位</div>':''}<small style="opacity:.6">拖曳圖片可傾斜・點圖片旋轉・點空白處關閉</small></div>`})():'';
-  return pgHead('段位一覽',close)+sysWrap(`<div style="${CARD};text-align:center;font-size:13px;line-height:1.7">牌位共 ${RK_T.length} 個段位,贏一場 +1 ★,輸一場 −1 ★(不會掉段)。<br>點任一段位可以放大觀看。${me?`<br><b>你目前:<span style="color:${RK_T[cur].c}">${eh(rkText(rkPts(me)))}</span></b>・歷史最高:<span style="color:${RK_T[hi].c}">${eh(rkText(rkHi(me)))}</span>`:''}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${RK_T.map(card).join('')}</div>`)+big}
+  const TS=RK_T[sel];
+  return pgHead('段位一覽',close)+sysWrap(`<div style="${CARD};text-align:center;font-size:13px;line-height:1.7">牌位共 ${RK_T.length} 個段位,贏一場 +1 ★,輸一場 −1 ★(不會掉段)。<br>左右滑動看段位,點一下段位可在下方看獎勵的樣子。${me?`<br><b>你目前:<span style="color:${RK_T[cur].c}">${eh(rkText(rkPts(me)))}</span></b>・歷史最高:<span style="color:${RK_T[hi].c}">${eh(rkText(rkHi(me)))}</span>`:''}</div><div id="rkstrip" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 10px;margin:0 -4px">${RK_T.map(card).join('')}</div><div style="${CARD};display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid ${TS.c}"><b style="color:${TS.c};font-size:17px">${TS.n} 的獎勵</b><div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start">${rwPrev(sel)}</div><button class="g" style="min-width:0;padding:6px 16px;font-size:13px" onclick="G.rkv=${sel};render()">🔍 放大看段位徽章</button></div>`)+big}
+let _rkS=null;
+function rkSample(){if(_rkS)return _rkS;try{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');
+ const bg=g.createLinearGradient(0,0,160,160);bg.addColorStop(0,'#5b6dd6');bg.addColorStop(.55,'#b06ad8');bg.addColorStop(1,'#ffb36b');g.fillStyle=bg;g.fillRect(0,0,160,160);
+ g.fillStyle='rgba(255,255,255,.85)';[[28,30,2.4],[130,24,1.8],[118,60,1.4],[40,78,1.6],[142,100,2.2]].forEach(a=>{g.beginPath();g.arc(a[0],a[1],a[2],0,7);g.fill()});
+ g.fillStyle='rgba(255,246,214,.95)';g.beginPath();g.arc(112,40,17,0,7);g.fill();g.fillStyle='rgba(176,106,216,.9)';g.beginPath();g.arc(120,36,15,0,7);g.fill();
+ g.fillStyle='#2a2150';g.beginPath();g.moveTo(0,160);g.lineTo(0,122);g.quadraticCurveTo(40,100,80,118);g.quadraticCurveTo(124,98,160,120);g.lineTo(160,160);g.fill();
+ g.fillStyle='#fff3e0';g.beginPath();g.arc(80,84,24,0,7);g.fill();
+ g.fillStyle='#3a2b5c';g.beginPath();g.arc(80,78,26,Math.PI,0);g.fill();g.fillRect(54,74,52,8);
+ g.fillStyle='#3a2b5c';g.beginPath();g.arc(71,88,2.6,0,7);g.arc(89,88,2.6,0,7);g.fill();
+ g.strokeStyle='#3a2b5c';g.lineWidth=2;g.beginPath();g.arc(80,94,6,.15*Math.PI,.85*Math.PI);g.stroke();
+ g.fillStyle='#ff8fa8';g.beginPath();g.arc(114,114,0,0,7);g.fill();
+ g.fillStyle='#fff3e0';g.beginPath();g.moveTo(52,160);g.quadraticCurveTo(80,112,108,160);g.fill();
+ _rkS=c.toDataURL('image/jpeg',.85)}catch(e){_rkS=''}return _rkS}
+const SKINS={kat:[{id:'kat1',tag:'S1',n:'S1 紅蓮刀光',item:'sk_kat1',cl:'sk-kat1'}]};
+const skMe=()=>{try{return ACC.me()}catch(e){return null}};
+const skOwn=(m,it)=>!!(m&&m.inv&&m.inv[it]>0);
+const skOn=cid=>{const m=skMe();if(!m||!m.sk||!SKINS[cid])return null;const d=SKINS[cid].find(x=>x.id===m.sk[cid]);return d&&skOwn(m,d.item)?d:null};
+const skCls=u=>{try{if(u&&u.ch&&SKINS[u.ch.id]&&!G.spec&&u.side===hs()){const d=skOn(u.ch.id);return d?' '+d.cl:''}}catch(e){}return ''};
+const skSp=u=>skCls(u)?'<span class="skp" style="left:22%;animation-delay:0s"></span><span class="skp" style="left:48%;animation-delay:.5s"></span><span class="skp" style="left:74%;animation-delay:.9s"></span>':'';
+function skSet(cid,id){ACC.upd(m=>{m.sk=m.sk||{};if(id)m.sk[cid]=id;else delete m.sk[cid]});render()}
+const skRow=c=>{if(!SKINS[c.id])return '';const m=skMe(),cur=m&&m.sk&&m.sk[c.id];
+  const th=(id,tag,n,cl,own,on,e)=>`<div onclick="${own?`skSet('${c.id}',${id?`'${id}'`:'null'})`:''}" style="width:78px;text-align:center;font-size:11px;cursor:${own?'pointer':'default'};opacity:${own?1:.5};${own?'':'filter:grayscale(1)'}"><div class="skth ${cl}" style="position:relative;width:62px;height:62px;margin:0 auto 4px;border-radius:12px;background:linear-gradient(#fbf1d6,#e8d8b2);border:3px solid ${on?'#ffd24d':'#8a7653'};display:flex;align-items:center;justify-content:center"><span class="e" style="font-size:30px">${ei(e,1.5)}</span>${tag?`<b style="position:absolute;top:-6px;right:-6px;background:#ff4a1f;color:#fff;border-radius:99px;padding:0 6px;font-size:10px;z-index:3">${tag}</b>`:''}${cl?'<span class="skp" style="left:30%"></span><span class="skp" style="left:62%;animation-delay:.6s"></span>':''}${own?'':'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:3">🔒</span>'}</div>${n}${on?'<br><span style="color:#7dffb0">使用中</span>':''}</div>`;
+  const row=SKINS[c.id].map(d=>th(d.id,d.tag,d.n,d.cl,skOwn(m,d.item),cur===d.id&&skOwn(m,d.item),c.e)).join('');
+  return `<div style="background:rgba(0,0,0,.22);border-radius:10px;padding:8px;margin:6px 0"><b style="font-size:13px">🎨 造型</b><div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">${th(null,'','原版','',true,!(cur&&skOwn(m,(SKINS[c.id].find(x=>x.id===cur)||{}).item)),c.e)}${row}</div>${SKINS[c.id].every(d=>!skOwn(m,d.item))?'<div style="font-size:11px;opacity:.75;margin-top:6px">牌位晉升到「飲夢王」可獲得 S1 造型(信箱領取)</div>':''}</div>`};
+function rkSel(i){const el=document.getElementById('rkstrip'),x=el?el.scrollLeft:0;G.rkSel=i;render();const n=document.getElementById('rkstrip');if(n)n.scrollLeft=x}
+function rkOpenAll(){G.pm='rks';G.rkSel=null;G.rkv=null;render();rkCenter()}
+function rkCenter(){const el=document.getElementById('rkstrip');if(!el)return;const c=el.querySelectorAll('.rkc')[(()=>{const m=ACC.me();return m?rkTier(rkPts(m)):0})()];if(c)el.scrollLeft=c.offsetLeft-(el.clientWidth-c.offsetWidth)/2}
 function rkApply(win){
   const m=ACC.me();if(!m)return null;
   const b=rkPts(m),tb=rkTier(b),a=win?b+1:Math.max(RK_T[tb].p,b-1);
@@ -1401,7 +1533,7 @@ function perform(u,k,t){
     if(u.ch.id==='imp'&&Math.random()<.1&&!alive(al).some(x=>x.sm&&x.own===u)){G.S[u.side]=G.S[u.side].filter(x=>!(x.sm&&x.own===u));const m=mk(u.side,{id:'sm',n:'猴子',e:'🐵',hp:50,atk:0,pd:20,md:20,sk:[]});m.sm=true;m.own=u;m.acted=true;G.S[u.side].push(m);fx(m,'🐵召喚!','bf');lg(lab(u)+' 召喚了猴子!')}}
   else{
     const s=ES(u,k),id=s.id;u.en-=costOf(u,s);u.rd[k]=G.R+s.nx;lg(`${lab(u)} 發動「${s.n}」`);CURA=s.a.split('·')[0];CURS=id;if(s.o&&id!=='uncle'&&id!=='hult')G.cut={t:Date.now(),text:s.n.replace('(池沼)',''),who:lab(u),c:KM[CURA]||'buff',e:(SKFX[id]||[])[1],ce:u.e,id:u.ch.id,sid:id,md:(id==='soul'&&t&&t.hp<=0)?'abs':'rev'};{const dn=(id==='arisu1'||id==='toriz1')?3000:NKC[id];if(dn){const my=G.gid;setTimeout(()=>{if(G&&G.gid===my)render()},dn+60)}}if(s.o&&id!=='uncle')G.shake={t:Date.now(),big:true};
-    if(id==='battou'&&bst(G.R)){G.ka={t:Date.now()};G.shake={t:Date.now(),big:true}}
+    if(id==='battou'&&bst(G.R)){G.ka={t:Date.now(),sk:skCls(u)?1:0};G.shake={t:Date.now(),big:true}}
     let kq0=null;if(id==='uncle'&&t){const tg=[t];kq0=G.kq={t:Date.now(),tg,pre:new Map(tg.map(f=>[f,f.hp])),n0:G.fx.length};kqTimers(kq0)}
     const cn0=G.fx.length;if(id==='hult'&&t)cinStart('hult',8100,t.e);
     fxExec(id,u,t,al,en,k);
@@ -1524,7 +1656,7 @@ const info=c=>{
     const sk=f.sk.map(s=>`<div style='background:rgba(0,0,0,.2);border-radius:8px;padding:6px 8px;margin:4px 0'><b>${s.n}</b><div style='margin:2px 0'>${s.a.split('·').map(a=>chip(a,AC[a]||'#ccc')).join('')}${chip(s.c+'氣','#f1e6cc')}${chip('用後隔'+s.nx+'回合再用','#d9a441')}${s.o?chip('第'+s.o+'回合開放','#ff9a9a'):''}</div><div style='opacity:.9'>${s.d}</div></div>`).join('')||`<div style='opacity:.7;margin:4px 0'>${c.id==='panda'?'(開局複製對手角色的技能)':'(捨棄所有技能,只能普攻)'}</div>`;
     return (c.fm?`<div style='font-weight:700;margin-top:8px'>${f.e} ${f.n}(${f.ro})</div>`:'')+`<div style='display:flex;gap:6px;margin-bottom:6px'>${st}</div>`+(c.fm?'':`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`)+`<div style='font-weight:700;margin-top:6px'>技能</div>${sk}`;
   }).join('');
-  return `<div style='display:flex;align-items:center;gap:10px;margin-bottom:6px'><div style='width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--gold);overflow:hidden'>${ei(c.e,1.6)}</div><div><b style='font-size:16px'>${c.n}</b><div>${chip(c.tr,'#f1e6cc')}${chip(c.id==='jia'?'受〈〉功':c.fm?'受/具':c.ro,RC[c.ro])}${chip(c.pt+'點','#d9a441')}</div></div></div>`+(c.fm?`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`:'')+body;
+  return `<div style='display:flex;align-items:center;gap:10px;margin-bottom:6px'><div style='width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--gold);overflow:hidden'>${ei(c.e,1.6)}</div><div><b style='font-size:16px'>${c.n}</b><div>${chip(c.tr,'#f1e6cc')}${chip(c.id==='jia'?'受〈〉功':c.fm?'受/具':c.ro,RC[c.ro])}${chip(c.pt+'點','#d9a441')}</div></div></div>`+skRow(c)+(c.fm?`<div style='font-weight:700;margin-top:4px'>被動</div>${ps}`:'')+body;
 };
 /* ===== 系統:螢幕大小 / 信箱 / 倉庫 / 代碼 / 公告(含飲夢職業比賽報名)===== */
 const eh=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1532,10 +1664,17 @@ try{localStorage.removeItem('bgm');localStorage.removeItem('bgmh')}catch(e){}
 try{indexedDB.deleteDatabase('sfxdb')}catch(e){}
 const SYS={msg:'',mail:null};
 const ITEMS={
+  sk_kat1:{n:'葛城蓮 S1 造型',e:'🗡️',d:'葛城蓮造型 S1:到「英雄圖鑑 → 葛城蓮」裝備。卡片有紅蓮流光與火花,撅合斬刀光變金色'},
   t_new:{n:'新人',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   t_lepu:{n:'雷普王的朋友',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   t_colon3:{n:':3',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
   t_gugu:{n:'咕咕嘎嘎',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
+  t_rk1:{n:'飲夢民',e:'🏷️',title:1,col:'#7fb8ff',d:'牌位稱號:晉升飲夢民獲得'},
+  t_rk5:{n:'飲夢神',e:'🐉',title:1,col:'#ffa81f',d:'牌位專屬稱號:只有晉升飲夢神才有'},
+  fr_rank:{n:'牌位頭像框',e:'🏅',d:'牌位限定頭像框(一階):到「帳號 → 頭像框」裝備,隨段位升級'},
+  fr_rank2:{n:'牌位頭像框升級(二階)',e:'🏅',d:'牌位頭像框升級為二階'},
+  fr_rank3:{n:'牌位頭像框升級(三階)',e:'🏅',d:'牌位頭像框升級為三階'},
+  fr_god:{n:'飲夢神頭像框',e:'🐉',d:'飲夢神限定頭像框:到「帳號 → 頭像框」裝備'},
   t_cup1:{n:'〔第一屆飲夢杯〕世界第一',e:'🥇',title:1,col:'#ffd24d',d:'稱號:第一屆飲夢杯世界第一。每場遊戲開局都會播放專屬動畫'},
   t_cup2:{n:'〔第一屆飲夢杯〕世界第二',e:'🥈',title:1,col:'#d7dde5',d:'稱號:第一屆飲夢杯世界第二。每場遊戲開局都會播放專屬動畫'},
   t_cup3:{n:'〔第一屆飲夢杯〕世界第三',e:'🥉',title:1,col:'#cd7f32',d:'稱號:第一屆飲夢杯世界第三。每場遊戲開局都會播放專屬動畫'},
@@ -1572,7 +1711,7 @@ const tmails=m=>m&&m.uid===AUTHOR_ID?(m.tmail||[]).slice().sort((a,b)=>b.at-a.at
   b:['狀態:'+(e.off?'已取消報名':'報名 / 更新報名'),'選手名稱:'+eh(e.n),'帳號名稱:'+eh(e.name),'玩家 ID:'+eh(e.id),'擅長定位:'+eh(e.r),'備註:'+(eh(e.m)||'(無)'),'收到時間:'+fmtT(e.at)].join('<br>')})):[];
 const cupMail=m=>{const ks=['t_cup1','t_cup2','t_cup3'],k=m&&typeof CUP!=='undefined'?CUP[m.uid]:null,i=ks.indexOf(k);if(i<0)return [];const n=['世界第一','世界第二','世界第三'][i];
   return [{id:'mcup',t:'🏆 〔第一屆飲夢杯〕'+n+' 獎勵',from:'飲夢杯 · 系統',d:'2026/12/16',b:'恭喜你在第一屆飲夢杯拿下「'+n+'」!<br>附件是專屬稱號,領取後如果你還沒有稱號,會自動幫你裝備。之後每場遊戲開局都會播放專屬動畫。',r:{[k]:1},cup:1}]};
-const allMails=m=>cupMail(m).concat(tmails(m)).concat(MAILS).filter(x=>!((m.mail||{})[x.id]||{}).d);
+const allMails=m=>cupMail(m).concat(rkMail(m)).concat(tmails(m)).concat(MAILS).filter(x=>!((m.mail||{})[x.id]||{}).d);
 const mailUnread=()=>{const m=ACC.me();if(!m)return 0;const st=m.mail||{};return allMails(m).filter(x=>!(st[x.id]&&st[x.id].r)||(x.r&&!(st[x.id]&&st[x.id].c))).length};
 /* ===== 音效系統(全部用程式合成,不需要音檔)===== */
 const SFX=(()=>{
@@ -1778,12 +1917,13 @@ const newTok=()=>Math.floor(rndN()*4294967296).toString(36)+Math.floor(rndN()*42
 const b64e=t=>{const b=new TextEncoder().encode(t);let r='';b.forEach(c=>{r+=String.fromCharCode(c)});return btoa(r)};
 const b64d=t=>{const r=atob(t),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b)};
 const CUP={'114514':'t_cup1','585519':'t_cup2','1919810':'t_cup3'};
-const FRAMES={red:{n:'赤焰',e:'🔥'},blue:{n:'蒼冰',e:'❄️'},green:{n:'翠嵐',e:'🍀'},black:{n:'暗夜',e:'⚡'},white:{n:'聖光',e:'👼'},cat:{n:'貓耳',e:'🐱',sp:'fr_cat'},space:{n:'星夜',e:'🌌',sp:'fr_space'},anas:{n:'安娜絲塔夏',e:'❄️',sp:'fr_anas'}};
-const FRRE=/^((red|blue|green|black|white)[123]|(cat|space|anas)1)$/;
+const FRAMES={red:{n:'赤焰',e:'🔥'},blue:{n:'蒼冰',e:'❄️'},green:{n:'翠嵐',e:'🍀'},black:{n:'暗夜',e:'⚡'},white:{n:'聖光',e:'👼'},cat:{n:'貓耳',e:'🐱',sp:'fr_cat'},space:{n:'星夜',e:'🌌',sp:'fr_space'},anas:{n:'安娜絲塔夏',e:'❄️',sp:'fr_anas'},rank:{n:'牌位',e:'🏅',sp:'fr_rank',need:2},god:{n:'飲夢神',e:'🐉',sp:'fr_god',need:5}};
+const FRRE=/^((red|blue|green|black|white|rank)[123]|(cat|space|anas|god)1)$/;
 const frTier=n=>n>=30?3:n>=10?2:1;
 const frOk=x=>typeof x==='string'&&FRRE.test(x)?x:'';
-const frOwn=(m,k)=>{const f=FRAMES[k];return !!f&&(!f.sp||!!(m&&m.inv&&m.inv[f.sp]>0))};
-const frCode=m=>m&&m.fr&&frOwn(m,m.fr)?m.fr+(FRAMES[m.fr].sp?1:frTier((m.frw&&m.frw[m.fr])|0)):'';
+const rkFrT=m=>{const i=(m&&m.inv)||{};return i.fr_rank3>0?3:i.fr_rank2>0?2:1};
+const frOwn=(m,k)=>{const f=FRAMES[k];if(!f)return false;if(!f.sp)return true;const i=(m&&m.inv)||{};return f.sp==='fr_rank'?(i.fr_rank>0||i.fr_rank2>0||i.fr_rank3>0):i[f.sp]>0};
+const frCode=m=>m&&m.fr&&frOwn(m,m.fr)?m.fr+(FRAMES[m.fr].sp?(m.fr==='rank'?rkFrT(m):1):frTier((m.frw&&m.frw[m.fr])|0)):'';
 const frOf=m=>m?(m.fr&&FRAMES[m.fr]?frCode(m):frOk(m.fr)):'';
 const myFr=()=>{try{return frCode(ACC.me())}catch(e){return ''}};
 const ACC=(()=>{
@@ -1888,15 +2028,52 @@ function avSp(s,sz,mx,key){
   const ear=(c,b,pv,r,d)=>{const w=b[2]-b[0],h=b[3]-b[1];return Lr(c+' ear',b[0],b[1],w,h,`transform-origin:${((pv[0]-b[0])/w*100).toFixed(1)}% ${((pv[1]-b[1])/h*100).toFixed(1)}%;--r:${r};animation-delay:${d}s`)};
   lay+=ear('fq-cl',P.bb.L,P.pvL,1,0)+ear('fq-cr',P.bb.R,P.pvR,-1,-2.3)+Lr('fq-cu bub',P.bb.B[0],P.bb.B[1],P.bb.B[2]-P.bb.B[0],P.bb.B[3]-P.bb.B[1]);
   return `<span class="afq cat" style="--s:${sz}px;--k:${k}px;margin:${mg}"><span class="afi">${inner}</span>${lay}</span>`}
+AFX.gold=AFX.blue;AFX.rank=AFX.blue;AFX.god=AFX.red;
+(function(){try{const st=document.createElement('style');st.textContent='.afr.god .gem{background-image:url('+RK_IMG[5]+')}';document.head.appendChild(st)}catch(e){}})();
+function avGod(s,sz,mx){
+  const a=(typeof s==='string'&&s.length<(mx||30000)&&AVRE.test(s))?s:null,d=Math.round(sz*.8),W=Math.round(sz*2.4),k=W/384;
+  const cx=sz/2,cy=sz/2,L=Math.round(cx-W/2),T=Math.round(cy-232*k),mt=Math.max(0,-T),mb=Math.max(0,T+W-sz),ms=Math.max(0,-L);
+  const inner=a?`<img src="${a}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">`:`<div style="width:100%;height:100%;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:${Math.round(d*.5)}px">👤</div>`;
+  return `<span class="agd" style="width:${sz}px;height:${sz}px;margin:${Math.round(sz*.7)}px ${Math.round(ms*.6)}px"><img class="agd-d" src="${RK_IMG[5]}" alt="" style="width:${W}px;height:${W}px;left:${L}px;top:${T}px"><i class="agd-g" style="width:${d+8}px;height:${d+8}px;left:${Math.round(cx-(d+8)/2)}px;top:${Math.round(cy-(d+8)/2)}px"></i><span class="agd-a" style="width:${d}px;height:${d}px;left:${Math.round(cx-d/2)}px;top:${Math.round(cy-d/2)}px">${inner}</span></span>`}
+function avRk(s,sz,mx,t){
+  const a=(typeof s==='string'&&s.length<(mx||30000)&&AVRE.test(s))?s:null,W=Math.round(sz*2.2),off=Math.round((W-sz)/2);
+  const P={1:['#8a5a14','#ffe9a6','#fff7d6','#ffd36b','#7fe6ff'],2:['#5a2fa8','#e6ccff','#ffe9a6','#b98cff','#ffd36b'],3:['#7a0f1c','#ff8a7a','#ffe9c8','#ff5a5a','#ffd27a']}[t]||[];
+  const [c0,c1,c2,gl,gm]=P,rot=(n,d,rev)=>`style="transform-origin:110px 110px;animation:rkfSpin ${d}s linear infinite${rev?' reverse':''}"`;
+  const kite=(ang,l0,l1,w,f)=>`<path d="M0,${-l0} L${w},${-(l0+(l1-l0)*.35)} L0,${-l1} L${-w},${-(l0+(l1-l0)*.35)}Z" fill="${f}" transform="rotate(${ang})"/>`;
+  const star=(cx,cy,r,f)=>`<path d="M${cx},${cy-r} Q${cx},${cy} ${cx+r},${cy} Q${cx},${cy} ${cx},${cy+r} Q${cx},${cy} ${cx-r},${cy} Q${cx},${cy} ${cx},${cy-r}Z" fill="${f}"/>`;
+  const at=(r,ang)=>[110+r*Math.sin(ang*Math.PI/180),110-r*Math.cos(ang*Math.PI/180)];
+  let g='';
+  if(t>=2){const n=t===3?12:8,L=t===3?104:94;
+    let k='';for(let i=0;i<n;i++)k+=kite(i*360/n,56,i%2?L-14:L,t===3?7:6,i%2?`url(#rkB${t})`:`url(#rkA${t})`);
+    if(t===3)for(let i=0;i<n;i++)k+=kite(i*360/n+180/n,56,82,4,`url(#rkB${t})`);
+    g+=`<g class="rkf-pl">${k}</g>`+`<g transform="translate(110 110)" opacity=".95">${''}</g>`}
+  g=g.replace(/<g class="rkf-pl">/,'<g class="rkf-pl" transform="translate(110 110)" style="--d:'+(t===3?'5':'7')+'s">');
+  let ring=`<circle cx="110" cy="110" r="54" fill="none" stroke="url(#rkR${t})" stroke-width="8"/><circle cx="110" cy="110" r="49.5" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.4"/><circle cx="110" cy="110" r="59" fill="none" stroke="${c2}" stroke-width="1" opacity=".85"/>`;
+  let dots;
+  dots=`<circle cx="110" cy="110" r="${t===1?70:t===2?102:106}" fill="none" stroke="${c2}" stroke-width="2.2" stroke-dasharray="1.2 7.5" stroke-linecap="round" opacity=".9"/>`;
+  let gems='';[0,90,180,270].forEach(an=>{const [x,y]=at(62,an);gems+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${gm}" stroke="#fff" stroke-width="1.6"/><circle cx="${x-1.6}" cy="${y-1.8}" r="1.8" fill="#fff"/>`});
+  let sts='';if(t===1)for(let i=0;i<4;i++){const [x,y]=at(67,45+i*90);sts+=star(x,y,6,c2)}
+  if(t>=2)for(let i=0;i<4;i++){const [x,y]=at(67,45+i*90);sts+=star(x,y,t===3?8:7,c2)}
+  let orb='';if(t>=2)for(let i=0;i<(t===3?6:4);i++){const [x,y]=at(t===3?98:90,i*(360/(t===3?6:4)));orb+=`<circle cx="${x}" cy="${y}" r="${t===3?3.4:3}" fill="#fff" style="filter:drop-shadow(0 0 4px ${gl})"/>`}
+  return `<span class="rkf" style="width:${sz}px;height:${sz}px;margin:${off}px"><svg viewBox="0 0 220 220" width="${W}" height="${W}" style="left:${-off}px;top:${-off}px;--gl:${gl}"><defs><radialGradient id="rkH${t}"><stop offset=".45" stop-color="${gl}" stop-opacity="0"/><stop offset=".62" stop-color="${gl}" stop-opacity=".55"/><stop offset="1" stop-color="${gl}" stop-opacity="0"/></radialGradient><linearGradient id="rkR${t}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".35" stop-color="${c0}"/><stop offset=".55" stop-color="${c2}"/><stop offset=".8" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient><linearGradient id="rkA${t}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c0}"/><stop offset=".6" stop-color="${c1}"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="rkB${t}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c0}"/><stop offset=".6" stop-color="${c2}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle class="rkf-h" cx="110" cy="110" r="${t===3?108:t===2?100:84}" fill="url(#rkH${t})"/>${g}<g ${rot(0,t===1?40:60,0)} class="rkf-r">${dots}</g>${ring}<g class="rkf-s">${sts}${orb}</g>${gems}</svg><span class="rkf-a" style="width:${sz}px;height:${sz}px">${a?`<img src="${a}" alt="">`:`<div>👤</div>`}</span></span>`}
+function avGod2(s,sz,mx){
+  const a=(typeof s==='string'&&s.length<(mx||30000)&&AVRE.test(s))?s:null,W=Math.round(sz*2.2),off=Math.round((W-sz)/2),sc=84/195,iw=384*sc,ix=110-192*sc,iy=62-205*sc;
+  let fins='';for(let i=0;i<30;i++){const an=i*12;if(an>-1&&(an<26||an>334))continue;fins+=`<path d="M-2.8,-60 L0,-${i%2?68:72} L2.8,-60Z" transform="rotate(${an})"/>`}
+  const at=(r,ang)=>[110+r*Math.sin(ang*Math.PI/180),110-r*Math.cos(ang*Math.PI/180)];
+  let orb='';for(let i=0;i<6;i++){const [x,y]=at(84,i*60);orb+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff4b0" style="filter:drop-shadow(0 0 4px #ff9d00)"/>`}
+  const inner=a?`<img src="${a}" alt="">`:`<div>👤</div>`;
+  return `<span class="rkf" style="width:${sz}px;height:${sz}px;margin:${off}px"><svg viewBox="0 0 220 220" width="${W}" height="${W}" style="left:${-off}px;top:${-off}px;--gl:#ffa81f"><defs><radialGradient id="gdH"><stop offset=".45" stop-color="#ff9d00" stop-opacity="0"/><stop offset=".62" stop-color="#ff9d00" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient><linearGradient id="gdR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".3" stop-color="#ffb52e"/><stop offset=".55" stop-color="#b8620a"/><stop offset=".8" stop-color="#ffcf5a"/><stop offset="1" stop-color="#fff0b0"/></linearGradient><linearGradient id="gdF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c96a00"/><stop offset=".6" stop-color="#ffc13d"/><stop offset="1" stop-color="#fff6c8"/></linearGradient><pattern id="gdS" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0,7 Q3.5,0 7,7" fill="none" stroke="rgba(110,45,0,.65)" stroke-width="1.2"/><path d="M-3.5,3.5 Q0,-3 3.5,3.5 M3.5,3.5 Q7,-3 10.5,3.5" fill="none" stroke="rgba(255,240,170,.5)" stroke-width=".8"/></pattern><radialGradient id="gdM"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="gdK" maskUnits="userSpaceOnUse" x="20" y="-60" width="180" height="140"><ellipse cx="110" cy="24" rx="56" ry="48" fill="url(#gdM)"/></mask></defs><circle class="rkf-h" cx="110" cy="110" r="100" fill="url(#gdH)"/><g transform="translate(110 110)" fill="url(#gdF)" stroke="rgba(120,50,0,.6)" stroke-width=".6">${fins}</g><path transform="translate(110 110)" d="M-7,58 Q-3,80 16,84 Q32,86 36,72 Q28,79 16,76 Q4,72 7,58Z" fill="url(#gdF)" stroke="rgba(120,50,0,.6)" stroke-width=".6"/><circle cx="110" cy="110" r="54" fill="none" stroke="url(#gdR)" stroke-width="12"/><circle cx="110" cy="110" r="54" fill="none" stroke="url(#gdS)" stroke-width="12"/><circle cx="110" cy="110" r="47.8" fill="none" stroke="rgba(80,30,0,.55)" stroke-width="1.4"/><circle cx="110" cy="110" r="60.4" fill="none" stroke="#fff0b0" stroke-width="1" opacity=".8"/><g ${'style="transform-origin:110px 110px;animation:rkfSpin 18s linear infinite"'}>${orb}</g><g mask="url(#gdK)"><image href="${RK_IMG[5]}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${iw.toFixed(1)}" style="filter:drop-shadow(0 0 3px #ffb52e)"/></g></svg><span class="rkf-a" style="width:${sz}px;height:${sz}px">${inner}</span></span>`}
 function avBox(s,sz,mx,fr){
-  const code=frOk(fr),t=code?+code.slice(-1):0,key=code?code.slice(0,-1):'';
+  const code=frOk(fr),key=code?code.slice(0,-1):'',t=key==='god'?3:(code?+code.slice(-1):0);
   if(code&&key==='anas')return avAn(s,sz,mx);
+  if(code&&key==='god'&&sz>=34)return avGod2(s,sz,mx);
+  if(code&&key==='rank'&&sz>=34)return avRk(s,sz,mx,t);
   if(code&&SPF[key])return avSp(s,sz,mx,key);
   const rw=code?Math.max(2,Math.round(sz*(t===1?.08:t===2?.1:.12))):0,is=sz-rw*2;
   const a=(typeof s==='string'&&s.length<(mx||30000)&&AVRE.test(s))?s:null;
   const inner=a?`<img src="${a}" alt="" style="width:${is}px;height:${is}px;border-radius:50%;object-fit:cover;${code?'':'border:2px solid var(--gold);'}display:block;flex:none;box-sizing:border-box">`:`<div style="width:${is}px;height:${is}px;border-radius:50%;background:rgba(255,255,255,.12);${code?'':'border:2px solid rgba(255,255,255,.25);'}display:flex;align-items:center;justify-content:center;font-size:${Math.round(is*.5)}px;box-sizing:border-box;flex:none">👤</div>`;
   if(!code)return inner;
-  return `<span class="afr ${key} t${t}${sz<34?' sm':''}" style="--s:${sz}px">${t>=2?'<i class="afa"></i>':''}${t===3?'<i class="afb"></i>':''}<span class="afi">${inner}</span>${t>=2?'<i class="afo"></i>':''}${t===3?'<b class="afs"><u></u><u></u><u></u><u></u><u></u><u></u></b>':''}${t===3&&AFX[key]?'<b class="afx">'+AFX[key]()+'</b>':''}${t===3&&key==='white'?'<i class="afw l"><b></b></i><i class="afw r"><b></b></i>':''}</span>`}
+  return `<span class="afr ${key} t${t}${sz<34?' sm':''}" style="--s:${sz}px">${t>=2?'<i class="afa"></i>':''}${t===3?'<i class="afb"></i>':''}<span class="afi">${inner}</span>${t>=2?'<i class="afo"></i>':''}${t===3?'<b class="afs"><u></u><u></u><u></u><u></u><u></u><u></u></b>':''}${t===3&&AFX[key]?'<b class="afx">'+AFX[key]()+'</b>':''}${key==='god'?'<i class="gem"></i>':''}${t===3&&key==='white'?'<i class="afw l"><b></b></i><i class="afw r"><b></b></i>':''}</span>`}
 function avImg(m,sz){return avBox(m&&m.av,sz,1e9,frOf(m))}
 const AVT=new Map();
 function avThumbMake(src){return new Promise(res=>{try{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=96;c.getContext('2d').drawImage(im,0,0,96,96);res(c.toDataURL('image/jpeg',.75))}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src}catch(e){res(null)}})}
@@ -1982,7 +2159,7 @@ const FRM={open:0};
 function frModal(me){return `<div onclick="if(event.target===this){FRM.open=0;render()}" style="position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box"><div style="background:var(--felt2,#14452c);border:2px solid var(--gold);border-radius:16px;width:100%;max-width:420px;max-height:86vh;overflow:auto;padding:14px 12px 16px;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.6)"><div style="display:flex;justify-content:flex-end"><span onclick="FRM.open=0;render()" style="cursor:pointer;font-size:22px;padding:0 8px">✕</span></div>${frPickHTML(me)}<button class="g" style="margin-top:10px;padding:6px 22px;font-size:14px" onclick="FRM.open=0;render()">完成</button></div></div>`}
 function frPickHTML(me){
   const w=me.frw||{},nm=['','一階','二階','三階'];
-  return `<div style="width:100%;margin-top:6px"><div style="font-weight:700;font-size:14px;margin-bottom:2px">🖼️ 頭像框</div><div style="font-size:11px;opacity:.75;margin-bottom:8px">贏下一場連線對戰,就會幫「使用中」的框累積 1 勝;每個框獨立計算。10 勝進化二階,30 勝進化三階。</div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${Object.keys(FRAMES).map(k=>{const sp=FRAMES[k].sp;if(sp){const own=frOwn(me,k),on=me.fr===k;if(!own)return '';return `<div ${own?`onclick="frEquip('${k}')"`:''} style="${own?'cursor:pointer;':'opacity:.5;'}text-align:center;font-size:11px;width:92px;padding:10px 2px 6px;border-radius:12px;border:2px solid ${on?'var(--gold)':'rgba(255,255,255,.18)'};background:rgba(0,0,0,.2)"><div style="display:flex;justify-content:center;min-height:58px;align-items:center;overflow:visible">${avBox(avOK(me)?me.av:null,40,1e9,k+1)}</div><div style="margin-top:6px;font-weight:700">${FRAMES[k].n} · 限定</div><div style="opacity:.85">${own?(k==='anas'?'信箱獲得':'代碼獲得'):'🔒 輸入代碼解鎖'}</div><div style="margin-top:2px;color:${on?'#7dffb0':'#9ad7ff'}">${own?(on?'使用中':'點擊使用'):'&nbsp;'}</div></div>`}const n=w[k]|0,t=frTier(n),on=me.fr===k,nx=t===1?10:t===2?30:0;return `<div onclick="frEquip('${k}')" style="cursor:pointer;text-align:center;font-size:11px;width:92px;padding:10px 2px 6px;border-radius:12px;border:2px solid ${on?'var(--gold)':'rgba(255,255,255,.18)'};background:rgba(0,0,0,.2)"><div style="display:flex;justify-content:center;min-height:58px;align-items:center">${avBox(avOK(me)?me.av:null,50,1e9,k+t)}</div><div style="margin-top:6px;font-weight:700">${FRAMES[k].n} · ${nm[t]}</div><div style="opacity:.85">${nx?n+' / '+nx+' 勝':n+' 勝(滿階)'}</div><div style="margin-top:2px;color:${on?'#7dffb0':'#9ad7ff'}">${on?'使用中':'點擊使用'}</div></div>`}).join('')}</div>${me.fr?`<button class="g" style="min-width:0;padding:4px 12px;font-size:12px;margin-top:8px" onclick="frEquip(null)">卸下頭像框</button>`:''}</div>`}
+  return `<div style="width:100%;margin-top:6px"><div style="font-weight:700;font-size:14px;margin-bottom:2px">🖼️ 頭像框</div><div style="font-size:11px;opacity:.75;margin-bottom:8px">贏下一場連線對戰,就會幫「使用中」的框累積 1 勝;每個框獨立計算。10 勝進化二階,30 勝進化三階。</div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${Object.keys(FRAMES).map(k=>{const sp=FRAMES[k].sp;if(sp){const own=frOwn(me,k),on=me.fr===k;const FF=FRAMES[k];if(!own&&FF.need==null)return '';const tt=k==='rank'?rkFrT(me):1;return `<div ${own?`onclick="frEquip('${k}')"`:''} style="${own?'cursor:pointer;':'opacity:.5;'}text-align:center;font-size:11px;width:92px;padding:10px 2px 6px;border-radius:12px;border:2px solid ${on?'var(--gold)':'rgba(255,255,255,.18)'};background:rgba(0,0,0,.2)"><div style="display:flex;justify-content:center;min-height:58px;align-items:center;overflow:visible">${avBox(avOK(me)?me.av:null,40,1e9,k+tt)}</div><div style="margin-top:6px;font-weight:700">${FRAMES[k].n} · ${k==='rank'?nm[tt]:'限定'}</div><div style="opacity:.85">${own?(k==='anas'||k==='rank'||k==='god'?'信箱獲得':'代碼獲得'):'🔒 晉升'+RK_T[FF.need].n+'解鎖'}</div><div style="margin-top:2px;color:${on?'#7dffb0':'#9ad7ff'}">${own?(on?'使用中':'點擊使用'):'&nbsp;'}</div></div>`}const n=w[k]|0,t=frTier(n),on=me.fr===k,nx=t===1?10:t===2?30:0;return `<div onclick="frEquip('${k}')" style="cursor:pointer;text-align:center;font-size:11px;width:92px;padding:10px 2px 6px;border-radius:12px;border:2px solid ${on?'var(--gold)':'rgba(255,255,255,.18)'};background:rgba(0,0,0,.2)"><div style="display:flex;justify-content:center;min-height:58px;align-items:center">${avBox(avOK(me)?me.av:null,50,1e9,k+t)}</div><div style="margin-top:6px;font-weight:700">${FRAMES[k].n} · ${nm[t]}</div><div style="opacity:.85">${nx?n+' / '+nx+' 勝':n+' 勝(滿階)'}</div><div style="margin-top:2px;color:${on?'#7dffb0':'#9ad7ff'}">${on?'使用中':'點擊使用'}</div></div>`}).join('')}</div>${me.fr?`<button class="g" style="min-width:0;padding:4px 12px;font-size:12px;margin-top:8px" onclick="frEquip(null)">卸下頭像框</button>`:''}</div>`}
 /* ===== 好友系統(用 6 位數 ID 加好友)===== */
 const FR={mdis:{},clr:null,sig:'',doc:null,id:null,tk:null,name:null,unsub:null,iv:null,busy:false,again:false,ref:false,add:'',msg:'',bad:false,del:null,on:{},dis:{},invs:{},inv:{},msgq:[],cur:null,draft:''};
 const okId=x=>{x=String(x);return /^\d{6,7}$/.test(x)&&(x.length===6||!!SPECIALS[x])};
@@ -2715,6 +2892,7 @@ setInterval(()=>{try{
 }catch(e){}},1000);
 const NS={g(){try{return localStorage.getItem('ns')}catch(e){return null}},s(v){try{localStorage.setItem('ns',v)}catch(e){}}};
 const NOTES=[
+{v:'v4.1',d:'2026/12/20',t:'牌位段位獎勵',items:[['段位獎勵上線','牌位晉升到不同段位,會在信箱收到獎勵:飲夢民→稱號「飲夢民」;飲夢明星→牌位頭像框(一階);飲夢王→頭像框升級二階;飲夢帝→頭像框升級三階;飲夢神→限定頭像框(神龍徽章+金焰)與牌位專屬稱號「飲夢神」。'],['怎麼領','領取條件看你的「歷史最高段位」,已經達到的段位會一次補發。到「系統 → 信箱」領取,再到「帳號 → 頭像框」裝備。'],['段位一覽','段位一覽裡每個段位都會顯示它的獎勵。']]},
 {v:'v4.0',d:'2026/12/20',t:'牌位改成星星制',items:[['6 個段位','牌位改成:猴子、飲夢民、飲夢明星、飲夢王、飲夢帝、飲夢神,每個段位都有專屬圖。'],['星星晉升','贏一場 +1 顆星,輸一場 −1 顆星(不會掉段)。猴子集滿 5 顆星晉升飲夢民,之後依序要 7、9、12、15 顆星;每次晉升後星星重新計算。飲夢神沒有上限,會一直疊星。'],['舊牌位分數','原本的牌位分數會換算成星星(每 25 分 = 1 顆星)。']]},
 {v:'v3.9',d:'2026/12/20',t:'牌位只配真人',items:[['牌位配對','牌位模式是真人配對,不會再自動改打電腦。點下牌位就直接開始配對,不用建立房間,畫面只顯示配對中和已等待秒數。找不到對手時會一直等,等越久搜尋範圍越大(先找牌位相近的,20 秒後擴大到所有牌位),3 分鐘都沒有人才會結束並提示。'],['牌位分數','只有跟真人對戰的結果會增減牌位分數。']]},
 {v:'v3.8',d:'2026/12/20',t:'背景音樂〈YAJU U〉',items:[['換新背景音樂','遊戲背景音樂換成〈YAJU U〉。整個遊戲都有音樂:主選單、房間大廳、選角、對戰全部會播放,音樂結束會自動重播。'],['調整音量與關閉','可以到「系統 → 音樂」調整音量、開關音樂、試聽;對戰或選角時打開畫面上的「選單」裡也有音樂開關和音量滑桿,不用離開遊戲。設定會記住。']]},
@@ -2971,7 +3149,7 @@ const ROPE='<svg class="rp" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" f
 const kqLeft=()=>G.kq&&G.kq.t&&Date.now()-G.kq.t<KQ_MS?KQ_MS-(Date.now()-G.kq.t)+100:0;
 const KQ_W=4500,KQ_HIT=5300,KQ_MS=7000;
 const KATANA='<svg class="kt-kt" viewBox="0 0 410 40"><defs><linearGradient id="ktg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d4e0"/><stop offset="1" stop-color="#7d8da1"/></linearGradient></defs><path d="M96 12L378 12Q394 10 406 3Q398 22 380 26L96 27Z" fill="url(#ktg)"/><path d="M100 22L378 22" stroke="#fff" stroke-width="1.5" opacity=".85" stroke-dasharray="6 3"/><ellipse cx="88" cy="19.5" rx="6" ry="15" fill="#2b2118" stroke="#d9a441" stroke-width="2"/><rect x="6" y="13" width="78" height="13" rx="3" fill="#1e1a2b"/><path d="M14 13L26 26M28 13L40 26M42 13L54 26M56 13L68 26M70 13L82 26M26 13L14 26M40 13L28 26M54 13L42 26M68 13L56 26M82 13L70 26" stroke="#c33" stroke-width="1.6" fill="none"/><rect x="0" y="11" width="9" height="17" rx="3" fill="#d9a441"/></svg>';
-const kaHTML=()=>{const c=G.ka;if(!c)return '';const a=Date.now()-c.t;if(a>2600)return '';let em='';for(let k=0;k<16;k++){const px=-32+k*4.2,ang=(k*137)%360*Math.PI/180,r=40+(k*53)%90;em+=`<i class="kt-em" style="--px:${px.toFixed(1)};--k:${k};--x:${Math.round(Math.cos(ang)*r)}px;--y:${Math.round(Math.sin(ang)*r-30)}px"></i>`}return `<div class="ka" style="--d:-${a}ms"><div class="kt-fl"></div><div class="kt-ln"><div class="kt-gp"></div><div class="kt-h kt-h1"></div><div class="kt-h kt-h2"></div><div class="kt-sl"></div>${KATANA}${em}</div><div class="kt-tx">撅合斬</div></div>`};
+const kaHTML=()=>{const c=G.ka;if(!c)return '';const a=Date.now()-c.t;if(a>2600)return '';let em='';for(let k=0;k<16;k++){const px=-32+k*4.2,ang=(k*137)%360*Math.PI/180,r=40+(k*53)%90;em+=`<i class="kt-em" style="--px:${px.toFixed(1)};--k:${k};--x:${Math.round(Math.cos(ang)*r)}px;--y:${Math.round(Math.sin(ang)*r-30)}px"></i>`}return `<div class="ka${c.sk?' skg':''}" style="--d:-${a}ms"><div class="kt-fl"></div>${c.sk?'<div class="kt-ring"></div>':''}<div class="kt-ln"><div class="kt-gp"></div><div class="kt-h kt-h1"></div><div class="kt-h kt-h2"></div><div class="kt-sl"></div>${KATANA}${em}</div><div class="kt-tx">撅合斬</div></div>`};
 const kqChars=(t,b,st)=>Array.from(t).map((c,i)=>`<i class="kx-c" style="--b:${b}ms;--s:${st}ms;--i:${i}">${c}</i>`).join('');
 const kqHTML=()=>{const c=G.kq;if(!c)return '';const a=Date.now()-c.t;if(a>KQ_MS)return '';
   return `<div class="kx" style="--ka:${a}ms"><div class="kx-bk"></div><div class="kx-l kx-l1">${kqChars('叔叔我啊……',500,240)}</div><div class="kx-l kx-l2">${kqChars('『最喜歡武士刀了』',3000,120)}</div><div class="kx-wh"></div></div>`};
@@ -2990,10 +3168,10 @@ const vxs=u=>G.fx.filter(f=>f.u===u&&f.cls==='vx').map(f=>{
 const fl=u=>G.fx.filter(f=>f.u===u&&f.text).map((f,i)=>`<div class="fl ${f.cls}" style="top:${14+i*15}px;animation-delay:${-(Date.now()-f.t)}ms">${f.text}</div>`).join('');
 function card(u,cls,fn){
   const fxs=G.fx.filter(x=>x.u===u),age=fxs.length?Math.min(...fxs.map(x=>Date.now()-x.t)):0,kp=(G.kq&&G.kq.pre&&G.kq.pre.has(u)&&Date.now()-G.kq.t<KQ_HIT)?G.kq.pre.get(u):null,tt=100*(kp!=null?kp:u.hp)/u.mhp,ff=kp!=null?tt:(u.shown===undefined?tt:u.shown);if(kp==null)u.shown=tt;
-  cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'')+(u.big>0?' big':'')+nkCls(u);
+  cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'')+(u.big>0?' big':'')+nkCls(u)+skCls(u);
   const tg=(u.sg?'❄'+u.sg:'')+(u.inv>0?'🛡無敵':'')+(u.gen>0?'🧠':'')+(u.dr.length?'🛡↓':'')+(u.miss>0?'🌑':'')+(u.msm>0?'Ⓜ':'')+(u.nm>0?'🩸':'')+(u.dfm>0?'🔻':'')+(u.thumb>0?'👍':'')+(u.pit>0?'💩':'')+(u.ctl>0?'⛓':'')+(u.flaw>0?'🌀':'')+(u.aura?'👑':'')+(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×5':'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.some(b=>b.v>0)?'⬆':'')+(u.tb.some(b=>b.v<0)?'↘':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.big>0?'🐏':'')+(u.yj>0?'🍎👑':'')+(u.crush?'🥜💥':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'');
   const gm='<span class="ge">'+'●'.repeat(u.en)+'</span><span class="gd">'+'○'.repeat(5-u.en)+'</span>';
-  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:${-age}ms" onclick="${fn}">${fl(u)}${vxs(u)}${kqzHTML(u)}${nkBlk(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(u.e,1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${fN(kp!=null?kp:u.hp)}<small>/${fN(u.mhp)}</small>${u.sh?`<span class="shd">🛡${fN(u.sh)}</span>`:''}</div><div class="st"><span>撅${fN(atkOf(u))}</span><span>缸${fN(defOf(u,'pd'))}</span><span>套${fN(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
+  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:${-age}ms" onclick="${fn}">${fl(u)}${vxs(u)}${kqzHTML(u)}${nkBlk(u)}${skSp(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(u.e,1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${fN(kp!=null?kp:u.hp)}<small>/${fN(u.mhp)}</small>${u.sh?`<span class="shd">🛡${fN(u.sh)}</span>`:''}</div><div class="st"><span>撅${fN(atkOf(u))}</span><span>缸${fN(defOf(u,'pd'))}</span><span>套${fN(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
 }
 function render(){
   if(G.ff)return;
