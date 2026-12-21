@@ -761,6 +761,26 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ka.skg .kt-em{background:#ffe27a;box-shadow:0 0 8px 3px #ffb800}
 .kt-ring{position:absolute;left:50%;top:46%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:5px solid #ffe27a;box-shadow:0 0 26px 8px #ffc400,inset 0 0 26px 8px #ffc400;opacity:0;animation:skRing var(--T) linear both;animation-delay:var(--d)}
 @keyframes skRing{0%,26%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(.6)}55%,100%{opacity:0;transform:scale(1.9)}}
+
+/* 造型特效加強 */
+.sk-kat1::before{padding:4px;inset:-5px;background:linear-gradient(110deg,#ff1a1a 0,#ff8a2a 14%,#ffe27a 22%,#fff 27%,#ff3a1a 40%,#b30000 55%,#ff8a2a 72%,#ff1a1a 100%);background-size:300% 100%;animation-duration:1.5s;filter:drop-shadow(0 0 5px #ff4a1a)}
+.sk-kat1 .e{animation:skEm 1.2s ease-in-out infinite alternate}
+.sk-kat1 .n{color:#a80f00;text-shadow:0 0 6px rgba(255,140,50,.8)}
+.skp{width:var(--z,4px);height:var(--z,4px)}
+.sksw{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+.sksw::after{content:"";position:absolute;top:-10%;bottom:-10%;width:45%;left:-60%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:skewX(-18deg);animation:skSweep 3.2s ease-in-out infinite}
+.skfl{position:absolute;left:4%;right:4%;bottom:-3px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(255,110,20,.9),rgba(255,40,0,.4) 55%,transparent 75%);pointer-events:none;z-index:1;animation:skFlick .35s ease-in-out infinite alternate}
+@keyframes skEm{from{text-shadow:0 0 8px #ff4a1f,0 0 3px #ffb15a;transform:scale(1)}to{text-shadow:0 0 18px #ff3a0f,0 0 8px #ffe27a;transform:scale(1.07)}}
+@keyframes skSweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes skFlick{from{opacity:.65;transform:scaleY(.8)}to{opacity:1;transform:scaleY(1.25)}}
+.ka.skg .kt-tx{color:#fff6c8;text-shadow:0 0 18px #ffc400,0 0 40px #ff9d00,0 2px 0 #7a4a00}
+.kt-sl2,.kt-sl3{display:none}
+.ka.skg .kt-sl2,.ka.skg .kt-sl3{display:block;position:absolute;left:-100vmax;width:200vmax;height:3px;top:-1px;background:linear-gradient(90deg,transparent 0,#ffc400 20%,#fff8d0 70%,#fff 100%);box-shadow:0 0 12px 3px #ffc400;animation-name:ktsl}
+.ka.skg .kt-sl2{transform:rotate(-26deg);animation-delay:calc(var(--d) + .1s)}
+.ka.skg .kt-sl3{transform:rotate(18deg);height:2px;animation-delay:calc(var(--d) + .2s)}
+.kt-rays{position:absolute;left:50%;top:46%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,224,110,.6) 0 3deg,transparent 3deg 12deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 38%);mask-image:radial-gradient(circle,#000 0,transparent 38%);opacity:0;animation:skRays var(--T) linear both;animation-delay:var(--d)}
+@keyframes skRays{0%,26%{opacity:0;transform:rotate(0)}31%{opacity:1}62%,100%{opacity:0;transform:rotate(30deg)}}
+.kt-ring2{position:absolute;left:50%;top:46%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:3px solid #fff3b0;box-shadow:0 0 20px 5px #ffd24d;opacity:0;animation:skRing var(--T) linear both;animation-delay:calc(var(--d) + .18s)}
 /* ===== 牌位頭像框 重新設計 ===== */
 html .afr.rank{--g:conic-gradient(from 20deg,#8a5a14,#ffe9a6,#c98a2a,#fff7d6,#b07a22,#ffe3a0,#8a5a14);--gl:#ffd36b;--c3:#fff3c4}
 html .afr.rank.t1{box-shadow:0 0 calc(var(--s)*.16) rgba(255,205,90,.55)}
@@ -1117,8 +1137,18 @@ const SKINS={kat:[{id:'kat1',tag:'S1',n:'S1 紅蓮刀光',item:'sk_kat1',cl:'sk-
 const skMe=()=>{try{return ACC.me()}catch(e){return null}};
 const skOwn=(m,it)=>!!(m&&m.inv&&m.inv[it]>0);
 const skOn=cid=>{const m=skMe();if(!m||!m.sk||!SKINS[cid])return null;const d=SKINS[cid].find(x=>x.id===m.sk[cid]);return d&&skOwn(m,d.item)?d:null};
-const skCls=u=>{try{if(u&&u.ch&&SKINS[u.ch.id]&&!G.spec&&u.side===hs()){const d=skOn(u.ch.id);return d?' '+d.cl:''}}catch(e){}return ''};
-const skSp=u=>skCls(u)?'<span class="skp" style="left:22%;animation-delay:0s"></span><span class="skp" style="left:48%;animation-delay:.5s"></span><span class="skp" style="left:74%;animation-delay:.9s"></span>':'';
+const mySk=()=>{try{const m=skMe(),o={};if(!m||!m.sk)return null;Object.keys(SKINS).forEach(c=>{const d=skOn(c);if(d)o[c]=d.id});return Object.keys(o).length?o:null}catch(e){return null}};
+const skClean=o=>{if(!o||typeof o!=='object')return null;const r={};Object.keys(SKINS).forEach(c=>{if(typeof o[c]==='string'&&SKINS[c].some(x=>x.id===o[c]))r[c]=o[c]});return Object.keys(r).length?r:null};
+function skOf(u){const cid=u&&u.ch&&u.ch.id;if(!cid||!SKINS[cid]||u.sm)return null;let o=null;
+  try{
+    if(G.p3&&G.on&&NET.p3&&NET.p3.d){const sl=NET.p3.d.slots[p3Seat(u.side,G.S[u.side].indexOf(u))];o=sl&&skClean(sl.sk)}
+    else if(G.on&&NET.sks)o=NET.sks[u.side];
+    else if(!G.spec&&G.ai&&u.side===0)return skOn(cid);
+  }catch(e){}
+  const id=o&&o[cid];return id?(SKINS[cid].find(x=>x.id===id)||null):null}
+const skCls=u=>{try{const d=skOf(u);return d?' '+d.cl:''}catch(e){return ''}};
+const SKP=[[10,0,3],[24,.35,4],[38,.8,3],[52,.2,5],[64,.65,3],[78,.05,4],[90,.5,3]];
+const skSp=u=>skCls(u)?'<span class="sksw"></span><span class="skfl"></span>'+SKP.map(q=>`<span class="skp" style="left:${q[0]}%;animation-delay:${q[1]}s;--z:${q[2]}px"></span>`).join(''):''
 function skSet(cid,id){ACC.upd(m=>{m.sk=m.sk||{};if(id)m.sk[cid]=id;else delete m.sk[cid]});render()}
 const skRow=c=>{if(!SKINS[c.id])return '';const m=skMe(),cur=m&&m.sk&&m.sk[c.id];
   const th=(id,tag,n,cl,own,on,e)=>`<div onclick="${own?`skSet('${c.id}',${id?`'${id}'`:'null'})`:''}" style="width:78px;text-align:center;font-size:11px;cursor:${own?'pointer':'default'};opacity:${own?1:.5};${own?'':'filter:grayscale(1)'}"><div class="skth ${cl}" style="position:relative;width:62px;height:62px;margin:0 auto 4px;border-radius:12px;background:linear-gradient(#fbf1d6,#e8d8b2);border:3px solid ${on?'#ffd24d':'#8a7653'};display:flex;align-items:center;justify-content:center"><span class="e" style="font-size:30px">${ei(e,1.5)}</span>${tag?`<b style="position:absolute;top:-6px;right:-6px;background:#ff4a1f;color:#fff;border-radius:99px;padding:0 6px;font-size:10px;z-index:3">${tag}</b>`:''}${cl?'<span class="skp" style="left:30%"></span><span class="skp" style="left:62%;animation-delay:.6s"></span>':''}${own?'':'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:3">🔒</span>'}</div>${n}${on?'<br><span style="color:#7dffb0">使用中</span>':''}</div>`;
@@ -1156,10 +1186,10 @@ async function qmCreate(c,rk){
   const qid=rid();
   try{
     const doc=NET.db.doc('games/'+c);
-    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),qm:true,rk:!!rk,qid,hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr()},gn:null});
+    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),qm:true,rk:!!rk,qid,hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()},gn:null});
     if(!NET.p2p){await new Promise(r=>setTimeout(r,600));const s=await doc.get();if(!s.exists||s.data().qid!==qid)return false}
     NET.doc=doc;NET.host=true;NET.qmCode=+c;NET.qmRk=!!rk;NET.qmT0=Date.now();NET.unsub=doc.onSnapshot(onDoc,netErr);
-    G={menu:true,lobby:{st:'wait',code:c,qm:true,rk:!!rk,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr()},gn:null}}};render();
+    G={menu:true,lobby:{st:'wait',code:c,qm:true,rk:!!rk,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()},gn:null}}};render();
     if(NET.qmIv)clearInterval(NET.qmIv);NET.qmN=0;NET.qmIv=setInterval(qmTick,3000);
     return true;
   }catch(e){NET.qmErr=(e&&(e.code||e.message))||'?';return false}
@@ -1204,9 +1234,9 @@ async function createRoom(){
   try{
     let code,doc;
     for(let i=0;i<6;i++){code=String(1000+(_rnd()*8700|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
-    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr()},gn:null});
+    await doc.set({seed:(_rnd()*2147483647)|0,joined:false,t0:null,t1:null,moves:[],at:Date.now(),hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()},gn:null});
     NET.doc=doc;NET.host=true;NET.unsub=doc.onSnapshot(onDoc,netErr);
-    G={menu:true,lobby:{st:'wait',code,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr()},gn:null}}};render();
+    G={menu:true,lobby:{st:'wait',code,d:{hn:{nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()},gn:null}}};render();
   }catch(e){lobErr('建立失敗:'+(e.code||e.message))}
 }
 async function watchRoom(c){
@@ -1235,7 +1265,7 @@ async function joinRoom(c){
     const d=s.data();if(d.mode==='p3')return joinP3(doc,d,c);
     if(d.joined){cl();return lobErr('這個房間已經開始遊戲了')}
     if(d.gn){cl();return lobErr('這個房間已經有人加入了')}
-    const cid=rid(),gn={cid,nm:cn(ACC.name())||'玩家',av:myAv(),cup:myCup(),fr:myFr()};
+    const cid=rid(),gn={cid,nm:cn(ACC.name())||'玩家',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()};
     await doc.update({gn});
     NET.doc=doc;NET.host=false;NET.gcid=cid;NET.gseen=false;NET.unsub=doc.onSnapshot(onDoc,netErr);
     G={menu:true,lobby:{st:'gwait',code:c,d:Object.assign({},d,{gn})}};render();
@@ -1247,7 +1277,7 @@ async function netBan(l){try{await NET.doc.update({['b'+G.me]:l})}catch(e){if(G.
 async function reqRematch(){if(!G.on||G.spec||G.rmMe)return;G.rmMe=true;render();try{await NET.doc.update({['rm'+G.me]:true})}catch(e){G.rmMe=false;netErr(e)}}
 function onDoc(snap){
   if(!snap.exists){if(G.lobby&&G.lobby.st==='gwait'){exitNet();lobErr('房主已關閉房間')}return}
-  const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);NET.cups=[cupR(d.hn&&d.hn.cup),cupR(d.gn&&d.gn.cup)];
+  const d=snap.data(),g0=G;if(d.mode==='p3')return p3Doc(d);NET.cups=[cupR(d.hn&&d.hn.cup),cupR(d.gn&&d.gn.cup)];NET.sks=[skClean(d.hn&&d.hn.sk),skClean(d.gn&&d.gn.sk)];
   if(G.lobby&&G.lobby.st==='wait'){if(d.joined&&d.gn)return startOn(0,G.lobby.code,d.seed);G.lobby.d=d;if(G.lobby.qm&&d.gn&&!d.joined)r1Start();render();return}
   if(G.lobby&&G.lobby.st==='gwait'){
     const gm=!!d.gn&&d.gn.cid===NET.gcid;if(gm)NET.gseen=true;
@@ -3149,7 +3179,7 @@ const ROPE='<svg class="rp" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" f
 const kqLeft=()=>G.kq&&G.kq.t&&Date.now()-G.kq.t<KQ_MS?KQ_MS-(Date.now()-G.kq.t)+100:0;
 const KQ_W=4500,KQ_HIT=5300,KQ_MS=7000;
 const KATANA='<svg class="kt-kt" viewBox="0 0 410 40"><defs><linearGradient id="ktg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d4e0"/><stop offset="1" stop-color="#7d8da1"/></linearGradient></defs><path d="M96 12L378 12Q394 10 406 3Q398 22 380 26L96 27Z" fill="url(#ktg)"/><path d="M100 22L378 22" stroke="#fff" stroke-width="1.5" opacity=".85" stroke-dasharray="6 3"/><ellipse cx="88" cy="19.5" rx="6" ry="15" fill="#2b2118" stroke="#d9a441" stroke-width="2"/><rect x="6" y="13" width="78" height="13" rx="3" fill="#1e1a2b"/><path d="M14 13L26 26M28 13L40 26M42 13L54 26M56 13L68 26M70 13L82 26M26 13L14 26M40 13L28 26M54 13L42 26M68 13L56 26M82 13L70 26" stroke="#c33" stroke-width="1.6" fill="none"/><rect x="0" y="11" width="9" height="17" rx="3" fill="#d9a441"/></svg>';
-const kaHTML=()=>{const c=G.ka;if(!c)return '';const a=Date.now()-c.t;if(a>2600)return '';let em='';for(let k=0;k<16;k++){const px=-32+k*4.2,ang=(k*137)%360*Math.PI/180,r=40+(k*53)%90;em+=`<i class="kt-em" style="--px:${px.toFixed(1)};--k:${k};--x:${Math.round(Math.cos(ang)*r)}px;--y:${Math.round(Math.sin(ang)*r-30)}px"></i>`}return `<div class="ka${c.sk?' skg':''}" style="--d:-${a}ms"><div class="kt-fl"></div>${c.sk?'<div class="kt-ring"></div>':''}<div class="kt-ln"><div class="kt-gp"></div><div class="kt-h kt-h1"></div><div class="kt-h kt-h2"></div><div class="kt-sl"></div>${KATANA}${em}</div><div class="kt-tx">撅合斬</div></div>`};
+const kaHTML=()=>{const c=G.ka;if(!c)return '';const a=Date.now()-c.t;if(a>2600)return '';let em='';for(let k=0;k<(c.sk?30:16);k++){const px=-32+k*(c.sk?2.2:4.2),ang=(k*137)%360*Math.PI/180,r=40+(k*53)%90;em+=`<i class="kt-em" style="--px:${px.toFixed(1)};--k:${k};--x:${Math.round(Math.cos(ang)*r)}px;--y:${Math.round(Math.sin(ang)*r-30)}px"></i>`}return `<div class="ka${c.sk?' skg':''}" style="--d:-${a}ms"><div class="kt-fl"></div>${c.sk?'<div class="kt-rays"></div><div class="kt-ring"></div><div class="kt-ring2"></div>':''}<div class="kt-ln"><div class="kt-gp"></div><div class="kt-h kt-h1"></div><div class="kt-h kt-h2"></div><div class="kt-sl"></div><div class="kt-sl2"></div><div class="kt-sl3"></div>${KATANA}${em}</div><div class="kt-tx">撅合斬</div></div>`};
 const kqChars=(t,b,st)=>Array.from(t).map((c,i)=>`<i class="kx-c" style="--b:${b}ms;--s:${st}ms;--i:${i}">${c}</i>`).join('');
 const kqHTML=()=>{const c=G.kq;if(!c)return '';const a=Date.now()-c.t;if(a>KQ_MS)return '';
   return `<div class="kx" style="--ka:${a}ms"><div class="kx-bk"></div><div class="kx-l kx-l1">${kqChars('叔叔我啊……',500,240)}</div><div class="kx-l kx-l2">${kqChars('『最喜歡武士刀了』',3000,120)}</div><div class="kx-wh"></div></div>`};
@@ -3496,7 +3526,7 @@ async function createP3(){
     let code,doc;
     for(let i=0;i<6;i++){code=String(1000+(_rnd()*8700|0));doc=NET.db.doc('games/'+code);const s=await doc.get();if(!s.exists)break;if(i===5)return lobErr('建立失敗,請再試一次')}
     const cid=rid();
-    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr()},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
+    await doc.set({mode:'p3',seed:(_rnd()*2147483647)|0,joined:false,ph:'lobby',gen:0,slots:[{k:'h',cid,nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()},{k:'e'},{k:'e'},{k:'e'},{k:'e'},{k:'e'}],moves:[],nspec:0,at:Date.now()});
     NET.doc=doc;NET.host=true;NET.p3=newP3(cid,true,code,0);
     NET.unsub=doc.onSnapshot(onDoc,netErr);
     G={menu:true,lobby:{st:'p3'}};render();
@@ -3509,12 +3539,12 @@ function joinP3(doc,d,code){
   NET.doc=doc;NET.host=false;NET.p3=newP3(cid,false,code,d.gen||0);NET.p3.n=1;
   NET.unsub=doc.onSnapshot(onDoc,netErr);
   G={menu:true,lobby:{st:'p3'}};render();
-  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1,nm:cn(ACC.name()),av:myAv(),cup:myCup(),fr:myFr()}})}
+  {let fs=d.slots.findIndex(x=>x.k==='e');if(fs<0)fs=d.slots.findIndex(x=>x.k==='a');p3U({['w_'+cid]:{s:fs,n:1,nm:cn(ACC.name()),av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()}})}
 }
 function p3Ed(f){const P=NET.p3;if(!P||!P.host||!P.d||P.d.ph!=='lobby')return;const sl=P.d.slots.map(x=>Object.assign({},x));f(sl);p3U({slots:sl})}
 function p3Sit(i){const P=NET.p3,d=P&&P.d;if(!d||d.ph!=='lobby')return;
-  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr()}});
-  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n,nm:cn(ACC.name()),av:myAv(),cup:myCup(),fr:myFr()}})}}
+  if(P.host)p3Ed(sl=>{const o=sl[i];if(o.k==='h')return;const c=sl.findIndex(x=>x.k==='h'&&x.cid===P.cid);if(c>=0)sl[c]=o.k==='a'?o:{k:'e'};sl[i]={k:'h',cid:P.cid,nm:cn(ACC.name())||'房主',av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()}});
+  else{P.n=(P.n||0)+1;p3U({['w_'+P.cid]:{s:i,n:P.n,nm:cn(ACC.name()),av:myAv(),cup:myCup(),fr:myFr(),sk:mySk()}})}}
 function swOp(ns,sq,op){let ch=false;
   if(op.k==='req'){const f=op.f,t=op.t;if(f>=0&&t>=0&&t<6&&f!==t&&ns[t]&&ns[t].k==='h'&&ns[f].k==='h'){sq=sq.filter(r=>r.f!==f);sq.push({f,t,fc:ns[f].cid,tc:ns[t].cid})}}
   else if(op.k==='ans'){const r=sq.find(x=>x.t===op.t&&x.f===op.f);if(r){sq=sq.filter(x=>x!==r);if(op.ok&&ns[r.f].cid===r.fc&&ns[r.t].cid===r.tc){const a=ns[r.f];ns[r.f]=ns[r.t];ns[r.t]=a;ch=true}}}
@@ -3615,7 +3645,7 @@ function p3Host(d,sl){
     Object.keys(d).forEach(k=>{if(k.slice(0,2)!=='w_')return;const cid=k.slice(2),w=d[k];if(!w||P.hw[cid]===w.n)return;P.hw[cid]=w.n;
       const cur=ns.findIndex(x=>x.k==='h'&&x.cid===cid);
       if(w.s<0){if(cur>=0){ns[cur]={k:'e'};ch=true}return}
-      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s],nmv=cn(w.nm)||(cur>=0&&cn(ns[cur].nm))||('玩家'+cid.slice(-3));if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:nmv,av:slotAv(w.av),cup:cupR(w.cup),fr:frOk(w.fr)};ch=true}});
+      if(ns[w.s]&&ns[w.s].k!=='h'){const o=ns[w.s],nmv=cn(w.nm)||(cur>=0&&cn(ns[cur].nm))||('玩家'+cid.slice(-3));if(cur>=0)ns[cur]=o.k==='a'?o:{k:'e'};ns[w.s]={k:'h',cid,nm:nmv,av:slotAv(w.av),cup:cupR(w.cup),fr:frOk(w.fr),sk:skClean(w.sk)};ch=true}});
     let sq=(d.swq||[]).slice();
     Object.keys(d).forEach(k=>{const p=k.slice(0,3),w=d[k];if((p!=='sr_'&&p!=='sp_')||!w||P.hw[k]===w.n)return;P.hw[k]=w.n;const cid=k.slice(3),me=ns.findIndex(x=>x.k==='h'&&x.cid===cid);if(me<0)return;
       const r=p==='sr_'?swOp(ns,sq,{k:'req',f:me,t:w.t}):swOp(ns,sq,{k:'ans',f:w.f,t:me,ok:w.ok});sq=r.sq;if(r.ch)ch=true});
