@@ -1295,10 +1295,10 @@ function snowFx(x,y,txt,c){SN.fx.push({x,y,txt,c:c||'#fff',t:0})}
 function snowLoop(now){if(!SN)return;const S=SN;let dt=(now-S.last)/1000;S.last=now;dt=Math.min(dt,.05);S.raf=requestAnimationFrame(snowLoop);if(S.over)dt=dt*.4;S.t+=dt;S.cool-=dt;S.shake=Math.max(0,S.shake-dt);S.flash=Math.max(0,S.flash-dt);S.thr=Math.max(0,(S.thr||0)-dt);
   const{W,H,cfg}=S,gy=H-62;
   if(!S.over){
-   S.spawn-=dt;if(S.spawn<=0){S.spawn=cfg.iv*(.8+Math.random()*.4);const hrt=S.lives<cfg.lv&&Math.random()<.12,dec=!hrt&&Math.random()<cfg.dc,ty=hrt?'h':dec?'d':cfg.ty[Math.random()*cfg.ty.length|0];const sp=cfg.sp*(.9+Math.random()*.2);
+   S.spawn-=dt;if(S.spawn<=0){S.spawn=cfg.iv*(.8+Math.random()*.4);const hrt=S.lives<cfg.lv&&Math.random()<(cfg.boss?.35:.12),dec=!hrt&&Math.random()<cfg.dc,ty=hrt?'h':dec?'d':cfg.ty[Math.random()*cfg.ty.length|0];const sp=cfg.sp*(.9+Math.random()*.2);
      const o={k:ty,x:30+Math.random()*(W-60),y:-24,x0:0,ph:Math.random()*6.28,vy:sp,hp:1,r:22,e:'🧌',fs:38};o.x0=o.x;
      if(ty==='f'){o.vy=sp*1.6;o.r=18;o.e='🦇';o.fs=32}if(ty==='t'){o.vy=sp*.65;o.hp=o.mh=cfg.th||4;o.r=32;o.e='👹';o.fs=56}if(ty==='d'){o.e='🎁'}if(ty==='h'){o.e='❤️';o.vy=sp*.8;o.r=19}
-     S.ents.push(o)}
+     if(!cfg.boss||ty==='h')S.ents.push(o)}
    if(S.boss){const b=S.boss;b.x+=b.vx*dt;if(b.x>W-50){b.x=W-50;b.vx=-Math.abs(b.vx)}if(b.x<50){b.x=50;b.vx=Math.abs(b.vx)}S.bomb-=dt;if(S.bomb<=0){S.bomb=cfg.bi;S.ents.push({k:'b',x:b.x,y:b.y+30,x0:b.x,ph:0,vy:cfg.sp*1.05,hp:1,r:16,e:'💣',fs:34})}}
    S.balls.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt});S.balls=S.balls.filter(b=>b.y>-20&&b.x>-20&&b.x<W+20);
    S.ents.forEach(o=>{o.y+=o.vy*dt;if(o.k==='f')o.x=o.x0+Math.sin(S.t*5+o.ph)*52;else if(o.k==='g'&&S.n>=8)o.x=o.x0+Math.sin(S.t*3+o.ph)*26});
