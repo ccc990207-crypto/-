@@ -1271,31 +1271,31 @@ const snowOn=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()>=23};
 const snowDone=()=>{const m=skMe();return Math.min(SNOW_N,(m&&m.snow)||0)};
 const SNCFG=[null].concat(Array.from({length:20},(_,k)=>{const i=k+1;
  const ty=i<4?['g']:i<10?['g','g','t']:i<15?['g','f','t']:['g','f','f','t'];
- const c={need:10+Math.round(i*2.4),sp:Math.min(170,80+i*4.5),iv:Math.max(.5,1.0-i*.025),ty,dc:Math.min(.26,.1+i*.01),lv:3,th:4+Math.floor(i/5)};
- if(i===10){c.boss=40;c.bv=105;c.bi=1.5}
- if(i===20){c.boss=85;c.bv=135;c.bi=1.05;c.lv=5}
+ const c={need:8+Math.round(i*1.6),sp:Math.min(120,62+i*2.8),iv:Math.max(.8,1.25-i*.022),ty,dc:Math.min(.15,.05+i*.006),lv:5,th:3+Math.floor(i/8)};
+ if(i===10){c.boss=25;c.bv=80;c.bi=2.2}
+ if(i===20){c.boss=50;c.bv=100;c.bi=1.7;c.lv=7}
  return c}));
 let SN=null;
 function snowClose(){if(SN&&SN.raf)cancelAnimationFrame(SN.raf);SN=null;const d=document.getElementById('snowGame');if(d)d.remove()}
 function snowOpen(){if(!skMe()){alert('請先建立帳號(主選單左上角)');return}snowClose();const d=document.createElement('div');d.id='snowGame';d.style.cssText='position:fixed;inset:0;z-index:60;background:linear-gradient(#0b1b3f,#1c3a78 62%,#cfe6ff 100%);color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none';document.body.appendChild(d);snowMenu()}
 function snowMenu(){const d=document.getElementById('snowGame');if(!d)return;if(SN&&SN.raf)cancelAnimationFrame(SN.raf);SN=null;const done=snowDone(),bt='style="width:58px;height:58px;border-radius:12px;font-size:20px;font-weight:800;border:2px solid #fff6;color:#fff;background:';
   let g='';for(let i=1;i<=SNOW_N;i++){const ok=i<=done+1;g+=`<button ${ok?`onclick="snowStart(${i})"`:'disabled'} ${bt}${i<=done?'#2a8f4f':ok?'#c0392b':'#444'};${ok?'':'opacity:.5'}">${i<=done?'✔':ok?i:'🔒'}<div style="font-size:11px;font-weight:400">${i===SNOW_N?'魔王':i===10?'BOSS':'第'+i+'關'}</div></button>`}
-  d.innerHTML=`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;overflow:auto"><div style="font-size:30px;font-weight:900;text-shadow:0 0 14px #9cf">❄️ 雪球大戰</div><div style="font-size:14px;line-height:1.7;max-width:330px">點畫面朝那個方向丟雪球,打倒搗蛋鬼 👹<br>別打到禮物 🎁,也別讓鬼掉到地上!<br><b style="color:#ffd24d">通過 20 關獲得「聖誕雷普王」造型</b></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:340px">${g}</div><div style="font-size:13px;opacity:.85">已通關 ${done} / ${SNOW_N} 關${done>=SNOW_N?' ・造型已獲得 🎄':''}</div><button onclick="snowClose()" style="width:200px;padding:10px;border-radius:12px;font-size:16px">返回</button></div>`}
+  d.innerHTML=`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;overflow:auto"><div style="font-size:30px;font-weight:900;text-shadow:0 0 14px #9cf">❄️ 雪球大戰</div><div style="font-size:14px;line-height:1.7;max-width:330px">點畫面朝那個方向丟雪球,打倒搗蛋鬼 👹<br>別打到禮物 🎁,也別讓鬼掉到地上!<br>打到掉下來的愛心 ❤️ 可以回 1 點血!<br><b style="color:#ffd24d">通過 20 關獲得「聖誕雷普王」造型</b></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:340px">${g}</div><div style="font-size:13px;opacity:.85">已通關 ${done} / ${SNOW_N} 關${done>=SNOW_N?' ・造型已獲得 🎄':''}</div><button onclick="snowClose()" style="width:200px;padding:10px;border-radius:12px;font-size:16px">返回</button></div>`}
 function snowStart(n){const d=document.getElementById('snowGame');if(!d)return;const cfg=SNCFG[n],W=360,sc=innerWidth/W,H=innerHeight/sc;
   d.innerHTML=`<canvas id="snCv" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div id="snHud" style="position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800;font-size:15px;text-shadow:0 1px 3px #000;pointer-events:none"></div><button onclick="snowMenu()" style="position:absolute;right:10px;top:44px;padding:4px 12px;border-radius:10px;font-size:13px">退出</button><div id="snOv" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,10,.62)"></div>`;
   const cv=document.getElementById('snCv'),dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
   SN={n,cfg,W,H,sc,dpr,cv,cx:cv.getContext('2d'),t:0,kills:0,lives:cfg.lv,ents:[],balls:[],fx:[],spawn:.6,cool:0,bomb:1.5,boss:null,over:false,last:performance.now(),flash:0,shake:0,flk:[]};
   if(cfg.boss)SN.boss={k:'B',x:W/2,y:110,vx:cfg.bv,hp:cfg.boss,mh:cfg.boss,r:46,e:'👺',fs:92};
   for(let i=0;i<40;i++)SN.flk.push({x:Math.random()*W,y:Math.random()*H,v:20+Math.random()*30,r:1+Math.random()*2});
-  cv.onpointerdown=ev=>{if(!SN||SN.over||SN.cool>0)return;const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)/sc,y=(ev.clientY-r.top)/sc,px=W/2,py=H-62;let dx=x-px,dy=Math.min(y-py,-40);const l=Math.hypot(dx,dy)||1;SN.balls.push({x:px,y:py-20,vx:dx/l*640,vy:dy/l*640});SN.cool=.26;SN.thr=.15};
+  cv.onpointerdown=ev=>{if(!SN||SN.over||SN.cool>0)return;const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)/sc,y=(ev.clientY-r.top)/sc,px=W/2,py=H-62;let dx=x-px,dy=Math.min(y-py,-40);const l=Math.hypot(dx,dy)||1;SN.balls.push({x:px,y:py-20,vx:dx/l*640,vy:dy/l*640});SN.cool=.2;SN.thr=.15};
   SN.raf=requestAnimationFrame(snowLoop)}
 function snowFx(x,y,txt,c){SN.fx.push({x,y,txt,c:c||'#fff',t:0})}
 function snowLoop(now){if(!SN)return;const S=SN;let dt=(now-S.last)/1000;S.last=now;dt=Math.min(dt,.05);S.raf=requestAnimationFrame(snowLoop);if(S.over)dt=dt*.4;S.t+=dt;S.cool-=dt;S.shake=Math.max(0,S.shake-dt);S.flash=Math.max(0,S.flash-dt);S.thr=Math.max(0,(S.thr||0)-dt);
   const{W,H,cfg}=S,gy=H-62;
   if(!S.over){
-   S.spawn-=dt;if(S.spawn<=0){S.spawn=cfg.iv*(.8+Math.random()*.4);const dec=Math.random()<cfg.dc,ty=dec?'d':cfg.ty[Math.random()*cfg.ty.length|0];const sp=cfg.sp*(.9+Math.random()*.2);
+   S.spawn-=dt;if(S.spawn<=0){S.spawn=cfg.iv*(.8+Math.random()*.4);const hrt=Math.random()<.09,dec=!hrt&&Math.random()<cfg.dc,ty=hrt?'h':dec?'d':cfg.ty[Math.random()*cfg.ty.length|0];const sp=cfg.sp*(.9+Math.random()*.2);
      const o={k:ty,x:30+Math.random()*(W-60),y:-24,x0:0,ph:Math.random()*6.28,vy:sp,hp:1,r:18,e:'🧌',fs:38};o.x0=o.x;
-     if(ty==='f'){o.vy=sp*1.6;o.r=15;o.e='🦇';o.fs=32}if(ty==='t'){o.vy=sp*.65;o.hp=o.mh=cfg.th||4;o.r=27;o.e='👹';o.fs=56}if(ty==='d'){o.e='🎁'}
+     if(ty==='f'){o.vy=sp*1.6;o.r=15;o.e='🦇';o.fs=32}if(ty==='t'){o.vy=sp*.65;o.hp=o.mh=cfg.th||4;o.r=27;o.e='👹';o.fs=56}if(ty==='d'){o.e='🎁'}if(ty==='h'){o.e='❤️';o.vy=sp*.8;o.r=19}
      S.ents.push(o)}
    if(S.boss){const b=S.boss;b.x+=b.vx*dt;if(b.x>W-50){b.x=W-50;b.vx=-Math.abs(b.vx)}if(b.x<50){b.x=50;b.vx=Math.abs(b.vx)}S.bomb-=dt;if(S.bomb<=0){S.bomb=cfg.bi;S.ents.push({k:'b',x:b.x,y:b.y+30,x0:b.x,ph:0,vy:cfg.sp*1.05,hp:1,r:16,e:'💣',fs:34})}}
    S.balls.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt});S.balls=S.balls.filter(b=>b.y>-20&&b.x>-20&&b.x<W+20);
@@ -1303,9 +1303,9 @@ function snowLoop(now){if(!SN)return;const S=SN;let dt=(now-S.last)/1000;S.last=
    const hitE=(o,b)=>Math.hypot(o.x-b.x,o.y-b.y)<o.r+7;
    S.balls.forEach(b=>{if(b.dead)return;
      if(S.boss&&hitE(S.boss,b)){b.dead=1;S.boss.hp--;snowFx(b.x,b.y,'❄','#fff');if(S.boss.hp<=0){S.boss.hp=0;S.ents.length=0;snowFx(S.boss.x,S.boss.y,'💥','#ffd24d');return snowEnd(true)}return}
-     for(const o of S.ents){if(o.dead)continue;if(hitE(o,b)){b.dead=1;o.hp--;if(o.hp<=0){o.dead=1;if(o.k==='d'){S.lives--;S.flash=.35;S.shake=.3;snowFx(o.x,o.y,'打到禮物!-1♥','#ff8a8a')}else if(o.k==='b'){snowFx(o.x,o.y,'💥','#ffd24d')}else{S.kills++;snowFx(o.x,o.y,'+1','#7dffb0')}}else snowFx(o.x,o.y,'❄','#fff');break}}});
+     for(const o of S.ents){if(o.dead)continue;if(hitE(o,b)){b.dead=1;o.hp--;if(o.hp<=0){o.dead=1;if(o.k==='h'){S.lives=Math.min(S.lives+1,cfg.lv+3);snowFx(o.x,o.y,'+1 ♥','#7dffb0')}else if(o.k==='d'){S.lives--;S.flash=.35;S.shake=.3;snowFx(o.x,o.y,'打到禮物!-1♥','#ff8a8a')}else if(o.k==='b'){snowFx(o.x,o.y,'💥','#ffd24d')}else{S.kills++;snowFx(o.x,o.y,'+1','#7dffb0')}}else snowFx(o.x,o.y,'❄','#fff');break}}});
    S.balls=S.balls.filter(b=>!b.dead);S.ents=S.ents.filter(o=>!o.dead);
-   S.ents=S.ents.filter(o=>{if(o.y>gy){if(o.k==='d')return false;S.lives--;S.flash=.35;S.shake=.3;snowFx(o.x,gy-10,'-1♥','#ff8a8a');return false}return true});
+   S.ents=S.ents.filter(o=>{if(o.y>gy){if(o.k==='d'||o.k==='h')return false;S.lives--;S.flash=.35;S.shake=.3;snowFx(o.x,gy-10,'-1♥','#ff8a8a');return false}return true});
    if(S.lives<=0)snowEnd(false);else if(!cfg.boss&&S.kills>=cfg.need)snowEnd(true)}
   S.fx.forEach(f=>f.t+=dt);S.fx=S.fx.filter(f=>f.t<.8);S.flk.forEach(f=>{f.y+=f.v*dt;if(f.y>H){f.y=-4;f.x=Math.random()*W}});
   // draw
