@@ -900,6 +900,20 @@ html .afr.god .gem{top:calc(var(--s)*-.5);width:calc(var(--s)*.64);height:calc(v
 .sk-rapx .skfl{display:none}
 .sk-rapx .n{color:#c01d1d;text-shadow:0 0 6px #ffe9a0}
 /* 聖誕雷普王 技能特效(每個都不同) */
+.nyP{position:fixed;inset:0;z-index:9;overflow:auto;background:linear-gradient(#070b2a,#2b0f52 60%,#8a1538);color:#fff;text-align:center}
+.nyS{position:fixed;inset:0;pointer-events:none;overflow:hidden}.nyC{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(20px + env(safe-area-inset-top,0px)) 12px 60px}.nyC p{margin:4px}
+.nyT{color:#ffd24d;text-shadow:0 0 12px #ff4fa3,0 0 24px #ff4fa3;margin:0}
+.nyCd{font-size:34px;font-weight:900;color:#ffd24d;border:2px solid #ffd24d;border-radius:14px;padding:6px 20px;background:rgba(0,0,0,.4);box-shadow:0 0 18px #ffd24d88}
+.nyK{font-size:190px;line-height:1;filter:drop-shadow(0 0 18px #ffd24d);animation:nyFloat 2s ease-in-out infinite}.nyK img{display:block!important}
+.nyM{position:absolute;right:16%;top:16%;font-size:44px}.nyL{position:absolute;top:22%;font-size:42px;animation:nyFloat 1.8s ease-in-out infinite}
+.nyCity{position:fixed;bottom:0;left:0;right:0;font-size:44px;white-space:nowrap;overflow:hidden;pointer-events:none;opacity:.7}
+.nyB{position:absolute;width:5px;height:5px;border-radius:50%;animation:nyBoom 2s ease-out infinite;opacity:0}
+@keyframes nyFloat{50%{transform:translateY(-8px)}}
+@keyframes nyBoom{0%{opacity:1;box-shadow:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}100%{opacity:0;box-shadow:0 -55px,39px -39px,55px 0,39px 39px,0 55px,-39px 39px,-55px 0,-39px -39px}}
+.vx.xm-ringony .rg{border-color:#ffd24d;box-shadow:0 0 16px #ff4fa3,0 0 26px #4fe0ff}
+.vx.xm-ringony::after{content:"";position:absolute;left:50%;top:45%;width:6px;height:6px;border-radius:50%;color:#ffd24d;animation:nyBoom 1s ease-out 2}
+.sk-ringony{box-shadow:0 0 10px #ffd24d,0 0 20px #ff4fa3!important;background-image:radial-gradient(circle at 20% 22%,#ffd24d 0 2px,transparent 3px),radial-gradient(circle at 80% 18%,#4fe0ff 0 2px,transparent 3px),radial-gradient(circle at 72% 70%,#ff4fa3 0 2px,transparent 3px),radial-gradient(circle at 18% 75%,#7fff7f 0 2px,transparent 3px),linear-gradient(#141a45,#4a1650)!important;color:#fff;animation:nyGlow 1.6s ease-in-out infinite}
+@keyframes nyGlow{50%{filter:brightness(1.3)}}
 .vx.xm-rapx .rg{border-color:#fff;box-shadow:0 0 14px #ff3b3b,0 0 20px #2fe06b}
 .vx.xm-rapx .pt:nth-of-type(3n+1){background:#ff3b3b;box-shadow:0 0 8px #ff3b3b}
 .vx.xm-rapx .pt:nth-of-type(3n+2){background:#2fe06b;box-shadow:0 0 8px #2fe06b}
@@ -1286,6 +1300,36 @@ function rkSample(){if(_rkS)return _rkS;try{const c=document.createElement('canv
  g.fillStyle='#fff3e0';g.beginPath();g.moveTo(52,160);g.quadraticCurveTo(80,112,108,160);g.fill();
  _rkS=c.toDataURL('image/jpeg',.85)}catch(e){_rkS=''}return _rkS}
 function xmasIntro(){try{const l=[0,1].flatMap(sd=>G.S[sd].filter(u=>u.pnd&&skOf(u)&&skOf(u).cl==='sk-panda1'));if(!l.length)return;l.sort((a,b)=>(b.side===hs())-(a.side===hs()));const u=l[0];cinStart('xmas',7200,{e:u.pcE,n:u.pcN});render()}catch(e){}}
+/* 🎆 跨年活動 */
+const NY_AT=new Date(2027,0,1,0,0,0).getTime();
+const nyOpen=()=>Date.now()>=NY_AT;
+const nyOwn=()=>{const m=skMe();return !!(m&&m.inv&&m.inv.sk_ringony>0)};
+const nyLeft=()=>{const t=Math.max(0,Math.ceil((NY_AT-Date.now())/1000)),f=n=>String(n).padStart(2,'0');return (t>=86400?Math.floor(t/86400)+' 天 ':'')+f(Math.floor(t/3600)%24)+':'+f(Math.floor(t/60)%60)+':'+f(t%60)};
+function nyClaim(){if(!nyOpen())return;if(!skMe()){G.nyE='請先建立帳號(主選單左上角)';return render()}ACC.upd(x=>{x.inv=x.inv||{};x.inv.sk_ringony=1;x.sk=x.sk||{};x.sk.ringo='ringony'});G.nyE='';render();nyFire()}
+function nyArt(){if(!IMGE.nyking){const R=(n,f)=>Array.from({length:n},(_,i)=>f(i,i*360/n)).join(''),an=(a,v,d,b)=>`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="${b||0}s" repeatCount="indefinite"/>`,
+boom=(x,y,c,b)=>`<g transform="translate(${x} ${y})"><g stroke="${c}" stroke-width="3" stroke-linecap="round">${R(10,(i,a)=>`<path d="M0 -7V-22" transform="rotate(${a})"/>`)}<animateTransform attributeName="transform" type="scale" values=".1;1;1.25" dur="1.5s" begin="${b}s" repeatCount="indefinite"/>${an('opacity','1;1;0',1.5,b)}</g></g>`;
+const v=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs><radialGradient id="a" cx=".35" cy=".3"><stop stop-color="#ff9a7a"/><stop offset=".5" stop-color="#e3162f"/><stop offset="1" stop-color="#7a0420"/></radialGradient><radialGradient id="b"><stop stop-color="#5a2b9a"/><stop offset="1" stop-color="#0b1035"/></radialGradient></defs><circle cx="100" cy="100" r="99" fill="url(#b)"/>
+<g fill="#ffd24d" opacity=".25">${R(12,(i,a)=>`<path d="M100 100L90 0H110Z" transform="rotate(${a} 100 100)"/>`)}<animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="12s" repeatCount="indefinite"/></g>
+${boom(40,48,'#4fe0ff',0)}${boom(164,56,'#ff4fa3',.5)}${boom(34,140,'#7fff7f',1)}
+<path d="M55 150L28 196H172L145 150Z" fill="#b80f2a" stroke="#ffd24d" stroke-width="4"/>
+<path d="M100 72C62 52 40 86 48 122C56 162 82 176 100 166C118 176 144 162 152 122C160 86 138 52 100 72Z" fill="url(#a)" stroke="#ffd24d" stroke-width="3"/>
+<path d="M62 62L58 24L80 44L100 14L120 44L142 24L138 62Q100 52 62 62Z" fill="#ffd24d" stroke="#a86b00" stroke-width="3"/><circle cx="100" cy="45" r="7" fill="#4fe0ff"/><circle cx="76" cy="52" r="4" fill="#ff4fa3"/><circle cx="124" cy="52" r="4" fill="#ff4fa3"/>
+<path d="M52 150Q100 176 148 150L144 166Q100 190 56 166Z" fill="#fff5d6"/><text x="100" y="191" font-size="22" font-weight="900" fill="#ffd24d" text-anchor="middle">2027</text>
+<path d="M160 176L176 96" stroke="#c98a2b" stroke-width="7" stroke-linecap="round"/>${boom(177,90,'#ffd24d',.25)}
+<g fill="#fff">${R(7,(i)=>`<circle cx="${[22,58,150,184,16,140,110][i]}" cy="${[92,18,22,132,116,12,8][i]}" r="2.5">${an('opacity','0;1;0',1.2,i*.17)}</circle>`)}</g></svg>`;
+IMGE.nyking='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v)}return 'nyking'}
+function nyHTML(){const own=nyOwn(),open=nyOpen();
+const boom=[[14,12,'#4fe0ff'],[82,9,'#ff4fa3'],[50,4,'#ffd24d'],[9,58,'#7fff7f'],[90,50,'#ff8a3d']].map((f,i)=>`<i class="nyB" style="left:${f[0]}%;top:${f[1]}%;color:${f[2]};animation-delay:${i*.45}s"></i>`).join('');
+const t=nyLeft(),btn=(tx,f,g,d)=>`<button ${g?'class="g" ':''}style="width:230px" ${d?'disabled':''} onclick="${f}">${tx}</button>`;
+return `<div class="nyP"><div class="nyS">${boom}<span class="nyM">🌕</span><span class="nyL" style="left:3%">🏮</span><span class="nyL" style="right:3%;animation-delay:.8s">🏮</span></div><div class="nyC"><h1 class="nyT">🎆 跨年慶典 2027 🎆</h1><p>12/31 12:00 → 1/1 00:00 跨年倒數</p>${open?'<p class="nyCd">🎉 新年快樂 🎉</p>':`<p id="nyCd" class="nyCd">${t}</p>`}<div class="nyK">${ei(nyArt(),1)}</div><p><b>👑 林檎王跨年造型</b><br><small>煙火王冠・煙火權杖・專屬煙火特效</small></p><p>${G.nyE||(own?'✅ 已領取並裝備':'')}</p>${own?'':btn(open?'🧧 領取造型':'🔒 00:00 開放領取','nyClaim()',0,!open)}${open?btn('🎇 再放一次煙火','nyFire()'):''}${btn('返回',"G.nyE='';G.pm=null;render()",1)}</div><div class="nyCity">🏙️🌉🗼🌃🏙️</div></div>`}
+function nyFire(){if(document.getElementById('nyFw'))return;const c=document.createElement('canvas');c.id='nyFw';c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none';const W=c.width=innerWidth,H=c.height=innerHeight;document.body.appendChild(c);const g=c.getContext('2d'),P=[],t0=performance.now();let last=-999;
+(function step(now){const t=now-t0;g.clearRect(0,0,W,H);
+if(t<6000&&t-last>320){last=t;const x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.4),h=Math.random()*360;for(let i=0;i<70;i++){const a=i/70*6.283,v=1+Math.random()*3.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}}
+for(let i=P.length-1;i>=0;i--){const q=P[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.vx*=.98;q.vy*=.98;q.l-=.014;if(q.l<=0){P.splice(i,1);continue}g.globalAlpha=q.l;g.fillStyle=`hsl(${q.h},100%,65%)`;g.beginPath();g.arc(q.x,q.y,2.4,0,7);g.fill()}
+g.globalAlpha=1;g.font='900 34px sans-serif';g.textAlign='center';g.fillStyle='#ffd24d';if(t<5000)g.fillText('🎆 新年快樂 2027 🎆',W/2,H*.62);
+if(t<6000||P.length)requestAnimationFrame(step);else c.remove()})(t0)}
+let nyWas=nyOpen();
+setInterval(()=>{const e=document.getElementById('nyCd');if(e)e.textContent=nyLeft();if(!nyWas&&nyOpen()){nyWas=true;nyFire();if(G.pm==='ny')render()}},1000);
 function xmasDay(){const d=new Date();return d.getMonth()===11&&d.getDate()===25}
 function xmasDays(){const n=new Date(),y=n.getFullYear();let t=new Date(y,11,25);if(n.getTime()>t.getTime()+864e5)t=new Date(y+1,11,25);return Math.max(0,Math.ceil((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5))}
 const xmasOwn=()=>{const m=skMe();return !!(m&&m.inv&&m.inv.sk_panda1>0)};
@@ -1387,7 +1431,7 @@ function xmasHTML(){
   else if(day)body=`<h1>🎁 聖誕禮物盒</h1><div style="font-size:84px;text-align:center;animation:xmWig .7s ease-in-out infinite">🎁</div><p style="text-align:center">聖誕快樂!今天可以打開禮物盒。<br><small>裡面是「聖誕胖達哥」造型</small></p>${G.xmE?`<p style="color:#ff9a8a;text-align:center">${G.xmE}</p>`:''}${b('🎁 打開禮物盒','xmasClaim()')}`;
   else body=`<h1>🎁 聖誕禮物盒</h1><div style="font-size:84px;text-align:center;filter:grayscale(.6)">🎁</div><p style="text-align:center">12/25 才能領取<br><b>還有 ${xmasDays()} 天</b><br><small>裡面是「聖誕胖達哥」造型:<br>開局會從禮物盒掏出敵方角色!</small></p>`;
   return body+b('返回',"G.xmNew=0;G.pm=null;render()","g")}
-const SKINS={kat:[{id:'kat1',tag:'S1',n:'S1 紅蓮刀光',item:'sk_kat1',cl:'sk-kat1',hint:'牌位晉升到「飲夢民」可獲得 S1 造型(信箱領取)'}],rap:[{id:'rapx',tag:'🎄',n:'聖誕雷普王',item:'sk_rapx',cl:'sk-rapx',hint:'主選單「❄️ 雪球大戰」通過 20 關可獲得'}],panda:[{id:'panda1',tag:'🎄',n:'聖誕胖達',item:'sk_panda1',cl:'sk-panda1',hint:'12/25 打開主選單右上角的聖誕禮物盒可獲得'}]};
+const SKINS={kat:[{id:'kat1',tag:'S1',n:'S1 紅蓮刀光',item:'sk_kat1',cl:'sk-kat1',hint:'牌位晉升到「飲夢民」可獲得 S1 造型(信箱領取)'}],rap:[{id:'rapx',tag:'🎄',n:'聖誕雷普王',item:'sk_rapx',cl:'sk-rapx',hint:'聖誕活動已結束'}],ringo:[{id:'ringony',tag:'🎆',n:'林檎王跨年',item:'sk_ringony',cl:'sk-ringony',hint:'1/1 00:00 起到主選單右上角「🎆 跨年活動」領取'}],panda:[{id:'panda1',tag:'🎄',n:'聖誕胖達',item:'sk_panda1',cl:'sk-panda1',hint:'12/25 打開主選單右上角的聖誕禮物盒可獲得'}]};
 const skMe=()=>{try{return ACC.me()}catch(e){return null}};
 const skOwn=(m,it)=>!!(m&&m.inv&&m.inv[it]>0);
 const skOn=cid=>{const m=skMe();if(!m||!m.sk||!SKINS[cid])return null;const d=SKINS[cid].find(x=>x.id===m.sk[cid]);return d&&skOwn(m,d.item)?d:null};
@@ -1616,7 +1660,7 @@ const EMS=s=>s.match(/\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Picto
 const CCOL={x:'#b36bff',shim:'#ff9a3c',bao:'#ff4d4d',karate:'#ffffff',tea:'#e08a3c',imp:'#6b6bff',cop:'#4d9aff',own:'#3cc9b0',stk:'#7fd0ff',ten:'#ffe14d',kim:'#c98a4d',park:'#6ee08a',pho:'#ff6bb3',nak:'#7dff7d',tado:'#e0a060',miura:'#a0c0ff',dio:'#ffd24d',sin:'#c9a0ff',aoy:'#7a8cff',tok:'#ffb3c6',hun:'#ff4d9a',wei:'#ffcf4d',yuk:'#bfe9ff',zhou:'#ffd24d',sai:'#8affc8',pang:'#e8b06a',ringo:'#ff4d4d',toriz:'#9ad7ff',arisu:'#b3001b',kat:'#e04a4a',yuji:'#ff3a3a',rap:'#a56bff',panda:'#e8e8e8'};
 const CHB={x:['slash',''],shim:['multi','👊'],bao:['fly','🥊'],karate:['chop','🖐️'],tea:['burst','☕'],imp:['fly','🖋️'],cop:['fly','🔫'],own:['burst','🏠'],stk:['fly','❄️'],ten:['fly','🚲'],kim:['multi','🪵'],park:['burst','🎒'],pho:['flash','📷'],nak:['fly','⚽'],ringo:['fly','🍎'],toriz:['fly','📸'],arisu:['slash','🔪'],kat:['chop','🗡️']};
 const PT=[[44,0],[31,31],[0,44],[-31,31],[-44,0],[-31,-31],[0,-44],[31,-31],[58,-14],[-58,-14],[14,58],[-14,-58]],IM={strang:.6,bounce:.9,grab:.7,fly:.6,rain:.8,rise:.3,burst:.3,spin:.3,chop:.5,flash:.1,multi:.2,slash:.2,choke:.55},CW={slash:'斬!',pierce:'碰!',snow:'凍!',curse:'咒!',heal:'癒!',buff:'強!',guard:'守!',ward:'結界!',true:'迫真!'};
-const SKFXX={rapx:{_n:['fly','⛄'],rap1:['burst','🎄✨🔔'],rap2:['rise','🧦🍪🥛'],rap3:['burst','🎅🎁🎅']}};
+const SKFXX={ringony:{_n:['fly','🎇'],ringo1:['rain','🎆🍎🎇'],ringo2:['burst','🎆💛🎇'],ringo3:['burst','🎆👍🎇'],ringo4:['burst','🧨🐏🎆'],ringoult:['burst','🎆👑🎇']},rapx:{_n:['fly','⛄'],rap1:['burst','🎄✨🔔'],rap2:['rise','🧦🍪🥛'],rap3:['burst','🎅🎁🎅']}};
 const skFxOf=(u,id)=>{try{const d=skOf(u);return d&&SKFXX[d.id]&&SKFXX[d.id][id||'_n']||null}catch(e){return null}};
 const vfx=(u,kind,tpl,em,c,sk)=>{const dl=tpl?G.fx.filter(x=>x.u===u&&x.cls==='vx'&&Date.now()-x.t<500).length*.28:0;G.fx.push({u,text:'',cls:'vx',kind,tpl,em,c,dl,t:Date.now(),xs:sk&&SKFXX[sk.id]?sk.id:null,xi:CURS||'n'})};
 const skv=(t,a)=>{const c=CCOL[a.ch.id],sx=skOf(a),sp=CURS&&(skFxOf(a,CURS)||SKFX[CURS]),bk=CURA?(KM[CURA]||'slash'):'slash';if(sp)vfx(t,KM[CURA]||'pierce',sp[0],sp[1],c,sx);else{const b=!CURS&&(skFxOf(a)||CHB[a.ch.id]);if(b)vfx(t,bk,b[0],b[1],c,sx);else vfx(t,bk,undefined,undefined,c,sx)}};
@@ -1977,7 +2021,8 @@ try{localStorage.removeItem('bgm');localStorage.removeItem('bgmh')}catch(e){}
 try{indexedDB.deleteDatabase('sfxdb')}catch(e){}
 const SYS={msg:'',mail:null};
 const ITEMS={
-  sk_panda1:{n:'聖誕胖達哥 造型',e:'🎄',d:'胖達哥聖誕造型:到「英雄圖鑑 → 胖達哥」裝備。熊貓戴聖誕帽,開局有聖誕禮物盒動畫'},
+  sk_ringony:{n:'林檎王跨年 造型',e:'🎆',d:'〈林檎王〉羊跨年造型:卡片煙火光環,普攻與技能都有煙火特效'},
+sk_panda1:{n:'聖誕胖達哥 造型',e:'🎄',d:'胖達哥聖誕造型:到「英雄圖鑑 → 胖達哥」裝備。熊貓戴聖誕帽,開局有聖誕禮物盒動畫'},
   sk_rapx:{n:'聖誕雷普王 造型',e:'🎅',d:'〈雷普王〉喧聖誕造型:到「英雄圖鑑 → 雷普王」裝備。普攻與每個技能都有不同的聖誕特效,「那你受著(池沼)」有專屬聖誕演出'},
   sk_kat1:{n:'葛城蓮 S1 造型',e:'🗡️',d:'葛城蓮造型 S1:到「英雄圖鑑 → 葛城蓮」裝備。卡片有紅蓮流光與火花,撅合斬刀光變金色'},
   t_new:{n:'新人',e:'🏷️',title:1,d:'稱號:顯示在名字前面'},
@@ -3428,6 +3473,7 @@ function pmHTML(){
   const b=(t,f,g)=>`<button ${g?'class="g" ':''}style="width:220px" onclick="${f}">${t}</button>`;
   const back=b('返回',(G.dr||G.menu)?`G.pm=null;render()`:`G.pm='main';render()`);
   if(G.pm==='xmas')return xmasHTML();
+  if(G.pm==='ny')return nyHTML();
   if(G.pm==='sur'){
     if(G.p3&&NET.p3&&NET.p3.d){const sv=svInfo(NET.p3.d)[G.me],mine=sv.yes.includes(G.seat);
       return `<h1>是否投降?</h1><p style="text-align:center">3v3 要隊友投票,至少 ${sv.need} 人同意才會投降。<br>目前同意:${sv.yes.length}/${sv.need}</p>`+(mine?b('取消我的投票',`p3Vote(false);G.pm=null;render()`):b('是,我要投降',`doSurrender()`))+b('否,繼續戰鬥',`G.pm=null;render()`,1)}
@@ -3501,7 +3547,7 @@ function card(u,cls,fn){
   cls+=(fxs.some(x=>x.cls==='dm')?' shk':'')+(fxs.some(x=>x.cls==='hl')?' hlg':'')+(fxs.some(x=>x.cls==='act')?' actg':'')+(u.big>0?' big':'')+(oni(u)?' oni':'')+(rab(u)?' oni':'')+nkCls(u)+skCls(u);
   const tg=(u.sg?'❄'+u.sg:'')+(u.inv>0?'🛡無敵':'')+(u.gen>0?'🧠':'')+(u.dr.length?'🛡↓':'')+(u.miss>0?'🌑':'')+(u.msm>0?'Ⓜ':'')+(u.nm>0?'🩸':'')+(u.dfm>0?'🔻':'')+(u.thumb>0?'👍':'')+(u.pit>0?'💩':'')+(u.ctl>0?'⛓':'')+(u.flaw>0?'🌀':'')+(u.aura?'👑':'')+(u.stun?'💫':'')+(u.sil?'🔇':'')+(u.dot.length?'☠':'')+(u.amp>1?'⚡×'+u.amp:'')+(u.deb.some(d=>d.v>0)?'⬇':'')+(u.deb.some(d=>d.v<0)?'🛡⬆':'')+(u.stk?'👮+'+u.stk*10+'%':'')+(u.tb.some(b=>b.v>0)?'⬆':'')+(u.tb.some(b=>b.v<0)?'↘':'')+(u.taunt?'🎯':'')+(u.mk?'📷':'')+(u.air>0?'☁':'')+(u.big>0?'🐏':'')+(u.yj>0?'🍎👑':'')+(u.crush?'🥜💥':'')+(u.fs>0?'🌸':'')+(u.lk.length?'🔒':'')+(u.rf&&u.sh>0?'↩':'')+(oni(u)?'👹':'')+(rab(u)?'🐕':'')+(u.spl>0?'💞':'')+(u.cdn>0?'💸':'');
   const gm='<span class="ge">'+'●'.repeat(u.en)+'</span><span class="gd">'+'○'.repeat(5-u.en)+'</span>';
-  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:${-age}ms" onclick="${fn}">${fl(u)}${vxs(u)}${kqzHTML(u)}${nkBlk(u)}${skSp(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(rab(u)?'🐕':u.e,1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${fN(kp!=null?kp:u.hp)}<small>/${fN(u.mhp)}</small>${u.sh?`<span class="shd">🛡${fN(u.sh)}</span>`:''}</div><div class="st"><span>撅${fN(atkOf(u))}</span><span>缸${fN(defOf(u,'pd'))}</span><span>套${fN(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
+  return `<div class="hc ${cls}" style="--rc:${RC[u.ro]||'#8a7653'};animation-delay:${-age}ms" onclick="${fn}">${fl(u)}${vxs(u)}${kqzHTML(u)}${nkBlk(u)}${skSp(u)}<i class="inf" onclick="event.stopPropagation();showUnit(${u.side},${G.S[u.side].indexOf(u)})">ⓘ</i><i class="rb">${u.ro||''}</i><div class="e">${ei(rab(u)?'🐕':skCls(u)===' sk-ringony'?nyArt():u.e,skCls(u)===' sk-ringony'?1.9:1.35)}</div><div class="n">${lab(u)}</div><div class="hb"><i class="lg" style="--f:${ff}%;--t:${tt}%"></i><i style="width:${tt}%"></i></div>${u.dt&&u.dt.hp>0?`<div class="hb" style="margin-top:-2px"><i style="width:${u.dt.hp/3}%;background:#8a5a2a"></i></div>`:''}<div class="hv">${fN(kp!=null?kp:u.hp)}<small>/${fN(u.mhp)}</small>${u.sh?`<span class="shd">🛡${fN(u.sh)}</span>`:''}</div><div class="st"><span>撅${fN(atkOf(u))}</span><span>缸${fN(defOf(u,'pd'))}</span><span>套${fN(defOf(u,'md'))}</span></div><div class="en">${gm}</div><div class="tg">${tg}</div></div>`;
 }
 function render(){
   if(G.ff)return;
@@ -3510,7 +3556,7 @@ function render(){
   const ov=$('ov'),app=$('app');ov.className='';
   if(G.menu&&G.lobby&&G.lobby.st==='p3')return p3Render();
   if(G.menu&&!G.pm&&!G.lobby&&!ACC.me())G.pm='acc';
-  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','bgm','mail','inv','code','sfx','ann','tourn','fr','fc','rks'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px;max-width:calc(100vw - 24px)"><button class="ib" title="帳號" style="width:auto;max-width:100%;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?ttSpan(ACC.me().title):''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:64px;left:12px;display:flex;gap:8px"><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px">${snowOn()?`<button class="ib" title="雪球大戰" style="position:relative" onclick="snowOpen()">❄️${snowDone()<SNOW_N?'<i class="nd"></i>':''}</button>`:''}</div><h1>銀夢英雄對決</h1><button onclick="G.pm='rkp';render()">🏆 牌位模式</button><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
+  if(G.menu){ov.style.display='flex';if(G.pm){ov.className=(['hero','notes','fx','rules','unit','set','acc','size','bgm','mail','inv','code','sfx','ann','tourn','fr','fc','rks'].includes(G.pm)?'pg':'');ov.innerHTML=pmHTML();return}if(G.lobby){if(G.lobby.st==='wait'||G.lobby.st==='gwait')ov.className='pg';ov.innerHTML=lobbyHTML();invRestore();return}ov.innerHTML=`<div style="position:fixed;top:12px;left:12px;max-width:calc(100vw - 24px)"><button class="ib" title="帳號" style="width:auto;max-width:100%;border-radius:20px;padding:0 14px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" onclick="G.pm='acc';ACC.err='';render()">${avInline(ACC.me())}${ACC.me()&&ACC.me().title&&ITEMS[ACC.me().title]?ttSpan(ACC.me().title):''}${ACC.name()||'登入'}</button></div><div style="position:fixed;top:64px;left:12px;display:flex;gap:8px"><button class="ib" title="系統" onclick="G.pm='set';render()">⚙️${mailUnread()||chatUnread(ACC.me())?'<i class="nd"></i>':''}</button><button class="ib" title="更新公告" onclick="G.pm='notes';NS.s(NOTES[0].v);render()">📢${NS.g()!==NOTES[0].v?'<i class="nd"></i>':''}</button><button class="ib" title="效果說明" onclick="G.pm='fx';render()">❓</button></div><div style="position:fixed;top:12px;right:12px;display:flex;gap:8px"><button class="ib" title="跨年活動" style="position:relative" onclick="G.pm='ny';render();if(nyOpen())nyFire()">🎆${nyOwn()?'':'<i class="nd"></i>'}</button></div><h1>銀夢英雄對決</h1><button onclick="G.pm='rkp';render()">🏆 牌位模式</button><button onclick="start(true)">單人對電腦</button><button class="g" onclick="G={menu:true,lobby:{st:'choose'}};render()">連線對戰</button><button class="g" onclick="G={menu:true,lobby:{st:'p3c'}};render()">3v3 對戰</button><button class="g" onclick="G.pm='hero';render()">英雄圖鑑</button>`;return}
   if(G.spec&&!G.started){ov.style.display='flex';ov.innerHTML=`<h1>觀戰中</h1><p style="text-align:center">房間 ${G.code}<br>等待雙方選角…</p><button onclick="G={menu:true};render()">離開</button>`;return}
   if(G.over){const ag=Date.now()-(G.overAt||0);if(!G.overAt||ag>=2300){ov.style.display='flex';ov.innerHTML=endHTML();return}if(!G.koT)G.koT=setTimeout(()=>{G.koT=null;render()},2300-ag+30)}
   if(G.coin){ov.style.display='flex';const c=G.coin;
